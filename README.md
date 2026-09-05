@@ -1,36 +1,469 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌲 Hacktoberfest 2026 — Immersive Forest Website
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+**Hacktoberfest 2026 — Immersive Forest** is an interactive event website designed around a digital forest experience.
+
+Instead of using a conventional event-page layout, the website represents the Hacktoberfest community through the metaphor of a growing forest:
+
+```text
+SEED → TREE → ROOTS → CONNECTIONS → FOREST → COMMUNITY
+```
+
+The experience begins with a fog-covered forest where a seed grows into a tree. As users scroll, trees move aside, fog clears, roots appear, and different event sections are revealed.
+
+The website provides information about the event, schedule, community, gallery, leaderboard, registration, and contact while keeping the immersive forest experience as the main storytelling layer.
+
+> **GROW THE OPEN SOURCE FOREST.**
+
+---
+
+## Tech Stack & Architecture
+
+* **React + Vite:** Frontend application and development environment.
+* **TypeScript:** Type-safe application development.
+* **Tailwind CSS:** Responsive styling and design system.
+* **GSAP + ScrollTrigger:** Forest animations, scroll-based storytelling, fog, trees, roots, and parallax.
+* **Framer Motion:** UI-level animations and microinteractions.
+* **SVG / CSS:** Trees, roots, leaves, paths, and environmental effects.
+* **Optional Canvas / Three.js:** Used only where genuine advanced visual or 3D effects are required.
+* **Backend:** Optional Node.js/Express with PostgreSQL or Supabase for registration and production leaderboard functionality.
+* **Deployment:** Frontend can be deployed through platforms such as Vercel or Netlify.
+
+```text
+                    React + TypeScript
+                           │
+          ┌────────────────┼────────────────┐
+          ↓                ↓                ↓
+       Sections        Components       Navigation
+          │                │
+          └────────────┬───┘
+                       ↓
+                Animation System
+                       │
+        ┌──────────────┼──────────────┐
+        ↓              ↓              ↓
+      GSAP          Framer          SVG/CSS
+   ScrollTrigger     Motion
+        │
+        ↓
+    Forest Experience
+        │
+        ↓
+ Backend / Database
+   Registration
+   Leaderboard
+```
+
+---
+
+## Project Structure
+
+The project follows a modular structure separating application code, animations, data, and development experiments:
+
+```text
+hacktoberfest-forest/
+├── src/
+│   ├── components/
+│   │   ├── Navbar/
+│   │   ├── Forest/
+│   │   ├── Tree/
+│   │   ├── Fog/
+│   │   ├── Fireflies/
+│   │   ├── ForestStop/
+│   │   ├── RootAnimation/
+│   │   └── SectionTransition/
+│   │
+│   ├── sections/
+│   │   ├── Home/
+│   │   ├── Event/
+│   │   ├── Schedule/
+│   │   ├── About/
+│   │   ├── Gallery/
+│   │   ├── Leaderboard/
+│   │   ├── Registration/
+│   │   └── Contact/
+│   │
+│   ├── animations/
+│   │   ├── loader.ts
+│   │   ├── forest.ts
+│   │   ├── fog.ts
+│   │   ├── roots.ts
+│   │   └── parallax.ts
+│   │
+│   ├── data/
+│   │   ├── events.ts
+│   │   ├── contributors.ts
+│   │   └── gallery.ts
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+│
+├── dev/
+│   ├── animation/
+│   ├── prototypes/
+│   ├── mock-data/
+│   └── testing/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── assets/
+│
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+---
+
+## Developer Contribution & AI Tracking (`dev/`)
+
+The `dev/` directory is used to maintain development transparency, experimentation, and team work tracking.
+
+Each developer can maintain an individual log:
+
+```text
+dev/
+├── member-name.md
+├── animation/
+├── prototypes/
+├── mock-data/
+└── testing/
+```
+
+Example developer log:
+
+```markdown
+# Developer Log: [Name / Role]
+
+### 1. Modules & Tasks Owned
+- Implemented forest loader and tree-growth animation.
+- Developed fog transition using GSAP ScrollTrigger.
+- Integrated Forest Stop navigation.
+
+### 2. Work Breakdown
+- **Manual Work:** Architecture, UI decisions, testing and integration.
+- **AI-Assisted Work:** Boilerplate, debugging assistance and animation suggestions.
+
+### 3. Key Prompts & Iterations
+- "Create a GSAP scroll-based fog clearing animation."
+- "Optimize SVG tree animation for performance."
+- "Create a responsive forest navigation component."
+
+### 4. Issues Encountered & Fixes
+- **Issue:** Complex animation affected mobile performance.
+- **Fix:** Reduced tree density, particles and parallax intensity on mobile.
+```
+
+The `dev/` folder should contain development records and prototypes, while finalized production code remains inside `src/`.
+
+---
+
+## Design & Interaction System
+
+The website uses a forest-based visual language:
+
+| Element   | Meaning                  |
+| --------- | ------------------------ |
+| Seed      | Beginning / Registration |
+| Tree      | Community Member         |
+| Roots     | Collaboration            |
+| Leaves    | Contributions            |
+| Fog       | Information Discovery    |
+| Fireflies | Guidance                 |
+| Tall Tree | High Contribution        |
+| Forest    | Community                |
+
+The main visual palette is:
+
+```text
+#183C36  Deep Forest
+#3D5F58  Primary Green
+#819A8F  Sage
+#B8C8BE  Secondary
+#F4F1E8  Cream
+#E9E5D8  Alternate Background
+#17221F  Text
+#FFFFFF  High Contrast
+```
+
+The website uses **Inter** for body text and **DM Sans** for display typography.
+
+---
+
+## Core Features
+
+### 🌲 Immersive Forest
+
+* 5-second first-visit loading experience.
+* Seed-to-tree growth animation.
+* Fog-based transitions.
+* Trees move aside while scrolling.
+* Forest Stops reveal important content.
+* Parallax forest layers.
+
+### 📅 Event & Schedule
+
+* Event overview and statistics.
+* Schedule represented through connecting roots.
+* Interactive event cards.
+* Scroll-based root activation.
+
+### 🏆 Leaderboard
+
+Contributor activity is represented visually through tree growth:
+
+```text
+Contribution
+     ↓
+Tree Height
+     ↓
+Leaderboard Rank
+```
+
+Prototype data can remain static, while production can connect GitHub activity through a backend.
+
+### 🌱 Registration
+
+Registration includes:
+
+```text
+Name
+Email
+GitHub Username
+College / Organization
+Role
+```
+
+Successful registration triggers:
+
+```text
+Seed → Roots → Tree → Leaves
+```
+
+### 🖼️ Gallery
+
+* Editorial masonry layout.
+* Image hover interactions.
+* Optimized WebP/AVIF assets.
+* Lazy loading.
+
+### 📡 Contact
+
+Contact information is presented as signals travelling through the forest, with subtle firefly interactions.
+
+---
+
+## Accessibility & Performance
+
+The application follows accessibility and performance-first principles.
+
+### Accessibility
+
+* Semantic HTML
+* Keyboard navigation
+* Visible focus states
+* Accessible forms
+* ARIA labels where required
+* Sufficient color contrast
+* `prefers-reduced-motion` support
+
+When reduced motion is enabled:
+
+```text
+Parallax       → Disabled
+Fireflies      → Disabled
+Complex motion → Simplified
+Fog            → Simple transition
+```
+
+### Performance
+
+* SVG instead of unnecessary heavy 3D.
+* CSS transforms for animations.
+* IntersectionObserver for viewport detection.
+* Lazy-loaded images.
+* WebP/AVIF image formats.
+* Limited particles and fireflies.
+* Reduced animation density on mobile.
+
+---
+
+## Local Setup & Installation
+
+### 1. Clone & Navigate
+
+```bash
+git clone <repository-url>
+cd hacktoberfest-forest
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Setup Environment Variables
+
+Create a `.env` file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required values.
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The Vite development server will normally be available at:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:5173
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Production Build
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 6. Preview Production Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run preview
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sample `.env` configuration:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+VITE_APP_NAME=Hacktoberfest 2026
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+For production, environment variables should be configured through the deployment platform.
+
+**Never commit API keys, database credentials, GitHub tokens, or private secrets to Git.**
+
+---
+
+## Deployment Notes
+
+### Vercel / Netlify Configuration
+
+For the frontend:
+
+* **Framework:** Vite
+* **Build Command:** `npm run build`
+* **Output Directory:** `dist`
+* **Install Command:** `npm install`
+
+Typical deployment flow:
+
+```text
+GitHub Repository
+       ↓
+Deployment Platform
+       ↓
+npm install
+       ↓
+npm run build
+       ↓
+dist/
+       ↓
+Live Website
+```
+
+If a backend is added, the frontend communicates with the backend through `VITE_API_BASE_URL`.
+
+---
+
+## Development Roadmap
+
+```text
+PHASE 1 → Foundation
+           React + Vite + TypeScript
+           Design system
+           Navigation
+
+PHASE 2 → Forest
+           Trees
+           Seed
+           Fog
+           Background
+
+PHASE 3 → Scroll Story
+           GSAP
+           ScrollTrigger
+           Forest Stops
+           Parallax
+
+PHASE 4 → Content
+           Event
+           Schedule
+           About
+           Gallery
+           Leaderboard
+           Registration
+           Contact
+
+PHASE 5 → Microinteractions
+           Roots
+           Fireflies
+           Leaves
+           Hover effects
+
+PHASE 6 → Backend
+           Registration
+           Database
+           Leaderboard
+
+PHASE 7 → Polish
+           Mobile
+           Accessibility
+           Performance
+           Browser testing
+```
+
+---
+
+## Final Experience
+
+The website should not feel like a normal event website with a forest background.
+
+The intended experience is:
+
+```text
+SEED
+ ↓
+TREE
+ ↓
+ROOTS
+ ↓
+CONNECTIONS
+ ↓
+FOREST
+ ↓
+CONTRIBUTION
+ ↓
+GROWTH
+```
+
+> **GROW THE OPEN SOURCE FOREST.**
+
+> Every contribution plants a seed. Every connection grows the community.
+
+**THE FOREST IS THE INTERFACE.**
