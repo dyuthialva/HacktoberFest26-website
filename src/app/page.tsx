@@ -1,69 +1,114 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { ForestCanvas } from '@/components/forest/ForestCanvas';
+import { ForestOverlay } from '@/components/forest/ForestOverlay';
+import { Phase2App } from '@/components/phase2/Phase2App';
 
 export default function Home() {
+  const [progress, setProgress] = useState(0);
+  const [velocity, setVelocity] = useState(0);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const animFrameRef = useRef<number | null>(null);
+  const lastScrollY = useRef(0);
+  const lastTime = useRef(performance.now());
+
+  // Handle smooth scroll listening
+  const handleScroll = useCallback(() => {
+    if (!scrollRef.current) return;
+    const currentScrollY = window.scrollY;
+    const now = performance.now();
+    const dt = Math.max((now - lastTime.current) / 1000, 0.001);
+
+    const totalHeight = scrollRef.current.scrollHeight - window.innerHeight;
+    if (totalHeight > 0) {
+      // Calculate progress between 0 and 1 for the entire experience
+      const rawProgress = Math.min(Math.max(currentScrollY / totalHeight, 0), 1);
+      setProgress(rawProgress);
+
+      const deltaY = currentScrollY - lastScrollY.current;
+      const rawVel = (deltaY / dt) / 1000;
+      setVelocity(rawVel);
+    }
+
+    lastScrollY.current = currentScrollY;
+    lastTime.current = now;
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Handle mouse move for subtle parallax gaze
+    const handleMouseMove = (e: MouseEvent) => {
+      const normX = (e.clientX / window.innerWidth) * 2 - 1;
+      const normY = -(e.clientY / window.innerHeight) * 2 + 1;
+      setMousePos({ x: normX * 0.5, y: normY * 0.5 });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+
+    // Keyboard walking controls (W/S/ArrowUp/ArrowDown)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'KeyS', 'Space'].includes(e.code)) {
+        window.scrollBy({ top: 180, behavior: 'smooth' });
+      } else if (['ArrowUp', 'KeyW'].includes(e.code)) {
+        window.scrollBy({ top: -180, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    // Velocity decay loop
+    const decayLoop = () => {
+      setVelocity((prev) => prev * 0.88);
+      animFrameRef.current = requestAnimationFrame(decayLoop);
+    };
+    animFrameRef.current = requestAnimationFrame(decayLoop);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('keydown', handleKeyDown);
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+  }, [handleScroll]);
+
+  const jumpToProgress = (targetP: number) => {
+    if (!scrollRef.current) return;
+    const totalHeight = scrollRef.current.scrollHeight - window.innerHeight;
+    const targetY = targetP * totalHeight;
+    window.scrollTo({
+      top: targetY,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleWalkAgain = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div ref={scrollRef} className="relative w-full bg-[#10201D]">
+      {/* 3D WebGL Forest Canvas (stays fixed behind scroll viewport) */}
+      <ForestCanvas progress={progress} velocity={velocity} mousePos={mousePos} />
+
+      {/* Phase 1: Spatial HTML Overlay & Waypoints */}
+      <ForestOverlay progress={progress} onJumpToProgress={jumpToProgress} />
+
+      {/* Virtual Scroll Spacer for Phase 1 Forest Walking (Human traversal track) */}
+      <div className="relative w-full h-[450vh] pointer-events-none" />
+
+      {/* Phase 2: High-Usability Modern Web Application */}
+      <div
+        className={`relative z-20 w-full transition-opacity duration-1000 ${
+          progress >= 0.88 ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <Phase2App onWalkAgain={handleWalkAgain} />
+      </div>
     </div>
   );
 }
