@@ -1,14 +1,24 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ForestCanvas } from '@/components/forest/ForestCanvas';
 import { ForestOverlay } from '@/components/forest/ForestOverlay';
 import { Phase2App } from '@/components/phase2/Phase2App';
+import { BackgroundVideo } from '@/components/video/BackgroundVideo';
+import { VideoHUDControls, VideoControlsState } from '@/components/video/VideoHUDControls';
 
 export default function Home() {
   const [progress, setProgress] = useState(0);
   const [velocity, setVelocity] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  // Scroll Video Engine Controls State (Sole Background Component)
+  const [videoControls, setVideoControls] = useState<VideoControlsState>({
+    isVisible: true,
+    mode: 'ambient-parallax',
+    blendMode: 'normal',
+    opacity: 1.0,
+    videoSrc: '/videos/forest-intro.mp4',
+  });
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const animFrameRef = useRef<number | null>(null);
@@ -90,15 +100,30 @@ export default function Home() {
     });
   };
 
+  const handleVideoControlsChange = (updated: Partial<VideoControlsState>) => {
+    setVideoControls((prev) => ({ ...prev, ...updated }));
+  };
+
   return (
     <div ref={scrollRef} className="relative w-full bg-[#10201D]">
-      {/* 3D WebGL Forest Canvas (stays fixed behind scroll viewport) */}
-      <ForestCanvas progress={progress} velocity={velocity} mousePos={mousePos} />
+      {/* Primary Background: Dedicated Scroll-Synced Video Layer */}
+      <BackgroundVideo
+        progress={progress}
+        velocity={velocity}
+        mode={videoControls.mode}
+        blendMode={videoControls.blendMode}
+        opacity={videoControls.opacity}
+        videoSrc={videoControls.videoSrc}
+        isVisible={videoControls.isVisible}
+      />
 
       {/* Phase 1: Spatial HTML Overlay & Waypoints */}
       <ForestOverlay progress={progress} onJumpToProgress={jumpToProgress} />
 
-      {/* Virtual Scroll Spacer for Phase 1 Forest Walking (Human traversal track) */}
+      {/* Interactive Video Control Widget (Floating HUD) */}
+      <VideoHUDControls controls={videoControls} onChange={handleVideoControlsChange} />
+
+      {/* Virtual Scroll Spacer for Phase 1 Walking Track */}
       <div className="relative w-full h-[450vh] pointer-events-none" />
 
       {/* Phase 2: High-Usability Modern Web Application */}

@@ -18,6 +18,22 @@ The website provides information about the event, schedule, community, gallery, 
 
 ---
 
+## 🎥 Scroll-Synced Background Video & Developer Vibe Coding Hub
+
+### 1. Scroll-Synced Background Video Engine
+- **Dynamic Scroll Frame Scrubbing**: Video frame timestamps scrub continuously matching scroll completion (`0%` to `100%`).
+- **Velocity Motion & Procedural Shaders**: Supports scroll speed velocity playback and procedural aurora particle shaders.
+- **Video HUD Controls**: Floating glassmorphic toolbar allowing users to customize blend modes (`screen`, `overlay`, `soft-light`), opacity, and custom MP4 video URLs.
+
+### 2. Teammate Vibe Coding Hub (`krushna/`)
+Located in the repository root, the [`krushna/`](file:///c:/Users/kgbag/OneDrive/Desktop/HACTOBER/HacktoberFest26-website/krushna) folder contains pre-packaged developer documentation for team members and Antigravity AI:
+- **`krushna/CHANGES_LOG.md`**: Complete audit log of all changes and component additions.
+- **`krushna/VIBECODING_GUIDE.md`**: Step-by-step developer guide for rapid vibe coding.
+- **`krushna/ARCHITECTURE_MAP.md`**: Structural folder diagram and scroll state pipeline.
+- **`krushna/ANTIGRAVITY_PROMPT_CONTEXT.md`**: Pre-formatted system context for Antigravity AI subagents.
+
+---
+
 ## Tech Stack & Architecture
 
 * **React + Vite:** Frontend application and development environment.
