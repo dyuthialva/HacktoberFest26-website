@@ -158,35 +158,26 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = ({
 
   return (
     <div className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-[#10201D]">
-      {/* High-definition native video layer */}
+      {/* High-definition native video layer (original pristine quality) */}
       <video
         ref={videoRef}
         src={videoSrc}
         muted
         playsInline
         preload="auto"
-        className="w-full h-full object-cover transition-opacity duration-300 scale-[1.02] will-change-transform"
+        className="w-full h-full object-cover transition-opacity duration-300"
         style={{
           opacity,
           mixBlendMode: (blendMode as any) || 'normal',
-          filter: 'contrast(1.08) saturate(1.15) brightness(0.95)',
         }}
       />
 
-      {/* Atmospheric dark gradient overlays to guarantee pristine readability of text/HUD */}
-      <div className="absolute inset-0 bg-[#10201D]/45 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#10201D]/80 via-transparent to-[#10201D]/85 pointer-events-none" />
+      {/* Gentle top/bottom gradient only for header text legibility, keeping video center 100% crystal clear */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, transparent 35%, rgba(16, 32, 29, 0.75) 100%)',
+          background: 'linear-gradient(to bottom, rgba(16, 32, 29, 0.35) 0%, transparent 15%, transparent 85%, rgba(16, 32, 29, 0.45) 100%)',
         }}
-      />
-
-      {/* Subtle organic light motes / fireflies in the forest */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#8BB2DE_1px,transparent_1px)] [background-size:48px_48px] animate-pulse"
-        style={{ animationDuration: '6s' }}
       />
     </div>
   );

@@ -110,28 +110,33 @@ export const ForestOverlay: React.FC<ForestOverlayProps> = ({
 
   // Navigation chapters for the top bar
   const navChapters = [
-    { name: 'Entrance', p: 0.00 },
-    ...WAYPOINTS.map((w) => ({ name: w.name, p: w.navProgress })),
-    { name: 'The Clearing', p: 0.85 },
+    { name: 'Entrance', shortName: 'Entrance', id: 'Entrance', p: 0.00 },
+    { name: 'Home', shortName: 'Home', id: 'Home', p: 0.13 },
+    { name: 'Schedule', shortName: 'Schedule', id: 'Schedule', p: 0.23 },
+    { name: 'About', shortName: 'About', id: 'About', p: 0.33 },
+    { name: 'Gallery', shortName: 'Gallery', id: 'Gallery', p: 0.43 },
+    { name: 'Leaderboard', shortName: 'Leaderboard', id: 'Leaderboard', p: 0.53 },
+    { name: 'Contact', shortName: 'Contact', id: 'Contact', p: 0.63 },
+    { name: 'Event & Registration', shortName: 'Register', id: 'Event & Registration', p: 0.73 },
+    { name: 'The Clearing', shortName: 'Clearing', id: 'The Clearing', p: 0.85 },
   ];
 
   return (
     <div className="fixed inset-0 pointer-events-none z-10 flex flex-col justify-between overflow-hidden">
       {/* --- TOP MINIMAL HUD & WAYPOINTS --- */}
       <header
-        className={`w-full px-6 py-4 flex items-center justify-between transition-all duration-700 ${
+        className={`w-full px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-700 z-30 ${
           isPhase2 ? 'opacity-0 -translate-y-6 pointer-events-none' : 'opacity-100'
         }`}
       >
-        {/* Left: Trail Compass & Dynamic Organic Terrain Guide */}
-        <div className="flex items-center gap-3 glass-panel px-4 py-2 rounded-full pointer-events-auto border border-[#8BB2DE]/25">
-          <Compass className="w-4 h-4 text-[#8BB2DE] animate-spin" style={{ animationDuration: '24s' }} />
-          <div className="text-xs tracking-wider">
-            <span className="text-[#8BB2DE] font-semibold">TRAIL:</span>{' '}
-            <span className="text-[#F7F7F2] font-mono">{depthMeters}m</span>
-            <span className="hidden sm:inline text-[#F7F7F2]/60 ml-2">· {trailStatus}</span>
+        {/* Left: Trail Compass & Progress Indicator */}
+        <div className="flex items-center gap-2 sm:gap-2.5 glass-panel px-3 py-1.5 rounded-full pointer-events-auto border border-[#8BB2DE]/25 shrink-0 text-xs">
+          <Compass className="w-3.5 h-3.5 text-[#8BB2DE] animate-spin" style={{ animationDuration: '24s' }} />
+          <div className="tracking-wider">
+            <span className="text-[#8BB2DE] font-semibold text-[11px]">TRAIL:</span>{' '}
+            <span className="text-[#F7F7F2] font-mono text-[11px]">{depthMeters}m</span>
           </div>
-          <div className="w-14 h-1.5 bg-[#10201D] rounded-full overflow-hidden border border-[#3D5F58]/50">
+          <div className="w-10 sm:w-14 h-1.5 bg-[#10201D] rounded-full overflow-hidden border border-[#3D5F58]/50">
             <div
               className="h-full bg-gradient-to-r from-[#8BB2DE] to-[#E97B77] transition-all duration-150"
               style={{ width: `${Math.min(100, (progress / 0.88) * 100)}%` }}
@@ -139,52 +144,53 @@ export const ForestOverlay: React.FC<ForestOverlayProps> = ({
           </div>
         </div>
 
-        {/* Center: Chapter Trail Navigation (Unified across desktop and tablet) */}
-        <nav className="hidden md:flex items-center gap-1 glass-panel px-2.5 py-1.5 rounded-full pointer-events-auto max-w-2xl overflow-x-auto">
+        {/* Center: All 9 Navigation Tabs (Visible all at once) */}
+        <nav className="flex items-center gap-0.5 sm:gap-1 glass-panel px-2 py-1 rounded-full pointer-events-auto shrink-0 shadow-lg border border-[#8BB2DE]/20">
           {navChapters.map((ch) => {
-            const isActive = currentChapter === ch.name;
+            const isActive = currentChapter === ch.id || currentChapter === ch.name;
             return (
               <button
                 key={ch.name}
                 onClick={() => onJumpToProgress(ch.p)}
-                className={`px-2.5 py-1 text-[11px] font-medium rounded-full whitespace-nowrap transition-all duration-300 ${
+                className={`px-1.5 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium rounded-full whitespace-nowrap transition-all duration-300 ${
                   isActive
-                    ? 'bg-[#8BB2DE] text-[#10201D] shadow-md font-bold scale-105'
-                    : 'text-[#F7F7F2]/70 hover:text-[#F7F7F2] hover:bg-[#3D5F58]/40'
+                    ? 'bg-[#8BB2DE] text-[#10201D] shadow-md font-bold scale-105 ring-1 ring-[#8BB2DE]/50'
+                    : 'text-[#F7F7F2]/75 hover:text-[#F7F7F2] hover:bg-[#3D5F58]/40'
                 }`}
+                title={ch.name}
               >
-                {ch.name}
+                {ch.shortName}
               </button>
             );
           })}
         </nav>
 
-        {/* Right: Audio FX & Skip to Clearing */}
-        <div className="flex items-center gap-2 pointer-events-auto">
+        {/* Right: Audio FX & Skip */}
+        <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
           <button
             onClick={handleToggleAudio}
-            className="flex items-center gap-1.5 glass-panel px-3 py-2 rounded-full text-xs font-medium text-[#F7F7F2] hover:bg-[#3D5F58]/50 transition-colors border border-[#8BB2DE]/20"
+            className="flex items-center gap-1.5 glass-panel px-2.5 py-1.5 rounded-full text-xs font-medium text-[#F7F7F2] hover:bg-[#3D5F58]/50 transition-colors border border-[#8BB2DE]/20"
             title="Toggle procedural forest soundscape"
           >
             {isAudioActive ? (
               <>
                 <Volume2 className="w-3.5 h-3.5 text-[#8BB2DE] animate-pulse" />
-                <span className="hidden sm:inline text-[#8BB2DE]">Forest Audio ON</span>
+                <span className="hidden xl:inline text-[#8BB2DE] text-[11px]">Audio ON</span>
               </>
             ) : (
               <>
                 <VolumeX className="w-3.5 h-3.5 text-[#F7F7F2]/60" />
-                <span className="hidden sm:inline text-[#F7F7F2]/60">Sound FX</span>
+                <span className="hidden xl:inline text-[#F7F7F2]/60 text-[11px]">Sound FX</span>
               </>
             )}
           </button>
 
           <button
             onClick={() => onJumpToProgress(0.96)}
-            className="hidden sm:flex items-center gap-1 glass-panel px-3.5 py-2 rounded-full text-xs font-medium text-[#E97B77] hover:bg-[#E97B77]/20 border border-[#E97B77]/30 transition-colors"
+            className="hidden lg:flex items-center gap-1 glass-panel px-3 py-1.5 rounded-full text-[11px] font-medium text-[#E97B77] hover:bg-[#E97B77]/20 border border-[#E97B77]/30 transition-colors"
           >
-            <span>Skip to Clearing</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>Skip</span>
+            <ArrowRight className="w-3 h-3" />
           </button>
         </div>
       </header>
