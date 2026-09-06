@@ -35,9 +35,9 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
 
     // --- SCENE SETUP ---
     const scene = new THREE.Scene();
-    const primaryFogColor = new THREE.Color('#10201D');
-    const midFogColor = new THREE.Color('#3D5F58');
-    const clearingFogColor = new THREE.Color('#4E7870');
+    const primaryFogColor = new THREE.Color('#7cf1cc');
+    const midFogColor = new THREE.Color('#54f3b6');
+    const clearingFogColor = new THREE.Color('#7fefc6');
     scene.background = primaryFogColor.clone();
     
     // Atmospheric volumetric fog
@@ -53,11 +53,13 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     );
 
     // --- RENDERER ---
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: 'high-performance',
-      alpha: false,
-    });
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  powerPreference: 'high-performance',
+  alpha: true,
+});
+
+renderer.setClearColor(0x000000, 0);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -93,38 +95,28 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     };
 
     // --- LIGHTING SYSTEM ---
-    const ambientLight = new THREE.AmbientLight('#26443E', 1.5);
+    const ambientLight = new THREE.AmbientLight('#ecf495', 1.5);
     scene.add(ambientLight);
 
     // Directional moon god-rays through trees
-    const moonLight = new THREE.DirectionalLight('#8BB2DE', 2.4);
+    const moonLight = new THREE.DirectionalLight('#cbca8a', 2.4);
     moonLight.position.set(30, 50, 15);
     scene.add(moonLight);
 
-    const fillLight = new THREE.DirectionalLight('#3D5F58', 1.0);
+    const fillLight = new THREE.DirectionalLight('#ddef85', 1.0);
     fillLight.position.set(-35, 30, -60);
     scene.add(fillLight);
 
     // Milestone glowing lights positioned organically at trail bends
-    const homeLight = new THREE.PointLight('#8BB2DE', 3.8, 38);
-    homeLight.position.set(-4.5, 3.5, -95);
-    scene.add(homeLight);
+const homeLight = new THREE.PointLight('#adf3a0', 3.8, 38);
 
-    const aboutLight = new THREE.PointLight('#E97B77', 3.2, 36);
-    aboutLight.position.set(7.5, 3.0, -225);
-    scene.add(aboutLight);
+const aboutLight = new THREE.PointLight('#4FAF68', 3.2, 36);
 
-    const timelineLight1 = new THREE.PointLight('#8BB2DE', 3.0, 30);
-    timelineLight1.position.set(-1.5, 2.8, -270);
-    scene.add(timelineLight1);
+const timelineLight1 = new THREE.PointLight('#8EDB72', 3.0, 30);
 
-    const timelineLight2 = new THREE.PointLight('#E53927', 3.6, 32);
-    timelineLight2.position.set(-12.5, 2.8, -315);
-    scene.add(timelineLight2);
+const timelineLight2 = new THREE.PointLight('#2F8F46', 3.6, 32);
 
-    const clearingLight = new THREE.PointLight('#F7F7F2', 4.5, 90);
-    clearingLight.position.set(0, 14, -450);
-    scene.add(clearingLight);
+const clearingLight = new THREE.PointLight('#DDF5C8', 4.5, 90);
 
     // --- ORGANIC GROUND TERRAIN ---
     // High-resolution uneven ground with hills and dips hugging the organic spline
@@ -165,7 +157,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     terrainGeo.computeVertexNormals();
 
     const terrainMat = new THREE.MeshStandardMaterial({
-      color: 0x10201D,
+      color: 0x0B2419,
       roughness: 0.95,
       metalness: 0.05,
       flatShading: true,
@@ -226,7 +218,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     pathRibbonGeo.computeVertexNormals();
 
     const pathRibbonMat = new THREE.MeshStandardMaterial({
-      color: 0x1b3530, // Mossy dark teal dirt
+      color: 0x183D27, // Dark forest green
       roughness: 0.9,
       metalness: 0.05,
     });
@@ -236,16 +228,19 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     // --- ORGANIC TREES CLUSTERED AROUND THE WINDING TRAIL ---
     // Trees follow the spline curve with natural clusters, leaning angles, and branch overhangs
     const treeCount = 380;
-    const trunkGeo = new THREE.CylinderGeometry(0.32, 0.75, 19, 7);
+    const trunkGeo = new THREE.CylinderGeometry(  0.28,  // top
+  0.85,  // bottom
+  18,
+  8);
     const trunkMat = new THREE.MeshStandardMaterial({
-      color: 0x0a1614,
+      color:  0x071A12,
       roughness: 0.92,
     });
     const trunkInstanced = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCount);
 
-    const foliageGeo = new THREE.ConeGeometry(4.0, 15, 7);
+    const foliageGeo = new THREE.ConeGeometry(4.5, 10, 8);
     const foliageMat = new THREE.MeshStandardMaterial({
-      color: 0x152924,
+      color: 0x123522,
       roughness: 0.88,
       flatShading: true,
     });
@@ -323,7 +318,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     const boulderCount = 45;
     const boulderGeo = new THREE.DodecahedronGeometry(1.4, 1);
     const boulderMat = new THREE.MeshStandardMaterial({
-      color: 0x162622,
+      color: 0x183A29,
       roughness: 0.95,
       flatShading: true,
     });
@@ -351,14 +346,14 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     scene.add(boulderInstanced);
 
     // --- BIOLUMINESCENT SPORES & MIST PARTICLES ---
-    const particleCount = 850;
+    const particleCount = 500;
     const particleGeo = new THREE.BufferGeometry();
     const particlePositions = new Float32Array(particleCount * 3);
     const particleColors = new Float32Array(particleCount * 3);
 
-    const pColor1 = new THREE.Color('#8BB2DE'); // Powder blue
-    const pColor2 = new THREE.Color('#E97B77'); // Coral
-    const pColor3 = new THREE.Color('#F7F7F2'); // Cream
+const pColor1 = new THREE.Color('#79C96B'); // leaf green
+const pColor2 = new THREE.Color('#B6E388'); // light green
+const pColor3 = new THREE.Color('#E3F4C7'); // soft cream-green
 
     for (let i = 0; i < particleCount; i++) {
       const u = Math.random();
@@ -405,7 +400,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
 
       const pillarGeo = new THREE.BoxGeometry(0.65, height, 0.65);
       const pillarMat = new THREE.MeshStandardMaterial({
-        color: 0x10201D,
+        color: 0x0A2116,
         roughness: 0.9,
       });
       const pillar = new THREE.Mesh(pillarGeo, pillarMat);
@@ -418,11 +413,15 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     };
 
     const monoliths = [
-      createMonolith(-4.5, 1.2, -95, 0x8bb2de, 3.2),  // Home: around bend 1
-      createMonolith(7.5, 0.8, -225, 0xe97b77, 3.4),   // About: inside secluded alcove
-      createMonolith(-1.5, 1.2, -270, 0x8bb2de, 2.8),  // Timeline 1: ridge crest
-      createMonolith(-12.5, 0.8, -315, 0xe53927, 3.0), // Timeline 2: S-bend corner
-      createMonolith(-2.5, 0.2, -360, 0x8bb2de, 2.6),  // Timeline 3: descent slope
+createMonolith(-4.5, 1.2, -95, 0x8bb2de, 3.2),
+
+createMonolith(7.5, 0.8, -225, 0xe97b77, 3.4),
+
+createMonolith(-1.5, 1.2, -270, 0x8bb2de, 2.8),
+
+createMonolith(-12.5, 0.8, -315, 0xe53927, 3.0),
+
+createMonolith(-2.5, 0.2, -360, 0x8bb2de, 2.6),  // Timeline 3: descent slope
     ];
 
     // --- RESIZE HANDLER ---
