@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ForestCanvas } from '@/components/forest/ForestCanvas';
 import { ForestOverlay } from '@/components/forest/ForestOverlay';
 import { Phase2App } from '@/components/phase2/Phase2App';
+import { BackgroundVideo } from '@/components/video/BackgroundVideo';
+import { VideoHUDControls, VideoControlsState } from '@/components/video/VideoHUDControls';
 
 // Virtual scroll track height for Phase 1 Forest Trail
 const FOREST_TRACK_VH = 700; // 700vh gives ample, well-paced walking time for all 7 waypoints
@@ -13,11 +14,18 @@ export default function Home() {
   const [velocity, setVelocity] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
+  const [videoControls, setVideoControls] = useState<VideoControlsState>({
+    isVisible: true,
+    mode: 'scrub-steer',
+    blendMode: 'normal',
+    opacity: 1.0,
+    videoSrc: '/videos/forest-intro.mp4',
+  });
+
   const animFrameRef = useRef<number | null>(null);
   const lastScrollY = useRef(0);
   const lastTime = useRef(performance.now());
 
-  // Handle smooth scroll listening
   const handleScroll = useCallback(() => {
     const currentScrollY = window.scrollY;
     const now = performance.now();
@@ -28,15 +36,20 @@ export default function Home() {
     if (forestTrackPx > 0) {
       // Calculate progress between 0.0 and 1.0 specifically for the forest traversal
       const rawProgress = Math.min(Math.max(currentScrollY / forestTrackPx, 0), 1);
+      const rawVelocity = (currentScrollY - lastScrollY.current) / (forestTrackPx * dt);
       setProgress(rawProgress);
-
-      const deltaY = currentScrollY - lastScrollY.current;
-      const rawVel = (deltaY / dt) / 1000;
-      setVelocity(rawVel);
+      setVelocity(rawVelocity);
     }
 
     lastScrollY.current = currentScrollY;
     lastTime.current = now;
+  }, []);
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    setMousePos({
+      x: (e.clientX / window.innerWidth) * 2 - 1,
+      y: -(e.clientY / window.innerHeight) * 2 + 1,
+    });
   }, []);
 
   useEffect(() => {
@@ -45,16 +58,8 @@ export default function Home() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    // Handle mouse move for subtle parallax gaze
-    const handleMouseMove = (e: MouseEvent) => {
-      const normX = (e.clientX / window.innerWidth) * 2 - 1;
-      const normY = -(e.clientY / window.innerHeight) * 2 + 1;
-      setMousePos({ x: normX * 0.5, y: normY * 0.5 });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-
-    // Keyboard walking controls (W/S/ArrowUp/ArrowDown)
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't scroll if user is typing into an input, textarea, or select
       const activeTag = (document.activeElement as HTMLElement)?.tagName;
@@ -70,21 +75,13 @@ export default function Home() {
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    // Velocity decay loop
-    const decayLoop = () => {
-      setVelocity((prev) => prev * 0.88);
-      animFrameRef.current = requestAnimationFrame(decayLoop);
-    };
-    animFrameRef.current = requestAnimationFrame(decayLoop);
-
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('keydown', handleKeyDown);
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
-  }, [handleScroll]);
+  }, [handleScroll, handleMouseMove]);
 
   const jumpToProgress = (targetP: number) => {
     const forestTrackPx = (window.innerHeight * FOREST_TRACK_VH) / 100;
@@ -96,19 +93,28 @@ export default function Home() {
   };
 
   const handleWalkAgain = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleVideoControlsChange = (updated: Partial<VideoControlsState>) => {
+    setVideoControls((prev) => ({ ...prev, ...updated }));
   };
 
   return (
     <div className="relative w-full bg-[#10201D]">
-      {/* 3D WebGL Forest Canvas (stays fixed behind scroll viewport) */}
-      <ForestCanvas progress={progress} velocity={velocity} mousePos={mousePos} />
+      {/* Background Video Layer */}
+      <BackgroundVideo
+        progress={progress}
+        mode={videoControls.mode}
+        blendMode={videoControls.blendMode}
+        opacity={videoControls.opacity}
+        videoSrc={videoControls.videoSrc}
+        isVisible={videoControls.isVisible}
+      />
 
-      {/* Phase 1: Spatial HTML Overlay & Waypoints */}
       <ForestOverlay progress={progress} onJumpToProgress={jumpToProgress} />
+
+      <VideoHUDControls controls={videoControls} onChange={handleVideoControlsChange} />
 
       {/* Virtual Scroll Spacer for Phase 1 Forest Walking (Human traversal track) */}
       <div
@@ -116,7 +122,6 @@ export default function Home() {
         className="relative w-full pointer-events-none"
       />
 
-      {/* Phase 2: High-Usability Modern Web Application */}
       <div
         className={`relative z-20 w-full transition-opacity duration-700 ${
           progress >= 0.94 ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'

@@ -110,7 +110,7 @@ export const ForestOverlay: React.FC<ForestOverlayProps> = ({
 
   // Navigation chapters for the top bar
   const navChapters = [
-    { name: 'Entrance', p: 0.02 },
+    { name: 'Entrance', p: 0.00 },
     ...WAYPOINTS.map((w) => ({ name: w.name, p: w.navProgress })),
     { name: 'The Clearing', p: 0.85 },
   ];
@@ -139,45 +139,17 @@ export const ForestOverlay: React.FC<ForestOverlayProps> = ({
           </div>
         </div>
 
-        {/* Center: Chapter Trail Navigation */}
-        <nav className="hidden lg:flex items-center gap-1 glass-panel px-2 py-1.5 rounded-full pointer-events-auto">
+        {/* Center: Chapter Trail Navigation (Unified across desktop and tablet) */}
+        <nav className="hidden md:flex items-center gap-1 glass-panel px-2.5 py-1.5 rounded-full pointer-events-auto max-w-2xl overflow-x-auto">
           {navChapters.map((ch) => {
             const isActive = currentChapter === ch.name;
             return (
               <button
                 key={ch.name}
                 onClick={() => onJumpToProgress(ch.p)}
-                className={`px-2.5 py-1 text-[10px] font-medium rounded-full transition-all duration-300 ${
+                className={`px-2.5 py-1 text-[11px] font-medium rounded-full whitespace-nowrap transition-all duration-300 ${
                   isActive
-                    ? 'bg-[#8BB2DE] text-[#10201D] shadow-sm font-semibold'
-                    : 'text-[#F7F7F2]/70 hover:text-[#F7F7F2] hover:bg-[#3D5F58]/40'
-                }`}
-              >
-                {ch.name}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Medium screens: abbreviated nav */}
-        <nav className="hidden md:flex lg:hidden items-center gap-1 glass-panel px-2 py-1.5 rounded-full pointer-events-auto">
-          {[
-            { name: 'Entrance', p: 0.03 },
-            { name: 'Home', p: 0.14 },
-            { name: 'Schedule', p: 0.23 },
-            { name: 'About', p: 0.32 },
-            { name: 'Gallery', p: 0.41 },
-            { name: 'More ↓', p: 0.50 },
-            { name: 'Clearing', p: 0.82 },
-          ].map((ch) => {
-            const isActive = currentChapter === ch.name;
-            return (
-              <button
-                key={ch.name}
-                onClick={() => onJumpToProgress(ch.p)}
-                className={`px-2 py-1 text-[10px] font-medium rounded-full transition-all duration-300 ${
-                  isActive
-                    ? 'bg-[#8BB2DE] text-[#10201D] shadow-sm font-semibold'
+                    ? 'bg-[#8BB2DE] text-[#10201D] shadow-md font-bold scale-105'
                     : 'text-[#F7F7F2]/70 hover:text-[#F7F7F2] hover:bg-[#3D5F58]/40'
                 }`}
               >

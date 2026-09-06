@@ -22,6 +22,7 @@
   html {
     background-color: #10201D;
     color: #F7F7F2;
+    scroll-behavior: smooth;
     font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
