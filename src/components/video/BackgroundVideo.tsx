@@ -2,130 +2,103 @@
 
 import React, { useEffect, useRef } from 'react';
 
-export interface BackgroundVideoProps {
-  progress: number; // 0.0 to 1.0
-  velocity: number;
-  mode: 'ambient-parallax' | 'scrub-steer';
-  blendMode: string;
-  opacity: number; // 0.0 to 1.0
-  videoSrc?: string;
-  isVisible: boolean;
+interface BackgroundVideoProps {
+  progress: number;
+  velocity?: number;
+  mode?: string;
+  blendMode?: string;
+  opacity?: number;
+  videoSrc: string;
+  isVisible?: boolean;
 }
 
 export const BackgroundVideo: React.FC<BackgroundVideoProps> = ({
   progress,
-  velocity,
-  mode,
-  blendMode,
-  opacity,
+  opacity = 1.0,
   videoSrc,
-  isVisible,
+  isVisible = true,
 }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const targetTimeRef = useRef(0);
+  const currentTimeRef = useRef(0);
   const animFrameRef = useRef<number | null>(null);
 
-  // Default video path inside public folder
-  const effectiveSrc = videoSrc || '/videos/forest-intro.mp4';
-
-  // --- SEAMLESS HARDWARE-ACCELERATED VIDEO PLAYBACK LOOP ---
+  // 1. Load video and freeze auto-play completely
   useEffect(() => {
-    if (!isVisible) return;
+    const video = document.createElement('video');
+    video.src = videoSrc;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.pause();
 
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Ensure continuous hardware-accelerated playback
-    video.play().catch(() => {});
-
-    const updateVideoFrame = () => {
-      if (video.duration && !isNaN(video.duration) && video.readyState >= 2) {
-        if (mode === 'ambient-parallax') {
-          // Smooth 60fps video playback scaling with scroll speed
-          const velBoost = Math.min(Math.max(Math.abs(velocity) * 3.5, 0), 2.5);
-          video.playbackRate = 1.0 + velBoost;
-          if (video.paused) video.play().catch(() => {});
-        } else if (mode === 'scrub-steer') {
-          // Non-blocking playback rate steering for scroll scrubbing
-          const targetTime = progress * video.duration;
-          const current = video.currentTime;
-          const diff = targetTime - current;
-
-          if (Math.abs(diff) > 1.2) {
-            if (!video.seeking) {
-              video.currentTime = Math.min(Math.max(targetTime, 0), video.duration - 0.05);
-            }
-          } else if (Math.abs(diff) > 0.02) {
-            if (diff > 0) {
-              const rate = Math.min(Math.max(1.0 + diff * 2.2, 0.5), 3.5);
-              video.playbackRate = rate;
-              if (video.paused) video.play().catch(() => {});
-            } else {
-              if (!video.seeking) {
-                video.currentTime = Math.max(0, current + diff * 0.15);
-              }
-            }
-          } else {
-            video.playbackRate = 1.0;
-          }
-        }
+    video.addEventListener('loadedmetadata', () => {
+      if (canvasRef.current) {
+        // Match canvas resolution to video's high definition source
+        canvasRef.current.width = video.videoWidth || window.innerWidth;
+        canvasRef.current.height = video.videoHeight || window.innerHeight;
       }
-      animFrameRef.current = requestAnimationFrame(updateVideoFrame);
-    };
+    });
 
-    animFrameRef.current = requestAnimationFrame(updateVideoFrame);
+    videoRef.current = video;
 
     return () => {
-      if (animFrameRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
-      }
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
     };
-  }, [progress, velocity, mode, isVisible]);
+  }, [videoSrc]);
 
-  // Force video playback trigger on source or visibility change
+  // 2. Update target timestamp smoothly on progress change
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    video.play().catch(() => {});
-  }, [effectiveSrc, isVisible]);
+    if (!video || !video.duration) return;
+
+    targetTimeRef.current = progress * video.duration;
+  }, [progress]);
+
+  // 3. Smooth Lerp Rendering Loop (HD Canvas Drawing)
+  useEffect(() => {
+    const renderFrame = () => {
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+
+      if (video && canvas && video.readyState >= 2) {
+        const ctx = canvas.getContext('2d');
+        
+        // Lerp factor: 0.1 gives an ultra-smooth, fluid inertia response
+        const delta = targetTimeRef.current - currentTimeRef.current;
+        currentTimeRef.current += delta * 0.1;
+
+        if (Math.abs(delta) > 0.001) {
+          video.currentTime = currentTimeRef.current;
+        }
+
+        if (ctx) {
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animFrameRef.current = requestAnimationFrame(renderFrame);
+    };
+
+    animFrameRef.current = requestAnimationFrame(renderFrame);
+
+    return () => {
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+  }, []);
 
   if (!isVisible) return null;
 
-  // UI/UX Physics Calculations
-  const translateY = mode === 'ambient-parallax' ? (progress - 0.5) * -60 : 0;
-  const scaleZoom = mode === 'ambient-parallax' ? 1.04 + progress * 0.10 : 1.0;
-  const motionBlurPx = Math.min(Math.abs(velocity) * 10, 5);
-
   return (
-    <div
-      className="fixed inset-0 pointer-events-none z-[1] overflow-hidden transition-opacity duration-500"
-      style={{
-        opacity: opacity,
-        mixBlendMode: blendMode as any,
-        transform: `translate3d(0, ${translateY}px, 0) scale(${scaleZoom})`,
-        filter: motionBlurPx > 0.5 ? `blur(${motionBlurPx.toFixed(1)}px)` : 'none',
-        transition: 'transform 0.1s cubic-bezier(0.25, 1, 0.5, 1), filter 0.2s ease-out',
-      }}
-    >
-      {/* Dedicated HTML5 Background Video Layer Only */}
-      <video
-        ref={videoRef}
-        src={effectiveSrc}
-        muted
-        playsInline
-        autoPlay
-        loop
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover opacity-100"
-        onLoadedData={() => {
-          if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
-          }
-        }}
-        onCanPlay={() => {
-          if (videoRef.current) {
-            videoRef.current.play().catch(() => {});
-          }
-        }}
+    <div className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-[#10201D]">
+      <canvas
+        ref={canvasRef}
+        className="w-full h-full object-cover transition-opacity duration-300"
+        style={{ opacity }}
       />
     </div>
   );
