@@ -57,7 +57,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-[100] w-full">
+    <header className="fixed top-0 left-0 right-0 z-[100] w-full">
       {/* =========================================================
           PREPTEMBER ANNOUNCEMENT BANNER
           ========================================================= */}
