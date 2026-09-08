@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "../Hacktober-Fest-PCCOE/src/app/layout.tsx", "../Hacktober-Fest-PCCOE/src/app/page.tsx"  ],
   "exclude": ["node_modules"]
 }

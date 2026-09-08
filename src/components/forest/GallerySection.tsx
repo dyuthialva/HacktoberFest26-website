@@ -1,0 +1,311 @@
+'use client';
+
+import { useState } from 'react';
+import { ArrowUpRight, X, Sparkles, MapPin, Calendar } from 'lucide-react';
+import Parallax from './Parallax';
+import { ColorSquares, DecoTopLeft, DecoBottomRight } from './DecoElements';
+
+interface GalleryItem {
+  id: number;
+  title: string;
+  subtitle: string;
+  tag: string;
+  tagColor: 'red' | 'blue' | 'gold';
+  date: string;
+  location: string;
+  size: 'large' | 'medium' | 'small';
+  image: string;
+  description: string;
+}
+
+const galleryItems: GalleryItem[] = [
+  {
+    id: 1,
+    title: 'GLOBAL HACKATHON SPRINTS',
+    subtitle: 'Developers hacking together in person & online',
+    tag: 'GLOBAL SPRINT',
+    tagColor: 'red',
+    date: 'OCT 2026',
+    location: 'HYBRID · WORLDWIDE',
+    size: 'large',
+    image:
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
+    description:
+      'Thousands of developers, designers, and documentation writers gather at community fests to ship their first pull requests and collaborate on impactful open source repos.',
+  },
+  {
+    id: 2,
+    title: 'OPEN SOURCE MAINTAINERS',
+    subtitle: 'Reviewing PRs and guiding newcomers',
+    tag: 'CODE REVIEW',
+    tagColor: 'blue',
+    date: 'OCT 2026',
+    location: 'GITHUB / GITLAB',
+    size: 'small',
+    image:
+      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Dedicated project maintainers triage issues, write good-first-issue labels, and review contributions to build welcoming, sustainable communities.',
+  },
+  {
+    id: 3,
+    title: 'AI AGENT SPRINT SESSIONS',
+    subtitle: 'Building AI dev tools for the open web',
+    tag: 'AI TRACK',
+    tagColor: 'gold',
+    date: 'OCT 2026',
+    location: 'COMMUNITY WORKSHOPS',
+    size: 'medium',
+    image:
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
+    description:
+      'Exploring the frontier of AI in open source — contributing to open model weights, evaluation benches, and transparent agentic workflows.',
+  },
+  {
+    id: 4,
+    title: 'ROOTS & REPOSITORIES',
+    subtitle: '13 years of growing the open web ecosystem',
+    tag: 'COMMUNITY',
+    tagColor: 'blue',
+    date: '2014 - 2026',
+    location: 'GLOBAL ARCHIVE',
+    size: 'medium',
+    image:
+      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80',
+    description:
+      'From simple scripts to critical foundational infrastructure, millions of commits have taken root since Hacktoberfest launched over a decade ago.',
+  },
+  {
+    id: 5,
+    title: 'THE HARVEST CELEBRATION',
+    subtitle: 'Earning badges and planting trees worldwide',
+    tag: 'REWARDS',
+    tagColor: 'red',
+    date: 'NOV 2026',
+    location: 'GLOBAL COMMONS',
+    size: 'small',
+    image:
+      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80',
+    description:
+      'Every 4 accepted PRs unlock an exclusive Holopin digital badge or sponsor a real tree planted in our global reforestation partnership.',
+  },
+];
+
+export default function GallerySection() {
+  const [selected, setSelected] = useState<GalleryItem | null>(null);
+
+  const getTagClass = (color: 'red' | 'blue' | 'gold') => {
+    switch (color) {
+      case 'red':
+        return 'tag-hacktober-red';
+      case 'blue':
+        return 'tag-hacktober-blue';
+      case 'gold':
+        return 'tag-hacktober-gold';
+      default:
+        return 'tag-hacktober-red';
+    }
+  };
+
+  return (
+    <section
+      id="gallery"
+      className="relative overflow-hidden bg-[#f7f7f2] px-6 py-28 text-[#10201d] md:px-16"
+    >
+      {/* Decorative Stepped Pixels in background */}
+      <Parallax speed={0.25} className="pointer-events-none absolute -left-12 -top-10 w-48 opacity-15">
+        <DecoTopLeft />
+      </Parallax>
+      <Parallax speed={-0.2} className="pointer-events-none absolute -bottom-16 -right-16 w-64 opacity-15">
+        <DecoBottomRight />
+      </Parallax>
+
+      <div className="relative mx-auto max-w-7xl">
+        {/* Header Bar */}
+        <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <div className="mb-4 flex items-center gap-3">
+              <ColorSquares />
+              <div className="tag-hacktober-red font-mono text-[10px] uppercase tracking-wider">
+                [ 04 // VISUAL ARCHIVE ]
+              </div>
+            </div>
+
+            <h2 className="font-display max-w-3xl text-5xl font-extrabold uppercase leading-[0.9] tracking-tight md:text-7xl">
+              MOMENTS FROM
+              <br />
+              <span className="text-[#e53927]">THE COMMONS.</span>
+            </h2>
+          </div>
+
+          <div className="max-w-md">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#2e4742]/70 mb-2">
+              // 13 YEARS OF OPEN SOURCE CULTURE
+            </p>
+            <p className="text-sm leading-relaxed text-[#10201d]/80">
+              A curated photographic log of community fests, maintainer sprints,
+              project launches, and contributors who keep the digital commons flourishing.
+            </p>
+          </div>
+        </div>
+
+        {/* Bento Grid */}
+        <div className="grid auto-rows-[280px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {galleryItems.map((item, index) => {
+            const isLarge = item.size === 'large';
+            const isMedium = item.size === 'medium';
+
+            return (
+              <button
+                key={item.id}
+                onClick={() => setSelected(item)}
+                className={`group relative flex flex-col justify-between overflow-hidden border-2 border-[#10201d] bg-[#f7f7f2] p-3 text-left shadow-[6px_6px_0_#671912] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#671912] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#671912] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e53927] ${
+                  isLarge
+                    ? 'sm:col-span-2 sm:row-span-2'
+                    : isMedium
+                      ? 'lg:col-span-2'
+                      : ''
+                }`}
+              >
+                {/* Card Top Meta */}
+                <div className="mb-2 flex items-center justify-between border-b-2 border-[#10201d] pb-2 font-mono text-[10px]">
+                  <span className={getTagClass(item.tagColor)}>
+                    {item.tag}
+                  </span>
+                  <span className="font-semibold text-[#10201d]/60">
+                    #{String(item.id).padStart(2, '0')} // {item.date}
+                  </span>
+                </div>
+
+                {/* Card Image Frame */}
+                <div className="relative flex-1 overflow-hidden border-2 border-[#10201d] bg-[#10201d]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    className="h-full w-full object-cover grayscale contrast-110 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                  />
+                  {/* Retro overlay tint */}
+                  <div className="absolute inset-0 bg-[#3d5f58]/20 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0" />
+                </div>
+
+                {/* Card Caption Bar */}
+                <div className="mt-3 flex items-center justify-between gap-3 pt-1">
+                  <div className="overflow-hidden">
+                    <h3 className="font-display truncate text-lg font-bold uppercase tracking-tight text-[#10201d] group-hover:text-[#e53927] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="font-mono truncate text-[11px] text-[#10201d]/70">
+                      {item.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#10201d] bg-[#f5b726] shadow-[2px_2px_0_#10201d] transition-all group-hover:bg-[#e53927] group-hover:text-white">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom Callout Ribbon */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-2 border-[#10201d] bg-[#f5b726]/20 p-5 shadow-[5px_5px_0_#8a5d13] sm:flex-row">
+          <div className="flex items-center gap-3">
+            <Sparkles className="h-5 w-5 text-[#e53927]" />
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#10201d]">
+              SUBMIT YOUR LOCAL FEST PHOTO OR COMMUNITY SHOT FOR THE 2026 ARCHIVE
+            </span>
+          </div>
+          <a
+            href="https://discord.gg/hacktoberfest"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-2 border-[#10201d] bg-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#e53927] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#671912]"
+          >
+            SHARE ON DISCORD ↗
+          </a>
+        </div>
+      </div>
+
+      {/* Retro OS Window Preview Modal */}
+      {selected && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-[#10201d]/85 p-4 backdrop-blur-sm"
+          onClick={() => setSelected(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="relative w-full max-w-3xl border-2 border-[#10201d] bg-[#f7f7f2] shadow-[12px_12px_0_#e53927]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Retro OS Titlebar */}
+            <div className="flex items-center justify-between border-b-2 border-[#10201d] bg-[#10201d] px-4 py-2.5 text-[#f7f7f2]">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider">
+                <span className="inline-block h-2.5 w-2.5 bg-[#e53927]" />
+                <span>ARCHIVE_VIEWER.EXE // {selected.tag}</span>
+              </div>
+              <button
+                onClick={() => setSelected(null)}
+                className="flex h-6 w-6 items-center justify-center border border-[#f7f7f2] bg-[#e53927] text-white hover:bg-white hover:text-[#10201d] font-bold text-xs transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="grid md:grid-cols-2">
+              <div className="border-b-2 border-[#10201d] md:border-b-0 md:border-r-2 bg-[#10201d]">
+                <img
+                  src={selected.image}
+                  alt={selected.title}
+                  className="h-[280px] w-full object-cover md:h-full"
+                />
+              </div>
+
+              <div className="flex flex-col justify-between p-6 md:p-8">
+                <div>
+                  <div className="flex items-center gap-2 mb-4 font-mono text-[10px]">
+                    <span className={getTagClass(selected.tagColor)}>
+                      {selected.tag}
+                    </span>
+                    <span className="text-[#10201d]/60">#{String(selected.id).padStart(2, '0')}</span>
+                  </div>
+
+                  <h3 className="font-display text-3xl font-black uppercase leading-tight tracking-tight text-[#10201d]">
+                    {selected.title}
+                  </h3>
+
+                  <p className="mt-4 font-mono text-xs text-[#2e4742] leading-relaxed">
+                    {selected.description}
+                  </p>
+                </div>
+
+                <div className="mt-8 border-t-2 border-[#10201d] pt-4 font-mono text-xs text-[#10201d]/80 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5 text-[#e53927]" />
+                    <span>TIMEFRAME: {selected.date}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 text-[#e53927]" />
+                    <span>VENUE: {selected.location}</span>
+                  </div>
+                  <div className="mt-4 pt-3 flex justify-end">
+                    <button
+                      onClick={() => setSelected(null)}
+                      className="border-2 border-[#10201d] bg-[#f5b726] px-4 py-2 font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#10201d] hover:bg-[#e53927] hover:text-white transition-colors"
+                    >
+                      [ CLOSE RECORD ]
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
