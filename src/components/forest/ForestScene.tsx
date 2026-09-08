@@ -509,7 +509,7 @@ export default function ForestScene({
       <BushesAndFlora />
       <FallingLeaves windStrengthRef={windStrengthRef} />
       <WindStreaks windStrengthRef={windStrengthRef} />
-      <FlyingBirds />
+      <FlyingBirds progressRef={progressRef} />
       <Phoenix progressRef={progressRef} />
       <Fireflies progressRef={progressRef} />
       <CameraRig progressRef={progressRef} />

@@ -178,7 +178,7 @@ export default function WindStreaks({ windStrengthRef }: Props) {
         <Instance
           key={`wind-streak-${i}`}
           ref={(el) => {
-            instanceRefs.current[i] = el;
+            instanceRefs.current[i] = el as THREE.Object3D | null;
           }}
         />
       ))}
