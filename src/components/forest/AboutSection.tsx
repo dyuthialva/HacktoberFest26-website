@@ -3,8 +3,26 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import Parallax from './Parallax';
-import { ColorSquares, DecoTopRight, DecoBottomLeft, PccoeAcmLogo } from './DecoElements';
-import { Users, Calendar, Sparkles, GitBranch, Terminal, Globe, Rocket, Award, ShieldCheck, Heart } from 'lucide-react';
+import { ColorSquares, DecoTopRight, DecoBottomLeft } from './DecoElements';
+import {
+  Users,
+  Calendar,
+  Sparkles,
+  GitBranch,
+  Terminal,
+  Globe,
+  Rocket,
+  Award,
+  ShieldCheck,
+  Heart,
+  CheckCircle2,
+  Check,
+  ArrowRight,
+  Code2,
+  GitPullRequest,
+  Target,
+  HelpCircle,
+} from 'lucide-react';
 import Button from './Button';
 
 export default function AboutSection() {
@@ -19,7 +37,7 @@ export default function AboutSection() {
         y: 40,
         opacity: 0,
         duration: 0.85,
-        stagger: 0.12,
+        stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: contentRef.current,
@@ -111,7 +129,7 @@ export default function AboutSection() {
 
             <div className="mt-6 pt-4 border-t border-[#10201d]/15 flex items-center gap-2 font-mono text-xs text-[#2e4742]">
               <ShieldCheck className="h-4 w-4 text-[#3d5f58]" />
-              <span>Welcoming first-time contributors & experienced builders</span>
+              <span>Welcoming first-time contributors &amp; experienced builders</span>
             </div>
           </div>
 
@@ -201,57 +219,108 @@ export default function AboutSection() {
         </div>
 
         {/* =========================================================
-            THREE PILLARS: CONTRIBUTE · COLLABORATE · GROW
+            GOALS SECTION
             ========================================================= */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-3">
-          {[
-            {
-              num: '01',
-              title: 'Contribute',
-              description:
-                'Explore tagged beginner-friendly repositories, submit quality Pull Requests, and start your journey as an active open-source contributor.',
-              color: 'text-[#e53927]',
-              badge: 'bg-[#e53927]',
-            },
-            {
-              num: '02',
-              title: 'Collaborate',
-              description:
-                'Connect with peer students, multi-club communities, mentors, and project maintainers to build impactful software together.',
-              color: 'text-[#8bb2de]',
-              badge: 'bg-[#8bb2de]',
-            },
-            {
-              num: '03',
-              title: 'Grow',
-              description:
-                'Master Git, GitHub, modern toolchains, and emerging tech stacks while earning official digital badges and real-world recognition.',
-              color: 'text-[#f5b726]',
-              badge: 'bg-[#f5b726]',
-            },
-          ].map((item) => (
-            <div
-              key={item.num}
-              className="mission-reveal border-2 border-[#10201d] bg-[#3d5f58] p-8 shadow-[5px_5px_0_#10201d] transition-all hover:translate-x-1 hover:translate-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f7f7f2]/70">
-                  Pillar {item.num}
-                </span>
-                <span className={`h-3 w-3 rounded-full ${item.badge}`} />
+        <div className="mission-reveal mt-20 border-t-2 border-[#f7f7f2]/15 pt-16">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h3 className="font-heading text-4xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+              Goals
+            </h3>
+            <p className="font-mono text-xs uppercase tracking-widest text-[#8bb2de] mt-2">
+              // Core Objectives for Hacktoberfest 2026
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { text: 'Contribute to open source projects', icon: GitPullRequest },
+              { text: 'Learn GitHub workflow', icon: GitBranch },
+              { text: 'Enhance coding skills', icon: Code2 },
+              { text: 'Network with global developers', icon: Globe },
+            ].map((goal, idx) => {
+              const Icon = goal.icon;
+              return (
+                <div
+                  key={goal.text}
+                  className="group border-2 border-[#10201d] bg-[#10201d]/85 p-6 shadow-[5px_5px_0_#f5b726] transition-all duration-200 hover:-translate-y-1 hover:bg-[#10201d]"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#f5b726] bg-[#f5b726] text-[#10201d]">
+                      <Check className="h-4 w-4 stroke-[3]" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-sm font-bold leading-snug text-[#f7f7f2]">
+                        {goal.text}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* =========================================================
+            WHY PARTICIPATE? SECTION
+            ========================================================= */}
+        <div className="mission-reveal mt-16 border-2 border-[#10201d] bg-[#10201d]/90 p-8 shadow-[8px_8px_0_#8bb2de] md:p-12">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h3 className="font-heading text-4xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+              Why Participate?
+            </h3>
+            <p className="font-mono text-xs uppercase tracking-widest text-[#f5b726] mt-2">
+              // What you will gain from the festival
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto space-y-4">
+            {[
+              'Hands-on experience contributing to real projects.',
+              'Improve your Git/GitHub workflow and teamwork.',
+              'Build a stronger portfolio with meaningful PRs.',
+              'Network with mentors and peers across clubs.',
+            ].map((reason, idx) => (
+              <div
+                key={reason}
+                className="flex items-center gap-4 border border-[#f7f7f2]/15 bg-[#2e4742]/70 p-4 transition-all hover:border-[#8bb2de] hover:bg-[#2e4742]"
+              >
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#8bb2de] bg-[#8bb2de] text-[#10201d]">
+                  <Check className="h-4 w-4 stroke-[3]" />
+                </div>
+                <p className="font-mono text-sm font-semibold text-[#f7f7f2] md:text-base">
+                  {reason}
+                </p>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <h4 className="font-heading mt-6 text-3xl font-extrabold text-[#f7f7f2]">
-                {item.title}
-              </h4>
+        {/* =========================================================
+            READY TO GET INVOLVED? CALLOUT BANNER
+            ========================================================= */}
+        <div className="mission-reveal mt-16 border-2 border-[#10201d] bg-gradient-to-r from-[#10201d] via-[#1b2e2a] to-[#10201d] p-8 text-center shadow-[9px_9px_0_#e53927] md:p-12">
+          <div className="max-w-2xl mx-auto">
+            <h3 className="font-heading text-3xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+              Ready to get involved?
+            </h3>
+            <p className="mt-3 font-mono text-sm text-[#f7f7f2]/80 md:text-base">
+              Start by making your first PR this October.
+            </p>
 
-              <p className="mt-3 font-sans text-sm leading-relaxed text-[#f7f7f2]/85 md:text-base">
-                {item.description}
-              </p>
+            <div className="mt-8 flex justify-center">
+              <Button
+                variant="primary"
+                size="md"
+                href="#upcoming-events"
+                className="shadow-[4px_4px_0_#f5b726]"
+              >
+                Learn More →
+              </Button>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
   );
-}
+}
+

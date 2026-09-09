@@ -11,8 +11,8 @@ const navItems = [
   { label: 'Upcoming Events', target: 'upcoming-events' },
   { label: 'Timeline', target: 'schedule' },
   { label: 'Gallery', target: 'gallery' },
-  { label: 'Contributors', target: 'leaderboard' },
-  { label: 'FAQs', target: 'contact' },
+  { label: 'Leaderboard', target: 'leaderboard' },
+  { label: 'FAQs and Contact Us', target: 'contact' },
 ];
 
 export default function Navbar() {

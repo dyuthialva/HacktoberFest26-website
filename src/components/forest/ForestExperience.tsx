@@ -9,12 +9,7 @@ import Lenis from 'lenis';
 import ForestScene from './ForestScene';
 import Navbar from './Navbar';
 import Button from './Button';
-import {
-  ColorSquares,
-  MLHLogo,
-  DEVLogo,
-  DigitalOceanLogo,
-} from './DecoElements';
+import { ColorSquares } from './DecoElements';
 
 import AboutSection from './AboutSection';
 import UpcomingEventsSection from './UpcomingEventsSection';
@@ -165,29 +160,6 @@ export default function ForestExperience() {
                 >
                   Explore the Journey
                 </Button>
-              </div>
-
-              {/* PARTNERS ROW */}
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-                <div className="flex flex-col items-center gap-2">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-wider text-[#f6c4c1]">
-                    Powered by
-                  </span>
-                  <div className="flex items-center gap-3 border-2 border-[#10201d] bg-[#f7f7f2] px-3.5 py-1.5 shadow-[4px_4px_0_#2e4742]">
-                    <MLHLogo className="h-5 w-auto" />
-                    <span className="font-heading text-base font-bold text-[#10201d]">×</span>
-                    <DEVLogo className="h-5 w-auto text-[#10201d]" />
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-center gap-2">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-wider text-[#f6c4c1]">
-                    Founded by
-                  </span>
-                  <div className="flex items-center border-2 border-[#10201d] bg-[#f7f7f2] px-3.5 py-1.5 shadow-[4px_4px_0_#2e4742]">
-                    <DigitalOceanLogo className="h-5 w-auto" />
-                  </div>
-                </div>
               </div>
             </div>
           </div>
