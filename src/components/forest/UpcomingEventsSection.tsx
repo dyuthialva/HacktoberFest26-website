@@ -324,19 +324,11 @@ export default function UpcomingEventsSection() {
                       {evt.title}
                     </h3>
 
-                    {/* TIME & LOCATION */}
-                    <div className="mt-4 space-y-1.5 border-y border-[#10201d]/10 py-3 font-mono text-xs text-[#34433f]">
+                    {/* TIME */}
+                    <div className="mt-4 border-y border-[#10201d]/10 py-3 font-mono text-xs text-[#34433f]">
                       <div className="flex items-center gap-2">
                         <Clock className="h-3.5 w-3.5 text-[#e53927] shrink-0" />
                         <span>{evt.time}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-3.5 w-3.5 text-[#3d5f58] shrink-0" />
-                        <span className="truncate">{evt.location}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Users className="h-3.5 w-3.5 text-[#8bb2de] shrink-0" />
-                        <span>Hosted by {evt.host}</span>
                       </div>
                     </div>
 
@@ -344,18 +336,6 @@ export default function UpcomingEventsSection() {
                     <p className="mt-4 font-sans text-sm leading-relaxed text-[#10201d]/80">
                       {evt.description}
                     </p>
-
-                    {/* TAGS */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {evt.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="bg-[#e4e5da] px-2 py-0.5 font-mono text-[10px] text-[#2e4742]"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
                   {/* BOTTOM ACTION BAR */}
@@ -377,30 +357,6 @@ export default function UpcomingEventsSection() {
               );
             })
           )}
-        </div>
-
-        {/* HOST A FEST CALLOUT BANNER */}
-        <div className="mt-14 border-2 border-[#10201d] bg-[#3d5f58] p-8 text-[#f7f7f2] shadow-[7px_7px_0_#10201d] md:p-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#8bb2de]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Bring the Fest to your region</span>
-              </div>
-              <h3 className="font-heading mt-2 text-3xl font-extrabold tracking-tight md:text-4xl text-[#f7f7f2]">
-                Don&apos;t see your city on the list?
-              </h3>
-              <p className="mt-2 max-w-xl font-sans text-sm text-[#f7f7f2]/85 md:text-base">
-                You can organize an official Hacktoberfest Fest in your college, co-working space, or meetup. We supply the complete curriculum, organizer badges, and participant swag box.
-              </p>
-            </div>
-
-            <div className="shrink-0">
-              <Button variant="gold" size="md" href="#register">
-                Apply to Host a Fest →
-              </Button>
-            </div>
-          </div>
         </div>
       </div>
     </section>

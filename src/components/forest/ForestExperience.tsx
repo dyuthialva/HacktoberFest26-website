@@ -18,7 +18,6 @@ import {
 
 import AboutSection from './AboutSection';
 import UpcomingEventsSection from './UpcomingEventsSection';
-import EventSection from './EventSection';
 import ScheduleSection from './ScheduleSection';
 import GallerySection from './GallerySection';
 import LeaderboardSection from './LeaderboardSection';
@@ -273,7 +272,6 @@ export default function ForestExperience() {
       <div className="relative z-40 border-t-2 border-[#10201d]">
         <AboutSection />
         <UpcomingEventsSection />
-        <EventSection />
         <ScheduleSection />
         <GallerySection />
         <LeaderboardSection />

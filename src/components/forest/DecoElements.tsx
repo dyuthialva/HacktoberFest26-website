@@ -236,3 +236,88 @@ export function DigitalOceanLogo({ className = '' }: { className?: string }) {
     </div>
   );
 }
+
+/**
+ * PCCOE ACM Chapter Logo SVG
+ */
+export function PccoeAcmLogo({ className = 'h-16 w-auto' }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1000 1000"
+      className={className}
+      aria-label="PCCOE ACM Logo"
+    >
+      {/* Top Cyan Diamond Angle */}
+      <polyline
+        points="285,265 500,50 690,240"
+        stroke="#0090D8"
+        strokeWidth="58"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        strokeMiterlimit="10"
+        fill="none"
+      />
+
+      {/* Right Navy Solid Diamond Corner / Chevron */}
+      <polyline
+        points="640,280 945,500 640,720"
+        stroke="#005A9C"
+        strokeWidth="58"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        strokeMiterlimit="10"
+        fill="none"
+      />
+
+      {/* Navy Bottom Bar under PCCOE */}
+      <line
+        x1="440"
+        y1="720"
+        x2="650"
+        y2="720"
+        stroke="#005A9C"
+        strokeWidth="58"
+        strokeLinecap="square"
+      />
+
+      {/* Bottom Cyan Diamond Chevron */}
+      <polyline
+        points="245,695 500,950 690,760"
+        stroke="#0090D8"
+        strokeWidth="58"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        strokeMiterlimit="10"
+        fill="none"
+      />
+
+      {/* Text: "acm" (Bright Cyan/Blue) */}
+      <text
+        x="18"
+        y="580"
+        fill="#0090D8"
+        fontFamily="sans-serif"
+        fontWeight="900"
+        fontSize="360"
+        letterSpacing="-12"
+      >
+        acm
+      </text>
+
+      {/* Text: "PCCOE" (Deep Navy) */}
+      <text
+        x="400"
+        y="665"
+        fill="#005A9C"
+        fontFamily="sans-serif"
+        fontWeight="900"
+        fontSize="115"
+        letterSpacing="2"
+      >
+        PCCOE
+      </text>
+    </svg>
+  );
+}
+
