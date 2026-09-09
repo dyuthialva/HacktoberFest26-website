@@ -3,7 +3,7 @@
 import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { CLEARING_Z } from './ForestScene';
+import { PATH_CURVE } from './ForestCurve';
 
 interface PhoenixProps {
   progressRef: React.MutableRefObject<number>;
@@ -32,7 +32,7 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
 
   const emberSeeds = useMemo(() => {
     return Array.from({ length: 20 }, (_, i) => ({
-      offsetZ: -0.6 - (i * 0.32),
+      offsetZ: -0.6 - i * 0.32,
       spreadX: Math.sin(i * 1.7) * 0.45,
       spreadY: Math.cos(i * 1.3) * 0.3,
       scale: 0.08 + Math.sin(i) * 0.04,
@@ -48,36 +48,31 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
     const t = clock.getElapsedTime();
     const p = progressRef.current;
 
-    const currentCamZ = 26 + (-132 - 26) * p;
-    const clearingBlend = THREE.MathUtils.smoothstep(p, 0.65, 0.95);
+    // 1. Calculate path trajectory ahead of user scroll position
+    const lookAheadU = Math.min(p + 0.08, 1.0);
+    const pathPoint = PATH_CURVE.getPointAt(lookAheadU);
+    const pathTangent = PATH_CURVE.getTangentAt(lookAheadU);
 
-    const flightAngle = t * 0.55;
-    const pathRadiusX = THREE.MathUtils.lerp(4.2, 17, clearingBlend);
-    const pathRadiusZ = THREE.MathUtils.lerp(5.5, 17, clearingBlend);
+    // 2. ADJUSTED ALTITUDE: Raised path offset to +4.5 for ideal clearance
+    const targetY = pathPoint.y + 4.5 + Math.sin(t * 1.2) * 1.0;
+    const targetX = pathPoint.x + Math.sin(t * 0.6) * 1.4;
+    const targetZ = pathPoint.z;
 
-    const targetX = Math.sin(flightAngle) * pathRadiusX;
-    const targetY = THREE.MathUtils.lerp(
-      6.2 + Math.sin(t * 1.1) * 1.2,
-      13.5 + Math.sin(t * 0.8) * 1.8,
-      clearingBlend
-    );
-    const targetZ =
-      THREE.MathUtils.lerp(currentCamZ - 17, CLEARING_Z + 10, clearingBlend) +
-      Math.cos(flightAngle) * pathRadiusZ;
-
+    // Smooth movement interpolation
     phoenixGroupRef.current.position.x += (targetX - phoenixGroupRef.current.position.x) * 0.08;
     phoenixGroupRef.current.position.y += (targetY - phoenixGroupRef.current.position.y) * 0.08;
     phoenixGroupRef.current.position.z += (targetZ - phoenixGroupRef.current.position.z) * 0.08;
 
-    const dx = Math.cos(flightAngle) * pathRadiusX;
-    const dz = -Math.sin(flightAngle) * pathRadiusZ;
-    const yaw = Math.atan2(dx, dz);
+    // 3. Orient Phoenix along trajectory curve tangent
+    const yaw = Math.atan2(pathTangent.x, pathTangent.z) + Math.PI;
     phoenixGroupRef.current.rotation.y = yaw;
 
-    const bank = -Math.sin(flightAngle) * 0.45;
+    // Bank into trajectory curves smoothly
+    const bank = -pathTangent.x * 0.55;
     phoenixGroupRef.current.rotation.z = bank;
-    phoenixGroupRef.current.rotation.x = Math.cos(t * 0.9) * 0.12;
+    phoenixGroupRef.current.rotation.x = Math.cos(t * 0.9) * 0.1;
 
+    // 4. Wing Flap Dynamics
     const flapCycle = Math.sin(t * 3.5);
     const wingAngle = flapCycle * 0.55;
 
@@ -90,6 +85,7 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
       rightWingRef.current.rotation.y = Math.abs(flapCycle) * 0.12;
     }
 
+    // 5. Tail Wave Dynamics
     if (tailGroupRef.current) {
       tailGroupRef.current.children.forEach((ribbon, idx) => {
         const wave = Math.sin(t * 4.2 - idx * 0.8) * 0.35;
@@ -99,6 +95,7 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
       });
     }
 
+    // 6. Light & Particles
     if (auraLightRef.current) {
       auraLightRef.current.intensity = 14 + Math.sin(t * 5) * 5;
     }
@@ -116,7 +113,7 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
   });
 
   return (
-    <group ref={phoenixGroupRef} position={[0, 10, 0]}>
+    <group ref={phoenixGroupRef} position={[0, 4.5, 0]}>
       <pointLight
         ref={auraLightRef}
         color={PHOENIX_COLORS.glow}
