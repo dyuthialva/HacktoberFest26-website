@@ -134,7 +134,7 @@ export default function ForestExperience() {
               <ColorSquares className="justify-center mb-5" />
 
               <p className="font-mono text-[0.74rem] uppercase tracking-[0.1em] text-[#f6c4c1] md:text-[0.82rem]">
-                October 2026 · 300+ events · In person and online
+                October 2026
               </p>
 
               <h1 className="font-heading mt-4 text-5xl font-extrabold tracking-[-0.04em] text-[#f7f7f2] md:text-7xl lg:text-8xl leading-[0.92]">
@@ -143,10 +143,8 @@ export default function ForestExperience() {
                 <span className="text-[#8bb2de]">AI belongs to everyone.</span>
               </h1>
 
-              <p className="mx-auto mt-6 max-w-2xl font-sans text-sm leading-7 text-[#f7f7f2]/90 md:text-base md:leading-8">
-                Bring Hacktoberfest to your city. Host a one-day fest to give your
-                community the tools and knowledge to experiment and build with
-                open source AI. Snacks and swag, on us.
+              <p className="mx-auto mt-6 max-w-4xl font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug text-[#f7f7f2]">
+                Presented by PCCoE ACM. Your journey into open source begins now.
               </p>
 
               {/* ACTION BUTTONS */}
@@ -207,19 +205,17 @@ export default function ForestExperience() {
               <ColorSquares className="justify-center mb-5" />
 
               <p className="font-mono text-[0.74rem] uppercase tracking-[0.1em] text-[#f6c4c1] md:text-[0.82rem]">
-                Four Timeless Pillars
+                Make Timeless Contributions
               </p>
 
               <h2 className="font-heading mt-4 text-4xl font-extrabold tracking-[-0.04em] text-[#f7f7f2] md:text-6xl lg:text-7xl leading-[0.94]">
-                Quality over quantity.
+                From Campus
                 <br />
-                <span className="text-[#e97b77]">Community above all.</span>
+                <span className="text-[#e97b77]">to Open Source.</span>
               </h2>
 
-              <p className="mx-auto mt-6 max-w-2xl font-sans text-sm leading-7 text-[#f7f7f2]/90 md:text-base md:leading-8">
-                Whether you’re writing documentation, fine-tuning an open-weight
-                model, or squashing your first bug — every meaningful contribution
-                nurtures the open-source forest.
+              <p className="mx-auto mt-6 max-w-4xl font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug text-[#f7f7f2]">
+                Learn, build, collaborate, and make your first contribution to the open-source world.
               </p>
             </div>
           </div>
@@ -238,14 +234,13 @@ export default function ForestExperience() {
               <span className="tag-hacktober-red">Sanctuary Entrance</span>
 
               <h2 className="font-heading mt-5 text-4xl font-extrabold tracking-[-0.04em] text-[#10201d] md:text-6xl leading-[0.94]">
-                You Have Reached
+                Welcome to
                 <br />
-                <span className="text-[#3d5f58]">The Clearing.</span>
+                <span className="text-[#3d5f58]">PCCOE&apos;s HacktoberFest 2026</span>
               </h2>
 
-              <p className="mx-auto mt-5 max-w-md font-sans text-sm leading-7 text-[#10201d]/75">
-                The trail opens into the Hacktoberfest sanctuary. Connect with 300+
-                events and start building today.
+              <p className="mx-auto mt-5 max-w-xl font-sans text-base leading-relaxed text-[#10201d]/85 md:text-lg md:leading-8 font-medium">
+                The trail opens into the Hacktoberfest sanctuary. Connect with our events and start building today.
               </p>
 
               <Button
