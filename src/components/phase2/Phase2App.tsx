@@ -40,6 +40,10 @@ interface Phase2AppProps {
 export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
   // Modal & Tab States
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+  const [galleryFilter, setGalleryFilter] = useState('all');
+  const [leaderboardTab, setLeaderboardTab] = useState<'contributors' | 'maintainers' | 'speed'>('contributors');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
   
   // Registration Form State
   const [regRole, setRegRole] = useState<'contributor' | 'maintainer' | 'organization'>('contributor');
@@ -48,6 +52,18 @@ export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
   const [rewardChoice, setRewardChoice] = useState<'tree' | 'badge' | 'both'>('tree');
   const [isRegistered, setIsRegistered] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Gallery Item Preview Modal
+  const [selectedGalleryItem, setSelectedGalleryItem] = useState<{
+    id: number;
+    title: string;
+    category: string;
+    description: string;
+    tags: string[];
+    author: string;
+    stars?: number;
+    badgeUrl?: string;
+  } | null>(null);
 
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,6 +83,109 @@ export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
       });
     }, 600);
   };
+
+  // Mock Gallery Items
+  const galleryItems = [
+    {
+      id: 1,
+      title: 'NextForge / UI Framework',
+      category: 'repos',
+      description: 'Ultra-lightweight React component library engineered for high-performance spatial interfaces.',
+      tags: ['TypeScript', 'Next.js', 'Tailwind'],
+      author: '@openforest',
+      stars: 4890,
+      gradient: 'from-[#3D5F58] to-[#10201D]',
+    },
+    {
+      id: 2,
+      title: '2026 Forest Guardian Badge',
+      category: 'badges',
+      description: 'Limited edition holographic badge awarded to participants planting trees in the 2026 sanctuary.',
+      tags: ['Holopin', 'Digital Collectible', 'Tree-Nation'],
+      author: 'Hacktoberfest Org',
+      gradient: 'from-[#10201D] to-[#3D5F58]',
+    },
+    {
+      id: 3,
+      title: 'RustGL Vector Engine',
+      category: 'repos',
+      description: 'Zero-overhead 3D spatial renderer written in WebAssembly and Rust for WebGPU.',
+      tags: ['Rust', 'Wasm', 'WebGPU'],
+      author: '@rustcean_dev',
+      stars: 3210,
+      gradient: 'from-[#3D5F58] to-[#10201D]',
+    },
+    {
+      id: 4,
+      title: 'Atmospheric Teal Forest 4K',
+      category: 'art',
+      description: 'Official Hacktoberfest 2026 high-resolution aesthetic wallpaper pack crafted by community artists.',
+      tags: ['Artwork', '4K Wallpaper', 'Aesthetics'],
+      author: '@canopy_arts',
+      gradient: 'from-[#10201D] to-[#26443E]',
+    },
+    {
+      id: 5,
+      title: 'DeepGit PR Analytics Bot',
+      category: 'repos',
+      description: 'GitHub Action to automatically validate Hacktoberfest PR standards, anti-spam filters, and quality tags.',
+      tags: ['GitHub Actions', 'Python', 'AI'],
+      author: '@dev_stewards',
+      stars: 1850,
+      gradient: 'from-[#3D5F58] to-[#10201D]',
+    },
+    {
+      id: 6,
+      title: '2026 Grandmaster Patch',
+      category: 'badges',
+      description: 'Awarded to contributors with 8+ merged PRs across distinct repositories during October.',
+      tags: ['Achievement', 'Special Edition'],
+      author: 'Hacktoberfest Org',
+      gradient: 'from-[#10201D] to-[#3D5F58]',
+    },
+  ];
+
+  const filteredGallery = galleryItems.filter((item) => {
+    if (galleryFilter === 'all') return true;
+    return item.category === galleryFilter;
+  });
+
+  // Mock Leaderboard Data
+  const leaderboardData = [
+    { rank: 1, name: 'elena_vasquez', prs: 14, country: '🇪🇸 Spain', tier: 'Grandmaster', time: '18h ago', repo: 'reactjs/core' },
+    { rank: 2, name: 'kenji_sato', prs: 12, country: '🇯🇵 Japan', tier: 'Grandmaster', time: '1d ago', repo: 'rust-lang/cargo' },
+    { rank: 3, name: 'amara_okonkwo', prs: 9, country: '🇳🇬 Nigeria', tier: 'Champion', time: '2d ago', repo: 'tailwind/postcss' },
+    { rank: 4, name: 'lucas_silva', prs: 8, country: '🇧🇷 Brazil', tier: 'Champion', time: '2d ago', repo: 'threejs/webgl' },
+    { rank: 5, name: 'sophie_mueller', prs: 6, country: '🇩🇪 Germany', tier: 'Maintainer', time: '3d ago', repo: 'openforest/nextforge' },
+    { rank: 6, name: 'aravind_nair', prs: 5, country: '🇮🇳 India', tier: 'Contributor', time: '3d ago', repo: 'python/cpython' },
+    { rank: 7, name: 'claire_dubois', prs: 4, country: '🇫🇷 France', tier: 'Contributor', time: '4d ago', repo: 'vuejs/core' },
+    { rank: 8, name: 'marcus_vance', prs: 4, country: '🇺🇸 USA', tier: 'Contributor', time: '4d ago', repo: 'denoland/deno' },
+  ];
+
+  const filteredLeaderboard = leaderboardData.filter((item) =>
+    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    item.repo.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  // FAQs
+  const faqs = [
+    {
+      q: 'What counts as a valid Hacktoberfest 2026 Pull Request?',
+      a: 'A pull request must be submitted between October 1 and October 31 UTC to a public repository with the `hacktoberfest` topic or labeled `hacktoberfest-accepted`. The PR must be merged, approved by a maintainer, or tagged as accepted.',
+    },
+    {
+      q: 'How does the Tree-Nation tree planting initiative work?',
+      a: 'In partnership with Tree-Nation, Hacktoberfest will plant a real tree on behalf of the first 50,000 completers who opt for the tree planting track instead of physical swag. You will receive a unique verifiable digital certificate with your tree’s exact GPS coordinates and species info.',
+    },
+    {
+      q: 'What is the policy regarding AI-generated or spam pull requests?',
+      a: 'We strictly enforce anti-spam guidelines. Uncurated AI-generated pull requests, automated typo fixes, and low-effort spam will result in a ban from Hacktoberfest 2026. Maintainers have full discretion to mark invalid PRs with the `spam` or `invalid` label.',
+    },
+    {
+      q: 'Can maintainers participate and earn rewards?',
+      a: 'Yes! Maintainers who review and merge Hacktoberfest PRs in registered repositories can register under the Maintainer track to receive exclusive maintainer badges and recognition.',
+    },
+  ];
 
   return (
     <div className="relative z-20 w-full min-h-screen bg-[#3D5F58] text-[#F7F7F2]">
@@ -89,6 +208,18 @@ export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
 
         {/* Section Navigation Links */}
         <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#showcase" className="text-[#F7F7F2]/80 hover:text-[#8BB2DE] transition-colors">
+            Showcase
+          </a>
+          <a href="#leaderboard" className="text-[#F7F7F2]/80 hover:text-[#8BB2DE] transition-colors">
+            Leaderboard
+          </a>
+          <a href="#faq" className="text-[#F7F7F2]/80 hover:text-[#8BB2DE] transition-colors">
+            Rules & FAQ
+          </a>
+          <a href="#community" className="text-[#F7F7F2]/80 hover:text-[#8BB2DE] transition-colors">
+            Community
+          </a>
         </div>
 
         {/* Action Buttons */}
@@ -130,7 +261,7 @@ export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
             </h1>
             
             <p className="text-sm sm:text-base text-[#F7F7F2]/85 leading-relaxed mb-8 max-w-2xl">
-              You have completed the forest traversal. Welcome to the central hub where you can track submissions and register your GitHub profile.
+              You have completed the forest traversal. Welcome to the central hub where you can track submissions, discover curated repositories, view leaderboard standings, and register your GitHub profile.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -170,6 +301,248 @@ export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
             <div className="bg-[#10201D]/70 p-4 rounded-2xl border border-[#8BB2DE]/20">
               <div className="text-2xl sm:text-3xl font-black text-[#F7F7F2]">142</div>
               <div className="text-xs text-[#8BB2DE] uppercase tracking-wider font-semibold mt-1">Countries Active</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- SECTION 1: SHOWCASE & GALLERY --- */}
+      <section id="showcase" className="px-6 py-16 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#8BB2DE] font-semibold mb-2">
+              <Layers className="w-4 h-4" />
+              <span>Ecosystem Showcase</span>
+            </div>
+            <h2 className="text-3xl font-extrabold text-[#F7F7F2]">Curated Repos & Collectibles</h2>
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex items-center gap-2 bg-[#10201D] p-1.5 rounded-full border border-[#8BB2DE]/20 overflow-x-auto">
+            {[
+              { id: 'all', label: 'All Artifacts' },
+              { id: 'repos', label: 'Featured Repos' },
+              { id: 'badges', label: 'Badges' },
+              { id: 'art', label: 'Art & Wallpapers' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setGalleryFilter(tab.id)}
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all ${
+                  galleryFilter === tab.id
+                    ? 'bg-[#8BB2DE] text-[#10201D] font-bold shadow-sm'
+                    : 'text-[#F7F7F2]/70 hover:text-[#F7F7F2]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Gallery Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredGallery.map((item) => (
+            <div
+              key={item.id}
+              onClick={() => setSelectedGalleryItem(item)}
+              className="group glass-panel p-6 rounded-2xl border border-[#8BB2DE]/20 hover:border-[#8BB2DE]/60 transition-all duration-300 cursor-pointer flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-[10px] uppercase font-mono tracking-wider px-2.5 py-1 rounded-md bg-[#10201D] text-[#8BB2DE] border border-[#8BB2DE]/30">
+                    {item.category}
+                  </span>
+                  {item.stars && (
+                    <span className="flex items-center gap-1 text-xs text-[#E97B77] font-semibold">
+                      <Flame className="w-3.5 h-3.5" />
+                      {item.stars.toLocaleString()} stars
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-lg font-bold text-[#F7F7F2] group-hover:text-[#8BB2DE] transition-colors mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-[#F7F7F2]/80 leading-relaxed mb-6">
+                  {item.description}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] px-2 py-0.5 rounded bg-[#3D5F58]/60 text-[#F7F7F2]/90 border border-[#8BB2DE]/15"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-[#8BB2DE]/15 text-xs text-[#F7F7F2]/60">
+                  <span>By {item.author}</span>
+                  <span className="text-[#8BB2DE] group-hover:translate-x-1 transition-transform flex items-center gap-1 font-medium">
+                    View Details →
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* --- SECTION 2: LEADERBOARD & LIVE SPRINT FEED --- */}
+      <section id="leaderboard" className="px-6 py-16 max-w-7xl mx-auto">
+        <div className="glass-panel p-8 rounded-3xl border border-[#8BB2DE]/25">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#E97B77] font-semibold mb-2">
+                <Award className="w-4 h-4" />
+                <span>Global Rankings</span>
+              </div>
+              <h2 className="text-3xl font-extrabold text-[#F7F7F2]">Community Contribution Leaderboard</h2>
+            </div>
+
+            {/* Search Bar */}
+            <div className="relative w-full md:w-72">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8BB2DE]" />
+              <input
+                type="text"
+                placeholder="Search hacker or repo..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 rounded-full bg-[#10201D] border border-[#8BB2DE]/30 text-xs text-[#F7F7F2] placeholder-[#F7F7F2]/40 focus:outline-none focus:border-[#8BB2DE]"
+              />
+            </div>
+          </div>
+
+          {/* Leaderboard Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#8BB2DE]/20 text-[#8BB2DE] uppercase tracking-wider font-semibold">
+                  <th className="py-3 px-4">Rank</th>
+                  <th className="py-3 px-4">Hacker</th>
+                  <th className="py-3 px-4">Country</th>
+                  <th className="py-3 px-4">Progress / PRs</th>
+                  <th className="py-3 px-4">Tier</th>
+                  <th className="py-3 px-4">Latest Merged Repo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#8BB2DE]/10 text-[#F7F7F2]">
+                {filteredLeaderboard.map((row) => (
+                  <tr key={row.rank} className="hover:bg-[#10201D]/60 transition-colors">
+                    <td className="py-3 px-4 font-mono font-bold text-sm text-[#8BB2DE]">
+                      #{row.rank}
+                    </td>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-2 font-medium">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#3D5F58] to-[#8BB2DE] flex items-center justify-center text-[10px] font-bold text-[#10201D]">
+                          {row.name.charAt(0).toUpperCase()}
+                        </div>
+                        <span>@{row.name}</span>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 text-[#F7F7F2]/80">{row.country}</td>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 bg-[#10201D] h-2 rounded-full overflow-hidden border border-[#8BB2DE]/20">
+                          <div
+                            className="bg-gradient-to-r from-[#8BB2DE] to-[#E97B77] h-full"
+                            style={{ width: `${Math.min(100, (row.prs / 4) * 100)}%` }}
+                          />
+                        </div>
+                        <span className="font-mono font-bold text-[#E97B77]">{row.prs} PRs</span>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#10201D] text-[#8BB2DE] border border-[#8BB2DE]/30 font-semibold text-[10px]">
+                        {row.tier}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4 font-mono text-[#F7F7F2]/75">{row.repo}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* --- SECTION 3: RULES & FAQ --- */}
+      <section id="faq" className="px-6 py-16 max-w-5xl mx-auto">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#8BB2DE] font-semibold mb-2">
+            <Shield className="w-4 h-4" />
+            <span>Rules of Engagement</span>
+          </div>
+          <h2 className="text-3xl font-extrabold text-[#F7F7F2]">Frequently Asked Questions</h2>
+          <p className="text-xs sm:text-sm text-[#F7F7F2]/80 mt-1 max-w-lg mx-auto">
+            Everything you need to know about submissions, verification, and environmental rewards.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = expandedFaq === idx;
+            return (
+              <div
+                key={idx}
+                className="glass-panel rounded-2xl border border-[#8BB2DE]/20 overflow-hidden transition-colors"
+              >
+                <button
+                  onClick={() => setExpandedFaq(isOpen ? null : idx)}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#F7F7F2] hover:text-[#8BB2DE] transition-colors"
+                >
+                  <span>{faq.q}</span>
+                  {isOpen ? (
+                    <ChevronUp className="w-4 h-4 text-[#8BB2DE] shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-[#F7F7F2]/60 shrink-0" />
+                  )}
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-5 text-xs sm:text-sm text-[#F7F7F2]/80 leading-relaxed border-t border-[#8BB2DE]/10 pt-3">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* --- SECTION 4: COMMUNITY & SPRINT CALL TO ACTION --- */}
+      <section id="community" className="px-6 py-16 max-w-7xl mx-auto">
+        <div className="bg-gradient-to-br from-[#10201D] to-[#3D5F58] p-8 sm:p-12 rounded-3xl border border-[#8BB2DE]/30 text-center relative overflow-hidden shadow-2xl">
+          <div className="max-w-2xl mx-auto relative z-10">
+            <div className="w-12 h-12 rounded-2xl bg-[#8BB2DE]/20 border border-[#8BB2DE]/40 flex items-center justify-center text-[#8BB2DE] mx-auto mb-4">
+              <MessageSquare className="w-6 h-6" />
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F7F7F2] mb-3">
+              Join the Global Forest of Coders
+            </h2>
+            <p className="text-xs sm:text-sm text-[#F7F7F2]/85 leading-relaxed mb-6">
+              Connect on Discord, exchange PR reviews, attend regional virtual meetups, and celebrate open source collaboration with thousands of creators worldwide.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={() => setIsRegisterOpen(true)}
+                className="px-6 py-3 rounded-full bg-[#E97B77] text-[#10201D] font-bold text-sm hover:brightness-110 shadow-lg transition-all"
+              >
+                Register for Hacktoberfest 2026
+              </button>
+              <a
+                href="https://discord.gg/hacktoberfest"
+                target="_blank"
+                rel="noreferrer"
+                className="px-6 py-3 rounded-full bg-[#10201D] text-[#8BB2DE] font-semibold text-sm border border-[#8BB2DE]/40 hover:bg-[#3D5F58]/50 transition-all flex items-center gap-2"
+              >
+                <Globe className="w-4 h-4" />
+                <span>Join Official Discord</span>
+              </a>
             </div>
           </div>
         </div>
@@ -370,6 +743,44 @@ export const Phase2App: React.FC<Phase2AppProps> = ({ onWalkAgain }) => {
         </div>
       )}
 
+      {/* --- GALLERY ITEM MODAL --- */}
+      {selectedGalleryItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+          <div className="relative w-full max-w-md bg-[#10201D] border border-[#8BB2DE]/40 rounded-3xl p-6 shadow-2xl">
+            <button
+              onClick={() => setSelectedGalleryItem(null)}
+              className="absolute top-4 right-4 text-[#F7F7F2]/60 hover:text-[#F7F7F2] p-1.5 rounded-full hover:bg-[#3D5F58]/40 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-[#3D5F58] text-[#8BB2DE] mb-2 inline-block">
+              {selectedGalleryItem.category}
+            </span>
+            <h3 className="text-xl font-bold text-[#F7F7F2] mb-2">
+              {selectedGalleryItem.title}
+            </h3>
+            <p className="text-xs text-[#F7F7F2]/80 leading-relaxed mb-4">
+              {selectedGalleryItem.description}
+            </p>
+            <div className="flex flex-wrap gap-1.5 mb-6">
+              {selectedGalleryItem.tags.map((t) => (
+                <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-[#3D5F58]/60 text-[#8BB2DE]">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <a
+              href="https://github.com/topics/hacktoberfest"
+              target="_blank"
+              rel="noreferrer"
+              className="w-full py-2.5 rounded-xl bg-[#8BB2DE] text-[#10201D] font-bold text-xs flex items-center justify-center gap-2 hover:brightness-110 transition-all"
+            >
+              <GithubIcon className="w-4 h-4" />
+              <span>Inspect on GitHub</span>
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

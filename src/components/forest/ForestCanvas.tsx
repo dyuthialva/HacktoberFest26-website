@@ -443,12 +443,10 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const vel = stateRef.current.velocity;
       const mouse = stateRef.current.mousePos;
 
-      // Map progress (0.0 to 0.94) to spline traversal progress (0.0 to 1.0)
       const clampedP = Math.min(Math.max(p, 0), 1);
-      const targetU = Math.min(clampedP / 0.94, 1.0);
+      const targetU = Math.min(clampedP / 0.88, 1.0);
 
-      // Smooth cinematic camera traversal lerp along the organic spline
-      currentU += (targetU - currentU) * 0.16;
+      currentU += (targetU - currentU) * 0.075;
 
       const splineInfo = getPathInfoAtDistance(currentU);
       const camBasePos = splineInfo.pt;
@@ -479,25 +477,21 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       rawLookTarget.x += mouse.x * 2.8;
       rawLookTarget.y += eyeHeight * 0.85 + mouse.y * 1.6;
 
-      currentLookTarget.lerp(rawLookTarget, 0.18);
+      currentLookTarget.lerp(rawLookTarget, 0.1);
       camera.lookAt(currentLookTarget);
 
       const curveTilt = tangent.x * -0.06;
       camera.rotation.z = curveTilt + bobX * 0.2;
 
-      // Volumetric Fog & Atmospheric transitions according to depth
-      if (currentU < 0.20) {
-        // Entrance: Thick mysterious dark fog
+      if (currentU < 0.22) {
         sceneFog.density = 0.019 - currentU * 0.015;
         scene.background = primaryFogColor;
-      } else if (currentU < 0.82) {
-        // Mid-forest: Atmospheric muted teal
-        const midT = (currentU - 0.20) / 0.62;
+      } else if (currentU < 0.84) {
+        const midT = (currentU - 0.22) / 0.62;
         sceneFog.density = 0.013 - midT * 0.004;
         sceneFog.color.lerpColors(primaryFogColor, midFogColor, midT);
       } else {
-        // The Clearing: Fog recedes completely, warm cream light enters
-        const clearT = Math.min((currentU - 0.82) / 0.18, 1.0);
+        const clearT = (currentU - 0.84) / 0.16;
         sceneFog.density = Math.max(0.009 - clearT * 0.006, 0.003);
         sceneFog.color.lerpColors(midFogColor, clearingFogColor, clearT);
         ambientLight.intensity = 1.5 + clearT * 1.3;
@@ -517,14 +511,13 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
         m.crystal.position.y = 1.3 + Math.sin(now * 0.003 + idx) * 0.15;
       });
 
-      // Audio milestone triggers
-      if (Math.abs(currentU - 0.15) < 0.03 && lastChimeProgress !== 1) {
+      if (Math.abs(currentU - 0.22) < 0.03 && lastChimeProgress !== 1) {
         audioManager.playDiscoveryChime('blue');
         lastChimeProgress = 1;
-      } else if (Math.abs(currentU - 0.45) < 0.03 && lastChimeProgress !== 2) {
+      } else if (Math.abs(currentU - 0.48) < 0.03 && lastChimeProgress !== 2) {
         audioManager.playDiscoveryChime('coral');
         lastChimeProgress = 2;
-      } else if (Math.abs(currentU - 0.75) < 0.03 && lastChimeProgress !== 3) {
+      } else if (Math.abs(currentU - 0.72) < 0.03 && lastChimeProgress !== 3) {
         audioManager.playDiscoveryChime('blue');
         lastChimeProgress = 3;
       }
