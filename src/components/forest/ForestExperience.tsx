@@ -17,6 +17,7 @@ import {
 } from './DecoElements';
 
 import AboutSection from './AboutSection';
+import UpcomingEventsSection from './UpcomingEventsSection';
 import EventSection from './EventSection';
 import ScheduleSection from './ScheduleSection';
 import GallerySection from './GallerySection';
@@ -151,12 +152,12 @@ export default function ForestExperience() {
               {/* ACTION BUTTONS */}
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button
-                  href="#event"
+                  href="#upcoming-events"
                   variant="primary"
                   size="md"
                   className="pointer-events-auto"
                 >
-                  Host a Fest in your city
+                  Register Now
                 </Button>
 
                 <Button
@@ -184,10 +185,10 @@ export default function ForestExperience() {
 
                 <div className="flex flex-col items-center gap-2">
                   <span className="font-mono text-[0.68rem] uppercase tracking-wider text-[#f6c4c1]">
-                    Presenting partner
+                    Founded by
                   </span>
                   <div className="flex items-center border-2 border-[#10201d] bg-[#f7f7f2] px-3.5 py-1.5 shadow-[4px_4px_0_#2e4742]">
-                    <DigitalOceanLogo className="h-5 w-auto text-[#10201d]" />
+                    <DigitalOceanLogo className="h-5 w-auto" />
                   </div>
                 </div>
               </div>
@@ -195,48 +196,48 @@ export default function ForestExperience() {
           </div>
 
           {/* =====================================================
-              CHECKPOINT — THE PILLARS (mid-journey)
+              CHECKPOINT — VALUES (around bend 2)
               ===================================================== */}
           <div
             ref={valuesRef}
-            className="pointer-events-none absolute inset-0 z-[26] flex items-center justify-center px-6 text-center"
+            className="pointer-events-none absolute inset-0 z-[25] flex items-center justify-center px-6 text-center"
             style={{ opacity: 0 }}
           >
-            <div className="max-w-3xl border-2 border-[#10201d] bg-[#2e4742]/95 p-8 shadow-[7px_7px_0_#671912] backdrop-blur-md md:p-12">
-              <ColorSquares className="justify-center mb-4" />
+            <div className="max-w-4xl">
+              <ColorSquares className="justify-center mb-5" />
 
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8bb2de]">
-                The Mission · Sanctuary Values
+              <p className="font-mono text-[0.74rem] uppercase tracking-[0.1em] text-[#f6c4c1] md:text-[0.82rem]">
+                Four Timeless Pillars
               </p>
 
-              <h2 className="font-heading mt-3 text-4xl font-extrabold leading-tight text-[#f7f7f2] md:text-6xl">
-                The Pillars of
+              <h2 className="font-heading mt-4 text-4xl font-extrabold tracking-[-0.04em] text-[#f7f7f2] md:text-6xl lg:text-7xl leading-[0.94]">
+                Quality over quantity.
                 <br />
-                <span className="text-[#f5b726]">Open Innovation.</span>
+                <span className="text-[#e97b77]">Community above all.</span>
               </h2>
 
-              <p className="mx-auto mt-6 max-w-lg font-sans text-sm leading-7 text-[#f7f7f2]/85 md:text-base">
-                Meaningful learning over PR counters. Hands-on experimentation with
-                open-weight models, autonomous agents, and a global developer
-                community that welcomes everyone.
+              <p className="mx-auto mt-6 max-w-2xl font-sans text-sm leading-7 text-[#f7f7f2]/90 md:text-base md:leading-8">
+                Whether you’re writing documentation, fine-tuning an open-weight
+                model, or squashing your first bug — every meaningful contribution
+                nurtures the open-source forest.
               </p>
             </div>
           </div>
 
           {/* =====================================================
-              CHECKPOINT — THE CLEARING (end of journey)
+              CHECKPOINT — CLEARING (trail exit)
               ===================================================== */}
           <div
             ref={clearingRef}
-            className="absolute inset-0 z-[27] flex items-center justify-center px-6 text-center"
+            className="pointer-events-none absolute inset-0 z-[25] flex items-center justify-center px-6 text-center"
             style={{ opacity: 0 }}
           >
-            <div className="max-w-2xl border-2 border-[#10201d] bg-[#f7f7f2] p-8 shadow-[7px_7px_0_#671912] md:p-12">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#e53927]">
-                Forest Canopy Opens
-              </p>
+            <div className="max-w-3xl border-2 border-[#10201d] bg-[#f7f7f2] p-8 shadow-[9px_9px_0_#671912] md:p-12">
+              <ColorSquares className="justify-center mb-4" />
 
-              <h2 className="font-heading mt-3 text-4xl font-extrabold leading-tight text-[#10201d] md:text-6xl">
+              <span className="tag-hacktober-red">Sanctuary Entrance</span>
+
+              <h2 className="font-heading mt-5 text-4xl font-extrabold tracking-[-0.04em] text-[#10201d] md:text-6xl leading-[0.94]">
                 You Have Reached
                 <br />
                 <span className="text-[#3d5f58]">The Clearing.</span>
@@ -276,6 +277,7 @@ export default function ForestExperience() {
           ========================================================= */}
       <div className="relative z-40 border-t-2 border-[#10201d]">
         <AboutSection />
+        <UpcomingEventsSection />
         <EventSection />
         <ScheduleSection />
         <GallerySection />

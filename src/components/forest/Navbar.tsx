@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 
 const navItems = [
   { label: 'Home', target: 'home' },
+  { label: 'Upcoming Events', target: 'upcoming-events' },
   { label: 'Fests', target: 'event' },
   { label: 'Timeline', target: 'schedule' },
   { label: 'Mission', target: 'about' },
