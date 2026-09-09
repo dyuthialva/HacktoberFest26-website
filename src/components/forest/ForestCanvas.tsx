@@ -10,6 +10,12 @@ interface ForestCanvasProps {
   mousePos: { x: number; y: number };
 }
 
+// Simple deterministic PRNG so tree generation is 100% reproducible and never jitters
+const seededRandom = (seed: number) => {
+  const x = Math.sin(seed++) * 10000;
+  return x - Math.floor(x);
+};
+
 export const ForestCanvas: React.FC<ForestCanvasProps> = ({
   progress,
   velocity,
@@ -66,25 +72,23 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     container.appendChild(renderer.domElement);
 
     // --- 3D ORGANIC WINDING SPLINE TRAIL ---
-    // Defined with organic bends, elevation rises/dips, and sightline breaks
     const splinePoints = [
-      new THREE.Vector3(0, 0.0, 12),       // Entrance: straight misty opening
-      new THREE.Vector3(-4.5, 0.4, -20),   // Curves LEFT, climbs slight elevation
-      new THREE.Vector3(-10.5, 1.1, -55),  // Sharp turn around tree cluster, cresting ridge
-      new THREE.Vector3(-6.2, 0.7, -95),   // HOME destination: widens slightly into clearing
-      new THREE.Vector3(2.5, 0.2, -135),   // Bends RIGHT across gentle valley dip
-      new THREE.Vector3(9.8, -0.3, -180),  // Deep RIGHT bend hidden behind dense pine grove
-      new THREE.Vector3(5.5, 0.5, -225),   // ABOUT destination: secluded mossy alcove
-      new THREE.Vector3(-3.0, 0.9, -270),  // Curves LEFT over rising mossy bank, TIMELINE 1
-      new THREE.Vector3(-11.0, 0.3, -315), // Deep S-BEND around ancient boulder, TIMELINE 2 & 3
-      new THREE.Vector3(-4.0, -0.4, -360), // Slopes downward into misty hollow, TIMELINE 4
-      new THREE.Vector3(5.0, 0.2, -405),   // Final bend rounding the dense tree line
-      new THREE.Vector3(0, 0.0, -455),     // Enters wide open Clearing
+      new THREE.Vector3(0, 0.0, 12),
+      new THREE.Vector3(-4.5, 0.4, -20),
+      new THREE.Vector3(-10.5, 1.1, -55),
+      new THREE.Vector3(-6.2, 0.7, -95),
+      new THREE.Vector3(2.5, 0.2, -135),
+      new THREE.Vector3(9.8, -0.3, -180),
+      new THREE.Vector3(5.5, 0.5, -225),
+      new THREE.Vector3(-3.0, 0.9, -270),
+      new THREE.Vector3(-11.0, 0.3, -315),
+      new THREE.Vector3(-4.0, -0.4, -360),
+      new THREE.Vector3(5.0, 0.2, -405),
+      new THREE.Vector3(0, 0.0, -455),
     ];
 
     const pathSpline = new THREE.CatmullRomCurve3(splinePoints, false, 'centripetal', 0.5);
 
-    // Helper to get trail center position & elevation at any Z
     const getPathInfoAtDistance = (u: number) => {
       const clampedU = Math.max(0, Math.min(u, 1));
       const pt = pathSpline.getPointAt(clampedU);
@@ -96,7 +100,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     const ambientLight = new THREE.AmbientLight('#26443E', 1.5);
     scene.add(ambientLight);
 
-    // Directional moon god-rays through trees
     const moonLight = new THREE.DirectionalLight('#8BB2DE', 2.4);
     moonLight.position.set(30, 50, 15);
     scene.add(moonLight);
@@ -105,7 +108,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     fillLight.position.set(-35, 30, -60);
     scene.add(fillLight);
 
-    // Milestone glowing lights positioned organically at trail bends
     const homeLight = new THREE.PointLight('#8BB2DE', 3.8, 38);
     homeLight.position.set(-4.5, 3.5, -95);
     scene.add(homeLight);
@@ -127,7 +129,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     scene.add(clearingLight);
 
     // --- ORGANIC GROUND TERRAIN ---
-    // High-resolution uneven ground with hills and dips hugging the organic spline
     const terrainWidth = 180;
     const terrainLength = 580;
     const terrainSegmentsX = 100;
@@ -141,14 +142,10 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const vx = terrainPos.getX(i);
       const vz = terrainPos.getZ(i);
 
-      // Map Z (-470 to 10) to spline progress u (1 to 0)
       const u = Math.max(0, Math.min((12 - vz) / 467, 1));
       const splinePt = pathSpline.getPointAt(u);
-
-      // Distance from organic trail center
       const distFromTrail = Math.hypot(vx - splinePt.x, vz - splinePt.z);
 
-      // Multi-octave natural terrain hills
       let hillHeight = 0;
       if (distFromTrail > 3.0) {
         const hillNoise1 = Math.sin(vx * 0.08) * Math.cos(vz * 0.04) * 2.8;
@@ -158,7 +155,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
         hillHeight = (hillNoise1 + hillNoise2 + hillNoise3) * blend;
       }
 
-      // Trail base elevation matching spline Y
       const baseElevation = splinePt.y - 0.15;
       terrainPos.setY(i, baseElevation + hillHeight);
     }
@@ -173,8 +169,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
     scene.add(terrainMesh);
 
-    // --- ORGANIC TRAIL RIBBON (CUSTOM MESH FOLLOWING THE SPLINE) ---
-    // Extruded organic path ribbon with variable width and natural irregularities
+    // --- ORGANIC TRAIL RIBBON ---
     const pathSamples = 300;
     const pathRibbonGeo = new THREE.BufferGeometry();
     const ribbonPositions = new Float32Array((pathSamples + 1) * 2 * 3);
@@ -189,7 +184,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const tangent = pathSpline.getTangentAt(u);
       const normal = new THREE.Vector3().crossVectors(tangent, up).normalize();
 
-      // Organic variable path width: narrows to 2.4m in dense turns, widens to 5m in open spots
       const isDestination = Math.abs(u - 0.22) < 0.06 || Math.abs(u - 0.48) < 0.06 || u > 0.85;
       const width = isDestination ? 4.8 : 2.6 + Math.sin(u * 28) * 0.4;
 
@@ -226,15 +220,14 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     pathRibbonGeo.computeVertexNormals();
 
     const pathRibbonMat = new THREE.MeshStandardMaterial({
-      color: 0x1b3530, // Mossy dark teal dirt
+      color: 0x1b3530,
       roughness: 0.9,
       metalness: 0.05,
     });
     const pathRibbonMesh = new THREE.Mesh(pathRibbonGeo, pathRibbonMat);
     scene.add(pathRibbonMesh);
 
-    // --- ORGANIC TREES CLUSTERED AROUND THE WINDING TRAIL ---
-    // Trees follow the spline curve with natural clusters, leaning angles, and branch overhangs
+    // --- STATIC TREES GENERATION ---
     const treeCount = 380;
     const trunkGeo = new THREE.CylinderGeometry(0.32, 0.75, 19, 7);
     const trunkMat = new THREE.MeshStandardMaterial({
@@ -242,6 +235,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       roughness: 0.92,
     });
     const trunkInstanced = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCount);
+    trunkInstanced.matrixAutoUpdate = false; // Prevents runtime re-computation
 
     const foliageGeo = new THREE.ConeGeometry(4.0, 15, 7);
     const foliageMat = new THREE.MeshStandardMaterial({
@@ -250,12 +244,14 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       flatShading: true,
     });
     const foliageInstanced = new THREE.InstancedMesh(foliageGeo, foliageMat, treeCount);
+    foliageInstanced.matrixAutoUpdate = false; // Prevents runtime re-computation
 
     const dummyTrunk = new THREE.Object3D();
     const dummyFoliage = new THREE.Object3D();
 
     let treeIdx = 0;
-    // Generate trees in organic clusters along the spline
+    let seed = 42; // Fixed seed guarantees identical placement on every build/render
+
     for (let u = 0; u <= 1.0; u += 0.0035) {
       if (treeIdx >= treeCount) break;
 
@@ -263,21 +259,17 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const tangent = pathSpline.getTangentAt(u);
       const normal = new THREE.Vector3().crossVectors(tangent, up).normalize();
 
-      // Trees on left and right sides
       const isClearing = u > 0.88;
-      const minOffset = isClearing ? 26 : 3.6; // Close framing along bends, opens at clearing
-
-      // Place 2 to 3 trees per sample slice
-      const treesInSlice = isClearing ? 1 : Math.random() > 0.35 ? 2 : 1;
+      const minOffset = isClearing ? 26 : 3.6;
+      const treesInSlice = isClearing ? 1 : seededRandom(seed++) > 0.35 ? 2 : 1;
 
       for (let t = 0; t < treesInSlice; t++) {
         if (treeIdx >= treeCount) break;
 
-        const side = t === 0 ? (Math.random() > 0.5 ? 1 : -1) : (Math.random() > 0.5 ? 1 : -1);
-        const dist = minOffset + Math.random() * 22;
+        const side = t === 0 ? (seededRandom(seed++) > 0.5 ? 1 : -1) : (seededRandom(seed++) > 0.5 ? 1 : -1);
+        const dist = minOffset + seededRandom(seed++) * 22;
         const treePos = new THREE.Vector3().copy(pt).addScaledVector(normal, side * dist);
 
-        // Calculate ground elevation at tree location
         const uTree = Math.max(0, Math.min((12 - treePos.z) / 467, 1));
         const basePt = pathSpline.getPointAt(uTree);
         const distFromCenter = Math.hypot(treePos.x - basePt.x, treePos.z - basePt.z);
@@ -287,24 +279,22 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
           treeGroundY += hill * Math.min((distFromCenter - 3.0) / 6.0, 1.0);
         }
 
-        const scaleY = 0.75 + Math.random() * 0.65;
+        const scaleY = 0.75 + seededRandom(seed++) * 0.65;
         const treeHeight = 19 * scaleY;
         const trunkY = treeGroundY + treeHeight / 2 - 1.0;
-
-        // Natural organic lean towards the path for foreground trees
-        const leanAngle = (Math.random() - 0.5) * 0.16 + (side * -0.06); // Lean subtly inward
+        const leanAngle = (seededRandom(seed++) - 0.5) * 0.16 + (side * -0.06);
 
         dummyTrunk.position.set(treePos.x, trunkY, treePos.z);
-        dummyTrunk.scale.set(1 + Math.random() * 0.3, scaleY, 1 + Math.random() * 0.3);
-        dummyTrunk.rotation.y = Math.random() * Math.PI * 2;
+        dummyTrunk.scale.set(1 + seededRandom(seed++) * 0.3, scaleY, 1 + seededRandom(seed++) * 0.3);
+        dummyTrunk.rotation.y = seededRandom(seed++) * Math.PI * 2;
         dummyTrunk.rotation.z = leanAngle;
-        dummyTrunk.rotation.x = (Math.random() - 0.5) * 0.08;
+        dummyTrunk.rotation.x = (seededRandom(seed++) - 0.5) * 0.08;
         dummyTrunk.updateMatrix();
         trunkInstanced.setMatrixAt(treeIdx, dummyTrunk.matrix);
 
         dummyFoliage.position.set(treePos.x + Math.sin(leanAngle) * 5, trunkY + 4.5 * scaleY, treePos.z);
-        dummyFoliage.scale.set(1 + Math.random() * 0.4, scaleY * 1.15, 1 + Math.random() * 0.4);
-        dummyFoliage.rotation.y = Math.random() * Math.PI * 2;
+        dummyFoliage.scale.set(1 + seededRandom(seed++) * 0.4, scaleY * 1.15, 1 + seededRandom(seed++) * 0.4);
+        dummyFoliage.rotation.y = seededRandom(seed++) * Math.PI * 2;
         dummyFoliage.rotation.z = leanAngle * 1.2;
         dummyFoliage.updateMatrix();
         foliageInstanced.setMatrixAt(treeIdx, dummyFoliage.matrix);
@@ -318,8 +308,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     scene.add(trunkInstanced);
     scene.add(foliageInstanced);
 
-    // --- MISTY BOULDERS & ENVIRONMENTAL PROPS ALONG THE TRAIL ---
-    // Mossy rocks placed at corners to physically justify trail curves
+    // --- MISTY BOULDERS ---
     const boulderCount = 45;
     const boulderGeo = new THREE.DodecahedronGeometry(1.4, 1);
     const boulderMat = new THREE.MeshStandardMaterial({
@@ -328,6 +317,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       flatShading: true,
     });
     const boulderInstanced = new THREE.InstancedMesh(boulderGeo, boulderMat, boulderCount);
+    boulderInstanced.matrixAutoUpdate = false;
     const dummyBoulder = new THREE.Object3D();
 
     for (let b = 0; b < boulderCount; b++) {
@@ -337,13 +327,13 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const normal = new THREE.Vector3().crossVectors(tangent, up).normalize();
 
       const side = b % 2 === 0 ? 1 : -1;
-      const dist = 2.4 + Math.random() * 4.5; // right at the edge of the path bend
+      const dist = 2.4 + seededRandom(seed++) * 4.5;
       const boulderPos = new THREE.Vector3().copy(pt).addScaledVector(normal, side * dist);
       boulderPos.y = pt.y + 0.4;
 
       dummyBoulder.position.copy(boulderPos);
-      dummyBoulder.scale.set(1 + Math.random() * 0.8, 0.7 + Math.random() * 0.6, 1 + Math.random() * 0.8);
-      dummyBoulder.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+      dummyBoulder.scale.set(1 + seededRandom(seed++) * 0.8, 0.7 + seededRandom(seed++) * 0.6, 1 + seededRandom(seed++) * 0.8);
+      dummyBoulder.rotation.set(seededRandom(seed++) * Math.PI, seededRandom(seed++) * Math.PI, seededRandom(seed++) * Math.PI);
       dummyBoulder.updateMatrix();
       boulderInstanced.setMatrixAt(b, dummyBoulder.matrix);
     }
@@ -356,19 +346,19 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     const particlePositions = new Float32Array(particleCount * 3);
     const particleColors = new Float32Array(particleCount * 3);
 
-    const pColor1 = new THREE.Color('#8BB2DE'); // Powder blue
-    const pColor2 = new THREE.Color('#E97B77'); // Coral
-    const pColor3 = new THREE.Color('#F7F7F2'); // Cream
+    const pColor1 = new THREE.Color('#8BB2DE');
+    const pColor2 = new THREE.Color('#E97B77');
+    const pColor3 = new THREE.Color('#F7F7F2');
 
     for (let i = 0; i < particleCount; i++) {
-      const u = Math.random();
+      const u = seededRandom(seed++);
       const pt = pathSpline.getPointAt(u);
 
-      particlePositions[i * 3] = pt.x + (Math.random() - 0.5) * 36;
-      particlePositions[i * 3 + 1] = pt.y + 0.5 + Math.random() * 8.5;
-      particlePositions[i * 3 + 2] = pt.z + (Math.random() - 0.5) * 15;
+      particlePositions[i * 3] = pt.x + (seededRandom(seed++) - 0.5) * 36;
+      particlePositions[i * 3 + 1] = pt.y + 0.5 + seededRandom(seed++) * 8.5;
+      particlePositions[i * 3 + 2] = pt.z + (seededRandom(seed++) - 0.5) * 15;
 
-      const choice = Math.random();
+      const choice = seededRandom(seed++);
       const col = choice < 0.6 ? pColor1 : choice < 0.82 ? pColor3 : pColor2;
       particleColors[i * 3] = col.r;
       particleColors[i * 3 + 1] = col.g;
@@ -388,7 +378,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // --- 3D MONOLITHS & BEACONS HIDDEN AROUND SPLINE BENDS ---
+    // --- 3D MONOLITHS ---
     const createMonolith = (x: number, y: number, z: number, colorHex: number, height: number = 3.6) => {
       const group = new THREE.Group();
       const geo = new THREE.OctahedronGeometry(0.85, 1);
@@ -418,11 +408,11 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     };
 
     const monoliths = [
-      createMonolith(-4.5, 1.2, -95, 0x8bb2de, 3.2),  // Home: around bend 1
-      createMonolith(7.5, 0.8, -225, 0xe97b77, 3.4),   // About: inside secluded alcove
-      createMonolith(-1.5, 1.2, -270, 0x8bb2de, 2.8),  // Timeline 1: ridge crest
-      createMonolith(-12.5, 0.8, -315, 0xe53927, 3.0), // Timeline 2: S-bend corner
-      createMonolith(-2.5, 0.2, -360, 0x8bb2de, 2.6),  // Timeline 3: descent slope
+      createMonolith(-4.5, 1.2, -95, 0x8bb2de, 3.2),
+      createMonolith(7.5, 0.8, -225, 0xe97b77, 3.4),
+      createMonolith(-1.5, 1.2, -270, 0x8bb2de, 2.8),
+      createMonolith(-12.5, 0.8, -315, 0xe53927, 3.0),
+      createMonolith(-2.5, 0.2, -360, 0x8bb2de, 2.6),
     ];
 
     // --- RESIZE HANDLER ---
@@ -436,7 +426,7 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    // --- RENDER & FIRST-PERSON TRAVERSAL LOOP ---
+    // --- RENDER LOOP ---
     let animationFrameId: number;
     let lastTime = performance.now();
     let currentU = 0;
@@ -453,25 +443,19 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const vel = stateRef.current.velocity;
       const mouse = stateRef.current.mousePos;
 
-      // Map progress (0.0 to 0.88) to spline traversal progress (0.0 to 1.0)
       const clampedP = Math.min(Math.max(p, 0), 1);
       const targetU = Math.min(clampedP / 0.88, 1.0);
 
-      // Smooth cinematic camera traversal lerp along the organic spline
       currentU += (targetU - currentU) * 0.075;
 
-      // Get exact camera position on the winding path
       const splineInfo = getPathInfoAtDistance(currentU);
       const camBasePos = splineInfo.pt;
       const tangent = splineInfo.tangent;
 
-      // Calculate look-ahead point along the curve (breaks line of sight around bends)
-      // Look-ahead distance adapts smoothly so user gazes naturally into oncoming curves
       const lookAheadU = Math.min(currentU + 0.048, 1.0);
       const lookAheadInfo = getPathInfoAtDistance(lookAheadU);
       const rawLookTarget = lookAheadInfo.pt.clone();
 
-      // Human walking head bob: sinusoidal oscillation tied to velocity
       const isWalking = Math.abs(vel) > 0.0001;
       if (isWalking && currentU < 0.98) {
         stateRef.current.cameraBobTime += Math.abs(vel) * delta * 24 + delta * 2;
@@ -483,7 +467,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       const bobY = Math.sin(bobTime * 6) * 0.07 * bobAmount;
       const bobX = Math.cos(bobTime * 3) * 0.04 * bobAmount;
 
-      // First-person eye level height (1.7m)
       const eyeHeight = 1.7;
       camera.position.set(
         camBasePos.x + bobX,
@@ -491,30 +474,23 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
         camBasePos.z
       );
 
-      // Mouse Parallax Gaze & look target smoothing
       rawLookTarget.x += mouse.x * 2.8;
       rawLookTarget.y += eyeHeight * 0.85 + mouse.y * 1.6;
 
       currentLookTarget.lerp(rawLookTarget, 0.1);
       camera.lookAt(currentLookTarget);
 
-      // Subtle natural bank roll into curves
-      const normalVector = new THREE.Vector3().crossVectors(tangent, up).normalize();
       const curveTilt = tangent.x * -0.06;
       camera.rotation.z = curveTilt + bobX * 0.2;
 
-      // Volumetric Fog & Atmospheric transitions according to depth
       if (currentU < 0.22) {
-        // Entrance: Thick mysterious dark fog
         sceneFog.density = 0.019 - currentU * 0.015;
         scene.background = primaryFogColor;
       } else if (currentU < 0.84) {
-        // Mid-forest: Atmospheric muted teal
         const midT = (currentU - 0.22) / 0.62;
         sceneFog.density = 0.013 - midT * 0.004;
         sceneFog.color.lerpColors(primaryFogColor, midFogColor, midT);
       } else {
-        // The Clearing: Fog recedes completely, warm cream light enters
         const clearT = (currentU - 0.84) / 0.16;
         sceneFog.density = Math.max(0.009 - clearT * 0.006, 0.003);
         sceneFog.color.lerpColors(midFogColor, clearingFogColor, clearT);
@@ -522,7 +498,6 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
         moonLight.intensity = 2.4 + clearT * 1.6;
       }
 
-      // Spore drift animation
       const pPositions = particleGeo.attributes.position.array as Float32Array;
       for (let i = 0; i < particleCount; i++) {
         pPositions[i * 3 + 1] += Math.sin(now * 0.001 + i) * 0.003;
@@ -530,14 +505,12 @@ export const ForestCanvas: React.FC<ForestCanvasProps> = ({
       }
       particleGeo.attributes.position.needsUpdate = true;
 
-      // Animate monolith crystals floating at bends
       monoliths.forEach((m, idx) => {
         m.crystal.rotation.y += 0.015 * (idx % 2 === 0 ? 1 : -1);
         m.crystal.rotation.x = Math.sin(now * 0.002 + idx) * 0.15;
         m.crystal.position.y = 1.3 + Math.sin(now * 0.003 + idx) * 0.15;
       });
 
-      // Audio milestone triggers
       if (Math.abs(currentU - 0.22) < 0.03 && lastChimeProgress !== 1) {
         audioManager.playDiscoveryChime('blue');
         lastChimeProgress = 1;
