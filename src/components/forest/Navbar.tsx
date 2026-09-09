@@ -1,0 +1,184 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Button from './Button';
+import { HacktoberfestLogo } from './DecoElements';
+import { Menu, X } from 'lucide-react';
+
+const navItems = [
+  { label: 'Home', target: 'home' },
+  { label: 'Fests', target: 'event' },
+  { label: 'Timeline', target: 'schedule' },
+  { label: 'Mission', target: 'about' },
+  { label: 'Gallery', target: 'gallery' },
+  { label: 'Contributors', target: 'leaderboard' },
+  { label: 'FAQs', target: 'contact' },
+];
+
+export default function Navbar() {
+  const [showBanner, setShowBanner] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [active, setActive] = useState('home');
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.target))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-30% 0px -60% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-[100] w-full">
+      {/* =========================================================
+          PREPTEMBER ANNOUNCEMENT BANNER
+          ========================================================= */}
+      {showBanner && (
+        <div className="relative z-[11] border-b-2 border-[#10201d] bg-[#8bb2de] text-[#10201d] transition-all">
+          <div className="mx-auto flex min-h-[40px] max-w-7xl items-center justify-center px-6 py-2 text-center md:min-h-[44px]">
+            <a
+              href="#event"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('event');
+              }}
+              className="group font-mono text-[0.74rem] font-medium tracking-wide no-underline md:text-[0.78rem]"
+            >
+              It’s Preptember! Get your Fest applications in.
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-150 group-hover:translate-x-1 ml-1.5"
+              >
+                →
+              </span>
+            </a>
+            <button
+              type="button"
+              aria-label="Close banner"
+              onClick={() => setShowBanner(false)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center p-0 text-[#10201d] transition hover:opacity-60 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================
+          MAIN NAVIGATION BAR
+          ========================================================= */}
+      <nav
+        aria-label="Main navigation"
+        className="w-full border-b-2 border-[#10201d] bg-[#3d5f58] text-[#f7f7f2]"
+      >
+        <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between px-5 md:min-h-[78px] md:px-8">
+          {/* HACKTOBERFEST WORDMARK */}
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            aria-label="Hacktoberfest 2026 Home"
+            className="flex items-center gap-3 text-left transition hover:opacity-90 focus-visible:outline-none cursor-pointer"
+          >
+            <HacktoberfestLogo className="h-6 md:h-8 w-auto text-[#f7f7f2]" />
+          </button>
+
+          {/* DESKTOP NAV LINKS */}
+          <div className="hidden items-center gap-7 lg:flex">
+            {navItems.map((item) => {
+              const isActive = active === item.target;
+              return (
+                <button
+                  key={item.target}
+                  onClick={() => scrollToSection(item.target)}
+                  className={`font-mono text-[0.78rem] tracking-wide transition-colors duration-150 cursor-pointer ${
+                    isActive
+                      ? 'text-[#f7f7f2] underline decoration-2 underline-offset-4'
+                      : 'text-[#f7f7f2]/80 hover:text-[#f7f7f2] hover:underline decoration-1 underline-offset-4'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* RIGHT ACTION: REGISTER / HOST CTA */}
+          <div className="hidden sm:flex items-center gap-3">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => scrollToSection('register')}
+            >
+              Register for Fest
+            </Button>
+          </div>
+
+          {/* MOBILE MENU TOGGLE BUTTON */}
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-10 w-10 items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] text-[#10201d] shadow-[3px_3px_0_#671912] lg:hidden cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {/* MOBILE MENU ACCORDION */}
+        {mobileMenuOpen && (
+          <div className="border-t-2 border-[#10201d] bg-[#3d5f58] px-6 py-6 lg:hidden">
+            <div className="flex flex-col gap-4">
+              {navItems.map((item) => (
+                <button
+                  key={item.target}
+                  onClick={() => scrollToSection(item.target)}
+                  className="text-left font-mono text-sm font-semibold tracking-wide text-[#f7f7f2] hover:underline"
+                >
+                  {item.label}
+                </button>
+              ))}
+              <div className="pt-3">
+                <Button
+                  variant="primary"
+                  fullWidth
+                  size="md"
+                  onClick={() => scrollToSection('register')}
+                >
+                  Register for Fest
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+}

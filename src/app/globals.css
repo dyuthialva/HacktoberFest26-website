@@ -1,124 +1,443 @@
 @import "tailwindcss";
 
+/* =========================================================
+   ROOT VARIABLES — HACKTOBERFEST 2026 THEME
+   ========================================================= */
+
 :root {
-  --forest-primary: #3D5F58;
-  --forest-dark: #10201D;
-  --forest-accent: #8BB2DE;
-  --forest-coral: #E97B77;
-  --forest-red: #E53927;
+  --hf-pine: #2e4742;
+  --hf-forest: #3d5f58;
+  --hf-ink: #10201d;
+  --hf-paper: #f2f2eb;
+  --hf-card: #f7f7f2;
+  --hf-paper-dark: #e4e5da;
+
+  --hf-coral: #e97b77;
+  --hf-red: #e53927;
+  --hf-shadow-red: #671912;
+  --hf-blue: #8bb2de;
+  --hf-gold: #f5b726;
+  --hf-shadow-gold: #8a5d13;
+  --hf-muted-copy: #34433f;
+  --hf-subtle-coral: #f6c4c1;
+
+  --forest-primary: #3d5f58;
+  --forest-dark: #10201d;
+  --forest-accent: #8bb2de;
+  --forest-coral: #e97b77;
+  --forest-red: #e53927;
   --forest-darkred: #671912;
-  --forest-cream: #F7F7F2;
-  --forest-darktext: #2C2C2C;
-  --forest-fog: rgba(61, 95, 88, 0.75);
+  --forest-cream: #f7f7f2;
+  --forest-paper: #f2f2eb;
+  --forest-darktext: #10201d;
+  --forest-fog: #c7d9bc;
 }
 
+
+/* =========================================================
+   BASE RESET
+   ========================================================= */
+
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
-  
+
   html {
-    background-color: #10201D;
-    color: #F7F7F2;
-    scroll-behavior: smooth;
-    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: auto;
+    scroll-padding-top: 84px;
+    background-color: var(--hf-pine);
+    color: var(--hf-ink);
+    overflow-x: clip;
   }
 
   body {
-    background-color: #10201D;
-    color: #F7F7F2;
-    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--hf-paper);
+    color: var(--hf-ink);
+    overflow-x: clip;
+    overflow-y: auto;
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    isolation: isolate;
+  }
+
+  /* Hacktoberfest stipple halftone screen-print grain texture */
+  body::after {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(24, 37, 34, 0.55) 0 0.45px, transparent 0.65px),
+      radial-gradient(circle, rgba(247, 247, 242, 0.55) 0 0.35px, transparent 0.55px);
+    background-position: 0 0, 4px 5px;
+    background-size: 7px 7px, 11px 11px;
+    content: '';
+    opacity: 0.085;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* Headings use Barlow Semi Condensed */
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-barlow), "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+
+  /* Monospace accents, badges, buttons, timestamps use Martian Mono */
+  code, pre, .font-mono, .font-eyebrow, .font-label {
+    font-family: var(--font-martian), "Martian Mono", ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    position: relative;
+  }
+
+  #__next {
+    position: relative;
+    width: 100%;
     min-height: 100vh;
   }
 
-  /* Custom smooth scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
+  main {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
   }
-  ::-webkit-scrollbar-track {
-    background: #10201D;
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #3D5F58;
-    border-radius: 3px;
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #8BB2DE;
+
+  button {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    color: #10201d;
+    background: #e97b77;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f7f7f2;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #10201d;
   }
 }
 
-/* Glassmorphism and specialized atmospheric styles */
+/* =========================================================
+   HACKTOBERFEST NEO-BRUTALIST UTILITIES
+   ========================================================= */
+
+.border-hacktober {
+  border: 2px solid #10201d;
+}
+
+.shadow-hacktober-red {
+  box-shadow: 5px 5px 0 #671912;
+}
+
+.shadow-hacktober-red-lg {
+  box-shadow: 7px 7px 0 #671912;
+}
+
+.shadow-hacktober-dark {
+  box-shadow: 5px 5px 0 #2e4742;
+}
+
+.shadow-hacktober-gold {
+  box-shadow: 7px 7px 0 #8a5d13;
+}
+
+.card-hacktober {
+  border: 2px solid #10201d;
+  background: #f7f7f2;
+  box-shadow: 7px 7px 0 #671912;
+}
+
+.card-hacktober-gold {
+  border: 2px solid #10201d;
+  background: #f5b726;
+  color: #10201d;
+  box-shadow: 7px 7px 0 #8a5d13;
+}
+
+.card-hacktober-dark {
+  border: 2px solid #10201d;
+  background: #2e4742;
+  color: #f7f7f2;
+  box-shadow: 7px 7px 0 #10201d;
+}
+
+.tag-hacktober {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  color: #f7f7f2;
+  border-radius: 4px;
+  background: #10201d;
+  font-family: var(--font-martian), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--forest-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--forest-primary);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest-accent);
+}
+
+
+/* Firefox */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--forest-primary) var(--forest-dark);
+}
+
+
+/* =========================================================
+   GSAP / SCROLLTRIGGER SAFETY
+   ========================================================= */
+
+/*
+ * Do not put transform, filter, perspective, or overflow
+ * rules on large page wrappers.
+ *
+ * ScrollTrigger uses these properties internally when
+ * pinning the forest scene.
+ */
+
+[data-scroll-container] {
+  position: relative;
+  width: 100%;
+}
+
+
+/* =========================================================
+   FOREST ATMOSPHERE
+   ========================================================= */
+
+.forest-atmosphere {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   GLASSMORPHISM
+   ========================================================= */
+
 .glass-panel {
   background: rgba(16, 32, 29, 0.75);
+
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+
   border: 1px solid rgba(139, 178, 222, 0.15);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5);
 }
+
 
 .glass-panel-light {
   background: rgba(61, 95, 88, 0.35);
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+
   border: 1px solid rgba(247, 247, 242, 0.15);
 }
 
+
+/* =========================================================
+   TEXT GLOW
+   ========================================================= */
+
 .glow-powder-blue {
-  text-shadow: 0 0 20px rgba(139, 178, 222, 0.6), 0 0 40px rgba(139, 178, 222, 0.3);
+  text-shadow:
+    0 0 20px rgba(139, 178, 222, 0.6),
+    0 0 40px rgba(139, 178, 222, 0.3);
 }
+
 
 .glow-coral {
-  text-shadow: 0 0 20px rgba(233, 123, 119, 0.6), 0 0 40px rgba(233, 123, 119, 0.3);
+  text-shadow:
+    0 0 20px rgba(233, 123, 119, 0.6),
+    0 0 40px rgba(233, 123, 119, 0.3);
 }
+
+
+/* =========================================================
+   BOX GLOW
+   ========================================================= */
 
 .box-glow-blue {
-  box-shadow: 0 0 30px rgba(139, 178, 222, 0.25);
+  box-shadow:
+    0 0 30px rgba(139, 178, 222, 0.25);
 }
+
 
 .box-glow-coral {
-  box-shadow: 0 0 30px rgba(233, 123, 119, 0.35);
+  box-shadow:
+    0 0 30px rgba(233, 123, 119, 0.35);
 }
 
-/* Atmospheric animations */
+
+/* =========================================================
+   ATMOSPHERIC ANIMATIONS
+   ========================================================= */
+
 @keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
+
   50% {
     transform: translateY(-8px) rotate(1deg);
   }
 }
 
+
 @keyframes pulseGlow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.8;
     transform: scale(1.04);
   }
 }
 
+
 @keyframes godRays {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.15;
   }
+
   50% {
     opacity: 0.35;
   }
 }
 
+
+/* =========================================================
+   ANIMATION UTILITIES
+   ========================================================= */
+
 .animate-float {
   animation: floatSlow 6s ease-in-out infinite;
 }
+
 
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
 }
 
+
 .animate-god-rays {
   animation: godRays 8s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   MOBILE SAFETY
+   ========================================================= */
+
+@media (max-width: 768px) {
+  /*
+   * Avoid accidentally allowing the forest artwork to
+   * create horizontal page scrolling.
+   */
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /*
+   * Disable expensive backdrop effects on smaller screens.
+   */
+
+  .glass-panel,
+  .glass-panel-light {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-god-rays {
+    animation: none !important;
+  }
 }

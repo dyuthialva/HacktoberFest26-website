@@ -1,25 +1,47 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Semi_Condensed, Martian_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const barlow = Barlow_Semi_Condensed({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["700", "800"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const martian = Martian_Mono({
+  variable: "--font-martian",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Hacktoberfest 2026 — Step Into The Forest Sanctuary",
-  description: "Experience the 13th annual global celebration of open source through an immersive first-person forest journey. Discover rules, milestones, contributor rankings, and claim your 2026 passport.",
-  keywords: ["Hacktoberfest", "Hacktoberfest 2026", "Open Source", "GitHub", "DigitalOcean", "Tree-Nation", "First-Person Forest"],
+  title: "Hacktoberfest 2026 | AI belongs to everyone",
+  description:
+    "300+ in-person Fests plus a global online event, all about building with open source AI. Join a Fest near you this October.",
+  keywords: [
+    "Hacktoberfest",
+    "Hacktoberfest 2026",
+    "Open Source",
+    "GitHub",
+    "DigitalOcean",
+    "MLH",
+    "DEV",
+    "Open Source AI",
+  ],
   authors: [{ name: "Hacktoberfest Team" }],
   openGraph: {
-    title: "Hacktoberfest 2026 — Step Into The Forest Sanctuary",
-    description: "An interactive first-person spatial journey celebrating open-source code and global tree planting.",
+    title: "Hacktoberfest 2026 | AI belongs to everyone",
+    description:
+      "300+ in-person Fests plus a global online event, all about building with open source AI. Join a Fest near you this October.",
     type: "website",
   },
 };
@@ -32,9 +54,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${barlow.variable} ${martian.variable} ${inter.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#10201D] text-[#F7F7F2] select-none">
+      <body className="min-h-full flex flex-col bg-[#2e4742] text-[#10201d]">
         {children}
       </body>
     </html>
