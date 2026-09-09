@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { useGLTF, useAnimations } from '@react-three/drei';
 import * as THREE from 'three';
 import { PATH_CURVE } from './ForestCurve';
 
@@ -11,25 +12,22 @@ interface PhoenixProps {
 
 export default function Phoenix({ progressRef }: PhoenixProps) {
   const phoenixGroupRef = useRef<THREE.Group>(null);
-  const leftWingRef = useRef<THREE.Group>(null);
-  const rightWingRef = useRef<THREE.Group>(null);
-  const tailGroupRef = useRef<THREE.Group>(null);
   const auraLightRef = useRef<THREE.PointLight>(null);
   const embersGroupRef = useRef<THREE.Group>(null);
 
-  const PHOENIX_COLORS = {
-    crest: '#FFF07C',
-    head: '#FF9500',
-    body: '#E53927',
-    wingInner: '#E53927',
-    wingMid: '#FF6F00',
-    wingOuter: '#FFB703',
-    wingTips: '#FFF3B0',
-    tailRoot: '#E53927',
-    tailTip: '#FFD166',
-    glow: '#FF7A00',
-  };
+  // Load GLTF model and extract animations
+  const { scene, animations } = useGLTF('/models/phoenix/scene.gltf');
+  const { actions } = useAnimations(animations, phoenixGroupRef);
 
+  // Play default animation
+  useEffect(() => {
+    if (actions && Object.keys(actions).length > 0) {
+      const firstClipName = Object.keys(actions)[0];
+      actions[firstClipName]?.reset().fadeIn(0.5).play();
+    }
+  }, [actions]);
+
+  // Particle seeds for ember trail
   const emberSeeds = useMemo(() => {
     return Array.from({ length: 20 }, (_, i) => ({
       offsetZ: -0.6 - i * 0.32,
@@ -66,6 +64,8 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
     // 3. Orient Phoenix along trajectory curve tangent
     const yaw = Math.atan2(pathTangent.x, pathTangent.z) + Math.PI;
     phoenixGroupRef.current.rotation.y = yaw;
+    phoenixGroupRef.current.rotation.z = -pathTangent.x * 0.55;
+    phoenixGroupRef.current.rotation.x = Math.cos(t * 0.9) * 0.1;
 
     // Bank into trajectory curves smoothly
     const bank = -pathTangent.x * 0.55;
@@ -100,6 +100,7 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
       auraLightRef.current.intensity = 14 + Math.sin(t * 5) * 5;
     }
 
+    // Embers Animation
     if (embersGroupRef.current) {
       embersGroupRef.current.children.forEach((ember, i) => {
         const s = emberSeeds[i];
@@ -116,182 +117,16 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
     <group ref={phoenixGroupRef} position={[0, 4.5, 0]}>
       <pointLight
         ref={auraLightRef}
-        color={PHOENIX_COLORS.glow}
+        color="#FF7A00"
         intensity={16}
         distance={30}
         decay={2}
       />
 
-      {/* Torso */}
-      <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <coneGeometry args={[0.5, 2.2, 6]} />
-        <meshStandardMaterial
-          color={PHOENIX_COLORS.body}
-          emissive="#7A1207"
-          emissiveIntensity={0.6}
-          flatShading
-          roughness={0.4}
-        />
-      </mesh>
+      {/* Phoenix GLTF model */}
+      <primitive object={scene} scale={1.5} rotation={[0, Math.PI, 0]} />
 
-      {/* Head & Neck */}
-      <group position={[0, 0.3, 1.1]} rotation={[-0.2, 0, 0]}>
-        <mesh position={[0, 0.15, 0.35]}>
-          <dodecahedronGeometry args={[0.28, 0]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.head}
-            emissive="#FF7700"
-            emissiveIntensity={0.7}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[0, 0.06, 0.7]} rotation={[Math.PI / 2, 0, 0]}>
-          <coneGeometry args={[0.1, 0.48, 4]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.crest}
-            emissive="#FFAA00"
-            emissiveIntensity={0.9}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[0, 0.45, 0.15]} rotation={[-0.6, 0, 0]}>
-          <coneGeometry args={[0.16, 0.85, 4]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.crest}
-            emissive="#FFDD00"
-            emissiveIntensity={1.2}
-            flatShading
-          />
-        </mesh>
-      </group>
-
-      {/* Left Wing */}
-      <group ref={leftWingRef} position={[-0.3, 0.12, 0.15]}>
-        <mesh position={[-1.0, 0, 0]} rotation={[0, 0.15, 0]}>
-          <boxGeometry args={[1.6, 0.08, 0.75]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingInner}
-            emissive="#991B1E"
-            emissiveIntensity={0.6}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[-2.1, -0.02, -0.1]} rotation={[0, 0.3, 0]}>
-          <boxGeometry args={[1.3, 0.06, 0.6]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingMid}
-            emissive="#D45A00"
-            emissiveIntensity={0.8}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[-3.0, -0.04, -0.25]} rotation={[0, 0.45, 0]}>
-          <boxGeometry args={[1.1, 0.05, 0.5]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingOuter}
-            emissive="#FF9900"
-            emissiveIntensity={1.1}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[-3.7, -0.06, -0.4]} rotation={[0, 0.6, -0.1]}>
-          <coneGeometry args={[0.18, 0.95, 4]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingTips}
-            emissive="#FFDF00"
-            emissiveIntensity={1.4}
-            flatShading
-          />
-        </mesh>
-      </group>
-
-      {/* Right Wing */}
-      <group ref={rightWingRef} position={[0.3, 0.12, 0.15]}>
-        <mesh position={[1.0, 0, 0]} rotation={[0, -0.15, 0]}>
-          <boxGeometry args={[1.6, 0.08, 0.75]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingInner}
-            emissive="#991B1E"
-            emissiveIntensity={0.6}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[2.1, -0.02, -0.1]} rotation={[0, -0.3, 0]}>
-          <boxGeometry args={[1.3, 0.06, 0.6]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingMid}
-            emissive="#D45A00"
-            emissiveIntensity={0.8}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[3.0, -0.04, -0.25]} rotation={[0, -0.45, 0]}>
-          <boxGeometry args={[1.1, 0.05, 0.5]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingOuter}
-            emissive="#FF9900"
-            emissiveIntensity={1.1}
-            flatShading
-          />
-        </mesh>
-        <mesh position={[3.7, -0.06, -0.4]} rotation={[0, -0.6, 0.1]}>
-          <coneGeometry args={[0.18, 0.95, 4]} />
-          <meshStandardMaterial
-            color={PHOENIX_COLORS.wingTips}
-            emissive="#FFDF00"
-            emissiveIntensity={1.4}
-            flatShading
-          />
-        </mesh>
-      </group>
-
-      {/* Tail Ribbons */}
-      <group ref={tailGroupRef} position={[0, -0.05, -1.0]}>
-        <group position={[0, 0, 0]}>
-          <mesh position={[0, 0, -1.0]} rotation={[0.1, 0, 0]}>
-            <boxGeometry args={[0.26, 0.04, 1.9]} />
-            <meshStandardMaterial
-              color={PHOENIX_COLORS.tailRoot}
-              emissive="#C0392B"
-              emissiveIntensity={0.8}
-              flatShading
-            />
-          </mesh>
-          <mesh position={[0, -0.16, -2.4]} rotation={[0.2, 0, 0]}>
-            <coneGeometry args={[0.22, 1.6, 4]} />
-            <meshStandardMaterial
-              color={PHOENIX_COLORS.tailTip}
-              emissive="#FFD700"
-              emissiveIntensity={1.4}
-              flatShading
-            />
-          </mesh>
-        </group>
-        <group position={[-0.28, 0, 0]}>
-          <mesh position={[-0.18, -0.15, -1.8]} rotation={[0.18, 0.2, -0.12]}>
-            <coneGeometry args={[0.18, 1.5, 4]} />
-            <meshStandardMaterial
-              color={PHOENIX_COLORS.tailTip}
-              emissive="#FFB703"
-              emissiveIntensity={1.2}
-              flatShading
-            />
-          </mesh>
-        </group>
-        <group position={[0.28, 0, 0]}>
-          <mesh position={[0.18, -0.15, -1.8]} rotation={[0.18, -0.2, 0.12]}>
-            <coneGeometry args={[0.18, 1.5, 4]} />
-            <meshStandardMaterial
-              color={PHOENIX_COLORS.tailTip}
-              emissive="#FFB703"
-              emissiveIntensity={1.2}
-              flatShading
-            />
-          </mesh>
-        </group>
-      </group>
-
-      {/* Embers */}
+      {/* Ember Particle Trail */}
       <group ref={embersGroupRef}>
         {emberSeeds.map((s, idx) => (
           <mesh key={`ember-${idx}`} position={[s.spreadX, s.spreadY, s.offsetZ]}>
@@ -303,3 +138,5 @@ export default function Phoenix({ progressRef }: PhoenixProps) {
     </group>
   );
 }
+
+useGLTF.preload('/models/phoenix/scene.gltf');
