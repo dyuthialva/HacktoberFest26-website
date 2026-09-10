@@ -39,6 +39,7 @@
    ========================================================= */
 
 @layer base {
+
   *,
   *::before,
   *::after {
@@ -89,14 +90,22 @@
   }
 
   /* Headings use Barlow Semi Condensed */
-  h1, h2, h3, h4, .font-heading {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
     font-family: var(--font-barlow), "Barlow Semi Condensed", "Helvetica Neue", sans-serif;
     letter-spacing: -0.04em;
     font-weight: 800;
   }
 
   /* Monospace accents, badges, buttons, timestamps use Martian Mono */
-  code, pre, .font-mono, .font-eyebrow, .font-label {
+  code,
+  pre,
+  .font-mono,
+  .font-eyebrow,
+  .font-label {
     font-family: var(--font-martian), "Martian Mono", ui-monospace, monospace;
   }
 
@@ -334,6 +343,7 @@ html {
    ========================================================= */
 
 @keyframes floatSlow {
+
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
@@ -346,6 +356,7 @@ html {
 
 
 @keyframes pulseGlow {
+
   0%,
   100% {
     opacity: 0.4;
@@ -360,6 +371,7 @@ html {
 
 
 @keyframes godRays {
+
   0%,
   100% {
     opacity: 0.15;
