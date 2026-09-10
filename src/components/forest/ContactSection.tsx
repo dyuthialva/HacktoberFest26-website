@@ -1,6 +1,7 @@
 'use client';
 
-import { Plus, MessageSquare, Mail, ExternalLink } from 'lucide-react';
+import { useState, FormEvent } from 'react';
+import { Plus, MessageSquare, Mail, Send, CheckCircle2, Heart } from 'lucide-react';
 import Parallax from './Parallax';
 import { ColorSquares, HacktoberfestLogo, DecoTopLeft, DecoBottomRight } from './DecoElements';
 
@@ -24,67 +25,51 @@ const faqs = [
   {
     question: 'WHAT IS HACKTOBERFEST?',
     answer:
-      'Hacktoberfest is DigitalOcean’s annual month-long celebration of open-source software. Now entering its 13th edition in 2026, it brings together developers, students, open-source maintainers, and community leaders worldwide to collaborate, learn, and contribute to public codebases.',
+      'Hacktoberfest is an annual month-long celebration of open-source software. It brings together developers, students, open-source maintainers, and community leaders worldwide to collaborate, learn, and contribute to public codebases.',
   },
   {
     question: 'HOW DO I PARTICIPATE AND EARN REWARDS?',
     answer:
-      'Register for Hacktoberfest anytime between September 18 and October 31. Then, submit 4 valid pull/merge requests between October 1 and October 31 to participating GitHub or GitLab repositories. Once verified, you can choose between an official 2026 Holopin digital badge or sponsoring a real tree planted in the Hacktoberfest forest.',
+      'Register for Hacktoberfest anytime between September 18 and October 31. Then, submit valid pull/merge requests to participating repositories. Once verified, you earn official digital badges, certificates, and community recognition.',
   },
   {
-    question: 'CAN I CONTRIBUTE USING AI TOOLS IN 2026?',
+    question: 'CAN BEGINNERS AND FIRST-TIME CONTRIBUTORS PARTICIPATE?',
     answer:
-      'Yes, thoughtful AI-assisted coding is embraced, provided that human judgment, comprehension, and code correctness are applied. Unchecked boilerplate code, automated spam bots, and non-functional hallucinations will be immediately marked as spam/invalid and result in disqualification. Quality contributions always matter most.',
+      'Absolutely! We provide dedicated beginner workshops, Git & GitHub labs, and curated good-first-issues with hands-on mentor tables.',
   },
   {
     question: 'HOW CAN PROJECT MAINTAINERS OPT IN?',
     answer:
-      'Maintainers can opt into Hacktoberfest by adding the "hacktoberfest" topic to their GitHub or GitLab repositories. Label beginner-friendly issues with "good first issue" or "hacktoberfest". PRs can also be accepted by adding the "hacktoberfest-accepted" label or by approving and merging them.',
+      'Maintainers can opt in by adding the "hacktoberfest" topic to their GitHub repositories and labeling beginner-friendly issues with "good first issue".',
   },
   {
     question: 'WHAT COUNTS AS SPAM OR AN INVALID PULL REQUEST?',
     answer:
-      'PRs that simply fix typos in README files, reformat spacing without substance, create useless automated commits, or fail to follow project contribution guidelines will be marked as "spam" or "invalid" by maintainers. Two spam flags disqualify an account from Hacktoberfest permanently.',
-  },
-  {
-    question: 'CAN NON-CODERS PARTICIPATE?',
-    answer:
-      'Absolutely! Technical writing, translation and localization, UI/UX audits, bug triage, and creating reproduction steps are all vital open source contributions. Many projects welcome documentation improvements and issue reproductions as qualifying pull requests.',
-  },
-];
-
-const partners = [
-  {
-    name: 'DigitalOcean',
-    role: 'FOUNDING PARTNER',
-    description: 'Cloud infrastructure designed for developers, startups, and growing tech ecosystems.',
-    link: 'https://www.digitalocean.com',
-    badge: 'FOUNDING HOST',
-  },
-  {
-    name: 'Cloudflare',
-    role: 'GLOBAL INFRASTRUCTURE',
-    description: 'Empowering open source tools with global edge networking and security.',
-    link: 'https://cloudflare.com',
-    badge: 'SPONSOR',
-  },
-  {
-    name: 'DEV Community',
-    role: 'DEVELOPER NETWORK',
-    description: 'The constructive and inclusive social network for software developers.',
-    link: 'https://dev.to',
-    badge: 'MEDIA PARTNER',
-  },
-  {
-    name: 'Major League Hacking',
-    role: 'STUDENT COMMUNITY',
-    description: 'The official student hackathon league empowering the next generation of builders.',
-    link: 'https://mlh.io',
-    badge: 'STUDENT PARTNER',
+      'PRs that simply fix typos in README files, reformat spacing without substance, or create non-functional automated commits will be marked as invalid. Quality, thoughtful contributions are always rewarded.',
   },
 ];
 
 export default function ContactSection() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setSubmitted(true);
+      setFormData({ name: '', email: '', message: '' });
+    }, 600);
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -105,7 +90,7 @@ export default function ContactSection() {
       {/* =========================================================
           FAQ SECTION
       ========================================================== */}
-      <div className="relative mx-auto max-w-5xl px-6 pt-28 pb-20 md:px-16">
+      <div className="relative mx-auto max-w-5xl px-6 pt-28 pb-16 md:px-16">
         <div className="mb-14 text-center">
           <div className="mb-4 inline-flex items-center gap-3">
             <ColorSquares />
@@ -156,57 +141,184 @@ export default function ContactSection() {
       </div>
 
       {/* =========================================================
-          PARTNERS & SPONSORS GRID
+          CONTACT US / GET IN TOUCH SECTION (Hacktoberfest Neo-brutalist Theme)
       ========================================================== */}
-      <div className="relative border-y-2 border-[#10201d] bg-[#10201d] px-6 py-20 md:px-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <div className="mb-3 flex items-center gap-3">
-                <ColorSquares />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#f5b726]">
-                  COMMUNITY BACKING
-                </span>
+      <div id="contact-form" className="relative border-t-2 border-[#10201d] bg-[#f7f7f2] px-6 py-24 text-[#10201d] md:px-12 lg:px-16">
+        {/* Parallax accents */}
+        <Parallax speed={0.15} className="pointer-events-none absolute right-6 top-8 w-44 opacity-20">
+          <DecoTopLeft />
+        </Parallax>
+
+        <div className="relative mx-auto max-w-6xl">
+          {/* Section Eyebrow & Title */}
+          <div className="mb-12">
+            <div className="mb-3 flex items-center gap-3">
+              <ColorSquares />
+              <div className="tag-hacktober-red font-mono text-[10px] uppercase tracking-wider">
+                [ 08 // CONTACT &amp; SUPPORT ]
               </div>
-              <h3 className="font-display text-4xl font-black uppercase tracking-tight text-[#f7f7f2] md:text-5xl">
-                PRESENTED BY PARTNERS.
-              </h3>
             </div>
-            <p className="max-w-md font-mono text-xs text-[#f7f7f2]/70">
-              Hacktoberfest is made possible by mission-aligned organizations
-              investing in the sustainable future of open source software.
+
+            <h2 className="font-display text-5xl font-black uppercase leading-[0.9] tracking-tight md:text-7xl">
+              HAVE A QUESTION?
+              <br />
+              <span className="text-[#e53927]">GET IN TOUCH.</span>
+            </h2>
+
+            <p className="mt-3 font-mono text-xs uppercase tracking-widest text-[#2e4742]/70">
+              // DROP US A LINE • PCCOE ACM CORE TEAM IS READY TO HELP
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {partners.map((partner) => (
-              <a
-                key={partner.name}
-                href={partner.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between border-2 border-[#10201d] bg-[#f7f7f2] p-5 text-[#10201d] shadow-[5px_5px_0_#8a5d13] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#8a5d13] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#8a5d13]"
-              >
-                <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="border border-[#10201d] bg-[#f5b726] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#10201d]">
-                      {partner.badge}
-                    </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#10201d]/60 group-hover:text-[#e53927] transition-colors" />
-                  </div>
-                  <h4 className="font-display text-xl font-black uppercase text-[#10201d]">
-                    {partner.name}
-                  </h4>
-                  <p className="mt-2 font-mono text-xs leading-relaxed text-[#10201d]/75">
-                    {partner.description}
-                  </p>
-                </div>
+          {/* Main Grid: Info + Contact Form */}
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:items-start">
+            {/* LEFT COLUMN: GET IN TOUCH CARD */}
+            <div className="border-2 border-[#10201d] bg-[#2e4742] p-8 text-[#f7f7f2] shadow-[8px_8px_0_#10201d] md:p-10">
+              <div className="inline-flex items-center gap-2 border border-[#f7f7f2]/20 bg-[#10201d] px-3 py-1 font-mono text-[11px] font-bold uppercase text-[#f5b726]">
+                <Mail className="h-3.5 w-3.5 text-[#e53927]" />
+                <span>DIRECT REACHOUT</span>
+              </div>
 
-                <div className="mt-4 border-t border-[#10201d]/20 pt-2 font-mono text-[10px] font-bold text-[#e53927] uppercase">
-                  VISIT SITE ↗
+              <h3 className="font-display mt-5 text-3xl font-black uppercase tracking-tight text-[#f7f7f2] md:text-4xl">
+                Get in Touch
+              </h3>
+
+              <p className="mt-4 font-mono text-xs leading-relaxed text-[#f7f7f2]/85 md:text-sm">
+                We&apos;d love to hear from you. Whether you have a question, a suggestion, sponsorship inquiry, or just want to say hi, drop us a line!
+              </p>
+
+              {/* Email Direct Box */}
+              <div className="mt-8 border-2 border-[#10201d] bg-[#10201d] p-5 shadow-[4px_4px_0_#e53927]">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8bb2de]">
+                  OFFICIAL INBOX
+                </span>
+                <a
+                  href="mailto:acm@pccoepune.org"
+                  className="mt-1 inline-block font-mono text-base font-bold text-[#f5b726] transition-colors hover:text-[#e97b77] md:text-lg"
+                >
+                  acm@pccoepune.org
+                </a>
+              </div>
+
+              {/* Organization & Location details */}
+              <div className="mt-8 space-y-4 border-t border-[#f7f7f2]/20 pt-6 font-mono text-xs text-[#f7f7f2]/80">
+                <div className="flex items-start gap-3">
+                  <span className="font-bold text-[#f5b726]">[ORG]</span>
+                  <span>PCCOE ACM Student Chapter · Pune, India</span>
                 </div>
-              </a>
-            ))}
+                <div className="flex items-start gap-3">
+                  <span className="font-bold text-[#e53927]">[VENUE]</span>
+                  <span>Pimpri Chinchwad College of Engineering (PCCOE)</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="font-bold text-[#8bb2de]">[REPLY]</span>
+                  <span>Quick response within 24 business hours</span>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: CONTACT FORM */}
+            <div className="border-2 border-[#10201d] bg-white p-8 text-[#10201d] shadow-[8px_8px_0_#671912] md:p-10">
+              <div className="flex items-center justify-between border-b-2 border-[#10201d] pb-4">
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#e53927]">
+                    MESSAGE DESK
+                  </span>
+                  <h3 className="font-display text-3xl font-black uppercase tracking-tight text-[#10201d]">
+                    Contact Us
+                  </h3>
+                </div>
+                <Send className="h-6 w-6 text-[#2e4742]" />
+              </div>
+
+              {submitted ? (
+                <div className="my-8 border-2 border-[#10201d] bg-[#f7f7f2] p-8 text-center shadow-[4px_4px_0_#10201d]">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#2e4742]" />
+                  <h4 className="font-display mt-4 text-2xl font-black uppercase text-[#10201d]">
+                    Message Sent!
+                  </h4>
+                  <p className="font-mono mt-2 text-xs text-[#10201d]/80">
+                    Thank you for reaching out. The PCCOE ACM team will get back to you soon.
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="mt-6 border-2 border-[#10201d] bg-[#10201d] px-6 py-2.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#e53927] transition-all hover:bg-[#e53927] cursor-pointer"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                  {/* Your Name */}
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-[#10201d]"
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Enter your name"
+                      className="w-full border-2 border-[#10201d] bg-[#f7f7f2] px-4 py-3 font-mono text-xs text-[#10201d] shadow-[3px_3px_0_#10201d] outline-none transition-all placeholder:text-[#10201d]/40 focus:border-[#e53927] focus:shadow-[3px_3px_0_#e53927]"
+                    />
+                  </div>
+
+                  {/* Your Email */}
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-[#10201d]"
+                    >
+                      Your Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="Enter your email"
+                      className="w-full border-2 border-[#10201d] bg-[#f7f7f2] px-4 py-3 font-mono text-xs text-[#10201d] shadow-[3px_3px_0_#10201d] outline-none transition-all placeholder:text-[#10201d]/40 focus:border-[#e53927] focus:shadow-[3px_3px_0_#e53927]"
+                    />
+                  </div>
+
+                  {/* Your Message or Suggestion */}
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-[#10201d]"
+                    >
+                      Your Message or Suggestion
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Type your suggestion..."
+                      className="w-full border-2 border-[#10201d] bg-[#f7f7f2] px-4 py-3 font-mono text-xs text-[#10201d] shadow-[3px_3px_0_#10201d] outline-none transition-all placeholder:text-[#10201d]/40 focus:border-[#e53927] focus:shadow-[3px_3px_0_#e53927] resize-y"
+                    />
+                  </div>
+
+                  {/* Send Message Button */}
+                  <div className="pt-3">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full border-2 border-[#10201d] bg-[#e53927] py-3.5 px-6 font-mono text-xs font-black uppercase tracking-wider text-white shadow-[4px_4px_0_#10201d] transition-all hover:-translate-y-0.5 hover:bg-[#f5b726] hover:text-[#10201d] hover:shadow-[6px_6px_0_#10201d] active:translate-y-0 active:shadow-[2px_2px_0_#10201d] disabled:opacity-50 cursor-pointer md:w-auto"
+                    >
+                      {isSubmitting ? 'Sending Message…' : 'Send Message →'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -223,15 +335,14 @@ export default function ContactSection() {
                 <HacktoberfestLogo className="h-7 w-auto" />
               </div>
               <p className="mt-4 max-w-sm font-mono text-xs leading-relaxed text-[#f7f7f2]/70">
-                Hacktoberfest is the month-long virtual festival of open-source
-                contributions. 13 years of connecting developers, writing code,
-                and planting forests.
+                Hacktoberfest is the month-long festival of open-source
+                contributions organized by PCCOE ACM Student Chapter.
               </p>
 
               <div className="mt-6 flex items-center gap-2">
                 <ColorSquares />
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#8bb2de]">
-                  DIGITALOCEAN × DEV × MLH
+                  PCCOE ACM STUDENT CHAPTER · PUNE
                 </span>
               </div>
             </div>
@@ -244,17 +355,17 @@ export default function ContactSection() {
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
                 <li>
                   <a href="#about" className="hover:text-[#f5b726] transition-colors">
-                    → Participation Values
+                    → About Hacktoberfest
                   </a>
                 </li>
                 <li>
-                  <a href="#events" className="hover:text-[#f5b726] transition-colors">
-                    → Host an Event Kit
+                  <a href="#upcoming-events" className="hover:text-[#f5b726] transition-colors">
+                    → Events &amp; Workshops
                   </a>
                 </li>
                 <li>
                   <a href="#schedule" className="hover:text-[#f5b726] transition-colors">
-                    → 2014-2026 Timeline
+                    → Event Timeline
                   </a>
                 </li>
                 <li>
@@ -273,7 +384,7 @@ export default function ContactSection() {
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
                 <li>
                   <a
-                    href="https://discord.gg/hacktoberfest"
+                    href="https://discord.gg"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
@@ -290,27 +401,16 @@ export default function ContactSection() {
                     className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
                   >
                     <GithubIcon className="h-3.5 w-3.5" />
-                    <span>GitHub Repos</span>
+                    <span>GitHub Community</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://twitter.com/hacktoberfest"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
-                  >
-                    <TwitterIcon className="h-3.5 w-3.5" />
-                    <span>Twitter / X</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="mailto:hacktoberfest@digitalocean.com"
+                    href="mailto:acm@pccoepune.org"
                     className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
                   >
                     <Mail className="h-3.5 w-3.5" />
-                    <span>Contact Team</span>
+                    <span>acm@pccoepune.org</span>
                   </a>
                 </li>
               </ul>
@@ -319,27 +419,22 @@ export default function ContactSection() {
             {/* Legal */}
             <div>
               <p className="border-b border-[#f7f7f2]/20 pb-2 font-mono text-xs font-bold uppercase tracking-wider text-[#f5b726]">
-                GOVERNANCE
+                COMMUNITY
               </p>
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
                 <li>
-                  <a href="#" className="hover:text-[#e97b77] transition-colors">
-                    Code of Conduct
+                  <a href="#register" className="hover:text-[#e97b77] transition-colors">
+                    Register for Fest
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-[#e97b77] transition-colors">
-                    Terms &amp; Conditions
+                  <a href="#about" className="hover:text-[#e97b77] transition-colors">
+                    PCCOE ACM Chapter
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-[#e97b77] transition-colors">
-                    Report Spam / Abuse
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-[#e97b77] transition-colors">
-                    Brand Guidelines
+                  <a href="#leaderboard" className="hover:text-[#e97b77] transition-colors">
+                    Community Leaderboard
                   </a>
                 </li>
               </ul>
@@ -349,18 +444,18 @@ export default function ContactSection() {
           {/* Bottom ASCII & Copyright Banner */}
           <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t-2 border-[#f7f7f2]/20 pt-8 font-mono text-xs text-[#f7f7f2]/60 md:flex-row">
             <div className="flex items-center gap-2 text-center md:text-left">
-              <span>© 2014 – 2026 DIGITALOCEAN, LLC. ALL RIGHTS RESERVED.</span>
+              <span>© 2026 PCCOE ACM STUDENT CHAPTER. ALL RIGHTS RESERVED.</span>
             </div>
 
             <button
               onClick={scrollToTop}
-              className="border-2 border-[#f7f7f2] bg-[#e53927] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:bg-white hover:text-[#10201d]"
+              className="border-2 border-[#f7f7f2] bg-[#e53927] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:bg-white hover:text-[#10201d] cursor-pointer"
             >
-              [ ↑ BACK TO CANOPY ]
+              [ ↑ BACK TO TOP ]
             </button>
           </div>
         </div>
       </footer>
     </section>
   );
-}
+}

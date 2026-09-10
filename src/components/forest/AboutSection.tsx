@@ -4,7 +4,26 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import Parallax from './Parallax';
 import { ColorSquares, DecoTopRight, DecoBottomLeft } from './DecoElements';
-import { Cpu, Users, GitBranch, Sparkles } from 'lucide-react';
+import {
+  Users,
+  Calendar,
+  Sparkles,
+  GitBranch,
+  Terminal,
+  Globe,
+  Rocket,
+  Award,
+  ShieldCheck,
+  Heart,
+  CheckCircle2,
+  Check,
+  ArrowRight,
+  Code2,
+  GitPullRequest,
+  Target,
+  HelpCircle,
+} from 'lucide-react';
+import Button from './Button';
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
@@ -17,8 +36,8 @@ export default function AboutSection() {
       gsap.from('.mission-reveal', {
         y: 40,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
+        duration: 0.85,
+        stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: contentRef.current,
@@ -38,16 +57,18 @@ export default function AboutSection() {
     >
       {/* Decorative Parallax Background Elements */}
       <Parallax speed={0.4} className="pointer-events-none absolute -right-20 top-10 hidden md:block">
-        <DecoTopRight className="w-56 opacity-40" />
+        <DecoTopRight className="w-56 opacity-35" />
       </Parallax>
 
       <Parallax speed={-0.3} className="pointer-events-none absolute -left-20 bottom-10 hidden md:block">
-        <DecoBottomLeft className="w-64 opacity-40" />
+        <DecoBottomLeft className="w-64 opacity-35" />
       </Parallax>
 
       <div ref={contentRef} className="relative z-10 mx-auto max-w-7xl">
-        {/* EYEBROW & TITLE HEADER */}
-        <div className="mission-reveal grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        {/* =========================================================
+            EYEBROW & TITLE HEADER (About Hacktoberfest)
+            ========================================================= */}
+        <div className="mission-reveal grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end pb-12 border-b-2 border-[#f7f7f2]/15">
           <div>
             <div className="flex items-center gap-3 mb-4">
               <ColorSquares />
@@ -56,132 +77,250 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <h2 className="font-heading text-5xl font-extrabold leading-[0.94] tracking-[-0.04em] md:text-7xl lg:text-8xl">
-              Why we’re
+            <h2 className="font-heading text-5xl font-extrabold leading-[0.94] tracking-[-0.04em] text-[#f7f7f2] md:text-7xl lg:text-8xl">
+              About
               <br />
-              <em className="text-[#f5b726] not-italic">doing this.</em>
+              <span className="text-[#f5b726]">Hacktoberfest.</span>
             </h2>
           </div>
 
-          <p className="font-sans text-base leading-relaxed text-[#f7f7f2]/85 md:text-lg">
-            Hacktoberfest has always been about empowering people to build open
-            software together. For years, energy was measured by pull request
-            counters. But open source was never defined by numbers — it is a
-            philosophy centered on transparency, collective ownership, and shared
-            knowledge.
-          </p>
-        </div>
-
-        {/* MISSION MANIFESTO GRID */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          <div className="mission-reveal border-2 border-[#10201d] bg-[#f7f7f2] p-8 text-[#10201d] shadow-[7px_7px_0_#671912] md:p-10">
-            <span className="tag-hacktober">Open Source Shift</span>
-
-            <h3 className="font-heading mt-5 text-2xl font-bold md:text-3xl">
-              From PR Counting to Meaningful Learning
-            </h3>
-
-            <p className="mt-4 font-sans text-sm leading-7 text-[#10201d]/80 md:text-base">
-              In an era where AI tools make low-effort PRs easier than ever to
-              generate, maintainers face unprecedented volume and noise. This year,
-              Hacktoberfest refocuses on high-value, meaningful learning: giving
-              everyone the tools and knowledge to experiment and build with open
-              artificial intelligence.
+          <div>
+            <p className="font-sans text-lg leading-relaxed text-[#f7f7f2] md:text-xl font-medium">
+              A month-long celebration of open source, bringing students together to{' '}
+              <strong className="text-[#f5b726] font-bold">contribute, collaborate, and grow</strong>{' '}
+              through technology and community.
             </p>
-          </div>
-
-          <div className="mission-reveal border-2 border-[#10201d] bg-[#f7f7f2] p-8 text-[#10201d] shadow-[7px_7px_0_#671912] md:p-10">
-            <span className="tag-hacktober">Open Innovation</span>
-
-            <h3 className="font-heading mt-5 text-2xl font-bold md:text-3xl">
-              AI Belongs to Everyone
-            </h3>
-
-            <p className="mt-4 font-sans text-sm leading-7 text-[#10201d]/80 md:text-base">
-              We believe open innovation must be prioritized alongside proprietary
-              tools for an ecosystem to remain healthy and resilient. Instead of
-              counting PRs, you will write your first skill definitions, build
-              your own open-source agent, fine-tune an open-weight model, and
-              explore with fellow builders.
-            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs text-[#8bb2de]">
+              <span className="inline-flex items-center gap-1.5 border border-[#8bb2de]/40 bg-[#10201d]/60 px-3 py-1">
+                <Terminal className="h-3.5 w-3.5 text-[#f5b726]" />
+                Open to all skill levels
+              </span>
+              <span className="inline-flex items-center gap-1.5 border border-[#8bb2de]/40 bg-[#10201d]/60 px-3 py-1">
+                <Globe className="h-3.5 w-3.5 text-[#e97b77]" />
+                Global Open Source Movement
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* THREE CORE PILLARS OF CONTRIBUTION */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-3">
-          {[
-            {
-              icon: Cpu,
-              num: '01',
-              title: 'Build with Open AI',
-              description:
-                'Experiment with open-weight models, write agent workflows, and plant new seeds of open software.',
-              color: 'text-[#e53927]',
-            },
-            {
-              icon: Users,
-              num: '02',
-              title: 'Host & Connect',
-              description:
-                'Over 300+ local Fests across the world bring developers and maintainers together under one canopy.',
-              color: 'text-[#8bb2de]',
-            },
-            {
-              icon: GitBranch,
-              num: '03',
-              title: 'Grow the Ecosystem',
-              description:
-                'Quality contributions and mentorship ensure that developer communities continue to thrive.',
-              color: 'text-[#f5b726]',
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.num}
-                className="mission-reveal border-2 border-[#10201d] bg-[#3d5f58] p-7 shadow-[5px_5px_0_#10201d] transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-[3px_3px_0_#10201d]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f7f7f2]/70">
-                    Step {item.num}
-                  </span>
-                  <Icon className={`h-5 w-5 ${item.color}`} />
-                </div>
+        {/* =========================================================
+            KEY STATS & HIGHLIGHT CARDS (300+ Participants & 10+ Events)
+            ========================================================= */}
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {/* 300+ Participants Card */}
+          <div className="mission-reveal border-2 border-[#10201d] bg-[#f7f7f2] p-8 text-[#10201d] shadow-[7px_7px_0_#10201d] transition-transform hover:-translate-y-1 md:p-10">
+            <div className="flex items-center justify-between">
+              <span className="tag-hacktober">Community Strength</span>
+              <Users className="h-7 w-7 text-[#e53927]" />
+            </div>
 
-                <h4 className="font-heading mt-6 text-2xl font-bold text-[#f7f7f2]">
-                  {item.title}
-                </h4>
+            <div className="mt-6 flex items-baseline gap-2">
+              <h3 className="font-heading text-5xl font-extrabold tracking-tight text-[#10201d] md:text-6xl">
+                300+
+              </h3>
+              <span className="font-heading text-2xl font-bold text-[#e53927]">
+                Participants
+              </span>
+            </div>
 
-                <p className="mt-3 font-sans text-sm leading-6 text-[#f7f7f2]/75">
-                  {item.description}
-                </p>
+            <p className="mt-4 font-sans text-base leading-relaxed text-[#34433f] md:text-lg">
+              Students from multiple clubs and communities joining forces to explore repositories, submit pull requests, and celebrate open source collaboration.
+            </p>
+
+            <div className="mt-6 pt-4 border-t border-[#10201d]/15 flex items-center gap-2 font-mono text-xs text-[#2e4742]">
+              <ShieldCheck className="h-4 w-4 text-[#3d5f58]" />
+              <span>Welcoming first-time contributors &amp; experienced builders</span>
+            </div>
+          </div>
+
+          {/* 10+ Events Card */}
+          <div className="mission-reveal border-2 border-[#10201d] bg-[#f7f7f2] p-8 text-[#10201d] shadow-[7px_7px_0_#10201d] transition-transform hover:-translate-y-1 md:p-10">
+            <div className="flex items-center justify-between">
+              <span className="tag-hacktober-red">Full Month Schedule</span>
+              <Sparkles className="h-7 w-7 text-[#f5b726]" />
+            </div>
+
+            <div className="mt-6 flex items-baseline gap-2">
+              <h3 className="font-heading text-5xl font-extrabold tracking-tight text-[#10201d] md:text-6xl">
+                10+
+              </h3>
+              <span className="font-heading text-2xl font-bold text-[#e53927]">
+                Events
+              </span>
+            </div>
+
+            <p className="mt-4 font-sans text-base leading-relaxed text-[#34433f] md:text-lg">
+              Workshops, sessions, competitions, and more — packed with hands-on labs, git masterclasses, strategic auctions, and 24-hour hackathons.
+            </p>
+
+            <div className="mt-6 pt-4 border-t border-[#10201d]/15 flex items-center gap-2 font-mono text-xs text-[#2e4742]">
+              <Rocket className="h-4 w-4 text-[#e53927]" />
+              <span>Inauguration, Git Labs, IPL Auction &amp; Hacktopia</span>
+            </div>
+          </div>
+        </div>
+
+        {/* =========================================================
+            PCCOE ACM CHAPTER SHOWCASE CARD
+            ========================================================= */}
+        <div className="mission-reveal mt-14 border-2 border-[#10201d] bg-[#f7f7f2] p-8 text-[#10201d] shadow-[8px_8px_0_#671912] md:p-12">
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="border border-[#10201d] bg-[#004e7c] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white">
+                  Organizing Chapter
+                </span>
+                <span className="border border-[#10201d] bg-[#0099e6] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white">
+                  Student Community
+                </span>
               </div>
-            );
-          })}
-        </div>
 
-        {/* HACKTOBERFEST STATS BAR */}
-        <div className="mission-reveal mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[
-            { number: '300+', label: 'Local Fests Worldwide' },
-            { number: '13th', label: 'Annual Tradition' },
-            { number: '100k+', label: 'Global Builders' },
-            { number: '∞', label: 'Open Possibilities' },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="border-2 border-[#10201d] bg-[#f7f7f2] p-6 text-[#10201d] shadow-[5px_5px_0_#671912]"
-            >
-              <p className="font-heading text-4xl font-extrabold tracking-tight md:text-5xl">
-                {stat.number}
+              <h3 className="font-heading text-3xl font-extrabold tracking-tight text-[#10201d] md:text-5xl">
+                PCCOE ACM Chapter
+              </h3>
+
+              <p className="mt-5 font-sans text-base leading-relaxed text-[#10201d]/90 md:text-lg">
+                The <strong className="font-bold text-[#004e7c]">PCCOE ACM Student Chapter</strong> fosters a culture of innovation, learning, and community engagement. We provide students with opportunities to explore <strong className="font-bold text-[#004e7c]">open source and emerging technologies</strong> through workshops, meetups, mentorship, and collaborative projects.
               </p>
-              <p className="font-mono mt-2 text-[0.7rem] uppercase tracking-wider text-[#34433f]">
-                {stat.label}
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {[
+                  'Hands-on Workshops',
+                  'Open Source Culture',
+                  'Mentorship & Guidance',
+                  'Hackathons & Competitions',
+                  'Peer-to-Peer Learning',
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-[#10201d]/30 bg-[#e4e5da] px-3 py-1 font-mono text-xs font-bold text-[#10201d]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Logo Badge Container */}
+            <div className="flex flex-col items-center justify-center border-2 border-[#10201d] bg-white p-8 text-center shadow-[5px_5px_0_#004e7c]">
+              <img
+                src="/pccoe-acm-logo.png"
+                alt="PCCOE ACM Chapter Logo"
+                className="h-44 w-44 object-contain drop-shadow-sm transition-transform hover:scale-105"
+              />
+              <h4 className="font-heading mt-4 text-xl font-bold text-[#004e7c]">
+                Empowering Students
+              </h4>
+              <p className="font-mono text-xs text-[#34433f] mt-1">
+                PCCOE ACM Student Chapter
               </p>
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* =========================================================
+            GOALS SECTION
+            ========================================================= */}
+        <div className="mission-reveal mt-20 border-t-2 border-[#f7f7f2]/15 pt-16">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h3 className="font-heading text-4xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+              Goals
+            </h3>
+            <p className="font-mono text-xs uppercase tracking-widest text-[#8bb2de] mt-2">
+              // Core Objectives for Hacktoberfest 2026
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { text: 'Contribute to open source projects', icon: GitPullRequest },
+              { text: 'Learn GitHub workflow', icon: GitBranch },
+              { text: 'Enhance coding skills', icon: Code2 },
+              { text: 'Network with global developers', icon: Globe },
+            ].map((goal, idx) => {
+              const Icon = goal.icon;
+              return (
+                <div
+                  key={goal.text}
+                  className="group border-2 border-[#10201d] bg-[#10201d]/85 p-6 shadow-[5px_5px_0_#f5b726] transition-all duration-200 hover:-translate-y-1 hover:bg-[#10201d]"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#f5b726] bg-[#f5b726] text-[#10201d]">
+                      <Check className="h-4 w-4 stroke-[3]" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-sm font-bold leading-snug text-[#f7f7f2]">
+                        {goal.text}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* =========================================================
+            WHY PARTICIPATE? SECTION
+            ========================================================= */}
+        <div className="mission-reveal mt-16 border-2 border-[#10201d] bg-[#10201d]/90 p-8 shadow-[8px_8px_0_#8bb2de] md:p-12">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h3 className="font-heading text-4xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+              Why Participate?
+            </h3>
+            <p className="font-mono text-xs uppercase tracking-widest text-[#f5b726] mt-2">
+              // What you will gain from the festival
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto space-y-4">
+            {[
+              'Hands-on experience contributing to real projects.',
+              'Improve your Git/GitHub workflow and teamwork.',
+              'Build a stronger portfolio with meaningful PRs.',
+              'Network with mentors and peers across clubs.',
+            ].map((reason, idx) => (
+              <div
+                key={reason}
+                className="flex items-center gap-4 border border-[#f7f7f2]/15 bg-[#2e4742]/70 p-4 transition-all hover:border-[#8bb2de] hover:bg-[#2e4742]"
+              >
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#8bb2de] bg-[#8bb2de] text-[#10201d]">
+                  <Check className="h-4 w-4 stroke-[3]" />
+                </div>
+                <p className="font-mono text-sm font-semibold text-[#f7f7f2] md:text-base">
+                  {reason}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* =========================================================
+            READY TO GET INVOLVED? CALLOUT BANNER
+            ========================================================= */}
+        <div className="mission-reveal mt-16 border-2 border-[#10201d] bg-gradient-to-r from-[#10201d] via-[#1b2e2a] to-[#10201d] p-8 text-center shadow-[9px_9px_0_#e53927] md:p-12">
+          <div className="max-w-2xl mx-auto">
+            <h3 className="font-heading text-3xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+              Ready to get involved?
+            </h3>
+            <p className="mt-3 font-mono text-sm text-[#f7f7f2]/80 md:text-base">
+              Start by making your first PR this October.
+            </p>
+
+            <div className="mt-8 flex justify-center">
+              <Button
+                variant="primary"
+                size="md"
+                href="#upcoming-events"
+                className="shadow-[4px_4px_0_#f5b726]"
+              >
+                Learn More →
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+

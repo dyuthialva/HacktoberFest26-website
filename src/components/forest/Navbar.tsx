@@ -7,12 +7,12 @@ import { Menu, X } from 'lucide-react';
 
 const navItems = [
   { label: 'Home', target: 'home' },
-  { label: 'Fests', target: 'event' },
+  { label: 'About', target: 'about' },
+  { label: 'Upcoming Events', target: 'upcoming-events' },
   { label: 'Timeline', target: 'schedule' },
-  { label: 'Mission', target: 'about' },
   { label: 'Gallery', target: 'gallery' },
-  { label: 'Contributors', target: 'leaderboard' },
-  { label: 'FAQs', target: 'contact' },
+  { label: 'Leaderboard', target: 'leaderboard' },
+  { label: 'FAQs and Contact Us', target: 'contact' },
 ];
 
 export default function Navbar() {
@@ -65,14 +65,14 @@ export default function Navbar() {
         <div className="relative z-[11] border-b-2 border-[#10201d] bg-[#8bb2de] text-[#10201d] transition-all">
           <div className="mx-auto flex min-h-[40px] max-w-7xl items-center justify-center px-6 py-2 text-center md:min-h-[44px]">
             <a
-              href="#event"
+              href="#upcoming-events"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection('event');
+                scrollToSection('upcoming-events');
               }}
               className="group font-mono text-[0.74rem] font-medium tracking-wide no-underline md:text-[0.78rem]"
             >
-              It’s Preptember! Get your Fest applications in.
+              Registration is live! Explore upcoming events &amp; workshops.
               <span
                 aria-hidden="true"
                 className="inline-block transition-transform duration-150 group-hover:translate-x-1 ml-1.5"

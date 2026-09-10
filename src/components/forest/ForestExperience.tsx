@@ -9,15 +9,10 @@ import Lenis from 'lenis';
 import ForestScene from './ForestScene';
 import Navbar from './Navbar';
 import Button from './Button';
-import {
-  ColorSquares,
-  MLHLogo,
-  DEVLogo,
-  DigitalOceanLogo,
-} from './DecoElements';
+import { ColorSquares } from './DecoElements';
 
 import AboutSection from './AboutSection';
-import EventSection from './EventSection';
+import UpcomingEventsSection from './UpcomingEventsSection';
 import ScheduleSection from './ScheduleSection';
 import GallerySection from './GallerySection';
 import LeaderboardSection from './LeaderboardSection';
@@ -133,7 +128,7 @@ export default function ForestExperience() {
               <ColorSquares className="justify-center mb-5" />
 
               <p className="font-mono text-[0.74rem] uppercase tracking-[0.1em] text-[#f6c4c1] md:text-[0.82rem]">
-                October 2026 · 300+ events · In person and online
+                October 2026
               </p>
 
               <h1 className="font-heading mt-4 text-5xl font-extrabold tracking-[-0.04em] text-[#f7f7f2] md:text-7xl lg:text-8xl leading-[0.92]">
@@ -142,21 +137,19 @@ export default function ForestExperience() {
                 <span className="text-[#8bb2de]">AI belongs to everyone.</span>
               </h1>
 
-              <p className="mx-auto mt-6 max-w-2xl font-sans text-sm leading-7 text-[#f7f7f2]/90 md:text-base md:leading-8">
-                Bring Hacktoberfest to your city. Host a one-day fest to give your
-                community the tools and knowledge to experiment and build with
-                open source AI. Snacks and swag, on us.
+              <p className="mx-auto mt-6 max-w-4xl font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug text-[#f7f7f2]">
+                Presented by PCCoE ACM. Your journey into open source begins now.
               </p>
 
               {/* ACTION BUTTONS */}
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button
-                  href="#event"
+                  href="#upcoming-events"
                   variant="primary"
                   size="md"
                   className="pointer-events-auto"
                 >
-                  Host a Fest in your city
+                  Register Now
                 </Button>
 
                 <Button
@@ -168,83 +161,57 @@ export default function ForestExperience() {
                   Explore the Journey
                 </Button>
               </div>
-
-              {/* PARTNERS ROW */}
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-                <div className="flex flex-col items-center gap-2">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-wider text-[#f6c4c1]">
-                    Powered by
-                  </span>
-                  <div className="flex items-center gap-3 border-2 border-[#10201d] bg-[#f7f7f2] px-3.5 py-1.5 shadow-[4px_4px_0_#2e4742]">
-                    <MLHLogo className="h-5 w-auto" />
-                    <span className="font-heading text-base font-bold text-[#10201d]">×</span>
-                    <DEVLogo className="h-5 w-auto text-[#10201d]" />
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-center gap-2">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-wider text-[#f6c4c1]">
-                    Presenting partner
-                  </span>
-                  <div className="flex items-center border-2 border-[#10201d] bg-[#f7f7f2] px-3.5 py-1.5 shadow-[4px_4px_0_#2e4742]">
-                    <DigitalOceanLogo className="h-5 w-auto text-[#10201d]" />
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 
           {/* =====================================================
-              CHECKPOINT — THE PILLARS (mid-journey)
+              CHECKPOINT — VALUES (around bend 2)
               ===================================================== */}
           <div
             ref={valuesRef}
-            className="pointer-events-none absolute inset-0 z-[26] flex items-center justify-center px-6 text-center"
+            className="pointer-events-none absolute inset-0 z-[25] flex items-center justify-center px-6 text-center"
             style={{ opacity: 0 }}
           >
-            <div className="max-w-3xl border-2 border-[#10201d] bg-[#2e4742]/95 p-8 shadow-[7px_7px_0_#671912] backdrop-blur-md md:p-12">
-              <ColorSquares className="justify-center mb-4" />
+            <div className="max-w-4xl">
+              <ColorSquares className="justify-center mb-5" />
 
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8bb2de]">
-                The Mission · Sanctuary Values
+              <p className="font-mono text-[0.74rem] uppercase tracking-[0.1em] text-[#f6c4c1] md:text-[0.82rem]">
+                Make Timeless Contributions
               </p>
 
-              <h2 className="font-heading mt-3 text-4xl font-extrabold leading-tight text-[#f7f7f2] md:text-6xl">
-                The Pillars of
+              <h2 className="font-heading mt-4 text-4xl font-extrabold tracking-[-0.04em] text-[#f7f7f2] md:text-6xl lg:text-7xl leading-[0.94]">
+                From Campus
                 <br />
-                <span className="text-[#f5b726]">Open Innovation.</span>
+                <span className="text-[#e97b77]">to Open Source.</span>
               </h2>
 
-              <p className="mx-auto mt-6 max-w-lg font-sans text-sm leading-7 text-[#f7f7f2]/85 md:text-base">
-                Meaningful learning over PR counters. Hands-on experimentation with
-                open-weight models, autonomous agents, and a global developer
-                community that welcomes everyone.
+              <p className="mx-auto mt-6 max-w-4xl font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug text-[#f7f7f2]">
+                Learn, build, collaborate, and make your first contribution to the open-source world.
               </p>
             </div>
           </div>
 
           {/* =====================================================
-              CHECKPOINT — THE CLEARING (end of journey)
+              CHECKPOINT — CLEARING (trail exit)
               ===================================================== */}
           <div
             ref={clearingRef}
-            className="absolute inset-0 z-[27] flex items-center justify-center px-6 text-center"
+            className="pointer-events-none absolute inset-0 z-[25] flex items-center justify-center px-6 text-center"
             style={{ opacity: 0 }}
           >
-            <div className="max-w-2xl border-2 border-[#10201d] bg-[#f7f7f2] p-8 shadow-[7px_7px_0_#671912] md:p-12">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#e53927]">
-                Forest Canopy Opens
-              </p>
+            <div className="max-w-3xl border-2 border-[#10201d] bg-[#f7f7f2] p-8 shadow-[9px_9px_0_#671912] md:p-12">
+              <ColorSquares className="justify-center mb-4" />
 
-              <h2 className="font-heading mt-3 text-4xl font-extrabold leading-tight text-[#10201d] md:text-6xl">
-                You Have Reached
+              <span className="tag-hacktober-red">Sanctuary Entrance</span>
+
+              <h2 className="font-heading mt-5 text-4xl font-extrabold tracking-[-0.04em] text-[#10201d] md:text-6xl leading-[0.94]">
+                Welcome to
                 <br />
-                <span className="text-[#3d5f58]">The Clearing.</span>
+                <span className="text-[#3d5f58]">PCCOE&apos;s HacktoberFest 2026</span>
               </h2>
 
-              <p className="mx-auto mt-5 max-w-md font-sans text-sm leading-7 text-[#10201d]/75">
-                The trail opens into the Hacktoberfest sanctuary. Connect with 300+
-                events and start building today.
+              <p className="mx-auto mt-5 max-w-xl font-sans text-base leading-relaxed text-[#10201d]/85 md:text-lg md:leading-8 font-medium">
+                The trail opens into the Hacktoberfest sanctuary. Connect with our events and start building today.
               </p>
 
               <Button
@@ -276,7 +243,7 @@ export default function ForestExperience() {
           ========================================================= */}
       <div className="relative z-40 border-t-2 border-[#10201d]">
         <AboutSection />
-        <EventSection />
+        <UpcomingEventsSection />
         <ScheduleSection />
         <GallerySection />
         <LeaderboardSection />
