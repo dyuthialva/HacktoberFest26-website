@@ -16,78 +16,79 @@ interface GalleryItem {
   size: 'large' | 'medium' | 'small';
   image: string;
   description: string;
+  objectPosition?: string;
 }
 
 const galleryItems: GalleryItem[] = [
   {
     id: 1,
-    title: 'GLOBAL HACKATHON SPRINTS',
-    subtitle: 'Developers hacking together in person & online',
-    tag: 'GLOBAL SPRINT',
+    title: 'GITHUB WORKSHOP SPRINT',
+    subtitle: 'Hands-on Git & open source contribution session',
+    tag: 'GITHUB SPRINT',
     tagColor: 'red',
     date: 'OCT 2026',
-    location: 'HYBRID · WORLDWIDE',
+    location: 'PCCOE CAMPUS',
     size: 'large',
-    image:
-      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
+    image: '/GITHUB.jpg',
+    objectPosition: 'object-center',
     description:
-      'Thousands of developers, designers, and documentation writers gather at community fests to ship their first pull requests and collaborate on impactful open source repos.',
+      'Developers and students participating in hands-on GitHub workshops, learning open source workflows, creating pull requests, and building software together.',
   },
   {
     id: 2,
-    title: 'OPEN SOURCE MAINTAINERS',
-    subtitle: 'Reviewing PRs and guiding newcomers',
-    tag: 'CODE REVIEW',
-    tagColor: 'blue',
+    title: 'HACKTOPIA 2026',
+    subtitle: 'High-energy open source hackathon & sprint',
+    tag: 'HACKATHON',
+    tagColor: 'gold',
     date: 'OCT 2026',
-    location: 'GITHUB / GITLAB',
-    size: 'small',
-    image:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+    location: 'MAIN HALL',
+    size: 'medium',
+    image: '/HACKTOPIA.jpg',
+    objectPosition: 'object-center',
     description:
-      'Dedicated project maintainers triage issues, write good-first-issue labels, and review contributions to build welcoming, sustainable communities.',
+      'Participants brainstorming, collaborating, and shipping creative open source projects at Hacktopia 2026.',
   },
   {
     id: 3,
-    title: 'AI AGENT SPRINT SESSIONS',
-    subtitle: 'Building AI dev tools for the open web',
-    tag: 'AI TRACK',
-    tagColor: 'gold',
+    title: 'WEBSITE LAUNCH CEREMONY',
+    subtitle: 'Official unveiling of Hacktoberfest 2026 portal',
+    tag: 'LAUNCH EVENT',
+    tagColor: 'blue',
     date: 'OCT 2026',
-    location: 'COMMUNITY WORKSHOPS',
+    location: 'AUDITORIUM',
     size: 'medium',
-    image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
+    image: '/WEBSITE_LAUNCH2.JPG',
+    objectPosition: 'object-center',
     description:
-      'Exploring the frontier of AI in open source — contributing to open model weights, evaluation benches, and transparent agentic workflows.',
+      'The ceremonial launch event unveiling the brand new interactive platform and forest experience for Hacktoberfest 2026.',
   },
   {
     id: 4,
-    title: 'ROOTS & REPOSITORIES',
-    subtitle: '13 years of growing the open web ecosystem',
-    tag: 'COMMUNITY',
-    tagColor: 'blue',
-    date: '2014 - 2026',
-    location: 'GLOBAL ARCHIVE',
+    title: 'VALEDICTORY CEREMONY',
+    subtitle: 'Celebrating top contributors & event milestones',
+    tag: 'VALEDICTORY',
+    tagColor: 'red',
+    date: 'OCT 2026',
+    location: 'SEMINAR HALL',
     size: 'medium',
-    image:
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80',
+    image: '/VALEDICTORY.jpg',
+    objectPosition: 'object-center',
     description:
-      'From simple scripts to critical foundational infrastructure, millions of commits have taken root since Hacktoberfest launched over a decade ago.',
+      'Recognizing and honoring outstanding open source contributions, maintainers, and community members during the grand valedictory ceremony.',
   },
   {
     id: 5,
-    title: 'THE HARVEST CELEBRATION',
-    subtitle: 'Earning badges and planting trees worldwide',
-    tag: 'REWARDS',
-    tagColor: 'red',
-    date: 'NOV 2026',
-    location: 'GLOBAL COMMONS',
-    size: 'small',
-    image:
-      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80',
+    title: 'ORGANIZING TEAM & LEADS',
+    subtitle: 'The student leads & ACM team behind Hacktoberfest',
+    tag: 'COMMUNITY',
+    tagColor: 'gold',
+    date: '2026',
+    location: 'PCCOE ACM',
+    size: 'medium',
+    image: '/PROFILE.JPG',
+    objectPosition: 'object-center',
     description:
-      'Every 4 accepted PRs unlock an exclusive Holopin digital badge or sponsor a real tree planted in our global reforestation partnership.',
+      'The dedicated organizers, mentors, and PCCOE ACM student leads who made Hacktoberfest 2026 a resounding success.',
   },
 ];
 
@@ -183,10 +184,10 @@ export default function GallerySection() {
                     src={item.image}
                     alt={item.title}
                     loading={index < 2 ? 'eager' : 'lazy'}
-                    className="h-full w-full object-cover grayscale contrast-110 transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                    className={`h-full w-full object-cover ${item.objectPosition || 'object-center'} transition-transform duration-500 group-hover:scale-105`}
                   />
-                  {/* Retro overlay tint */}
-                  <div className="absolute inset-0 bg-[#3d5f58]/20 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0" />
+                  {/* Subtle hover accent tint */}
+                  <div className="absolute inset-0 bg-[#3d5f58]/10 transition-opacity duration-300 group-hover:opacity-0 pointer-events-none" />
                 </div>
 
                 {/* Card Caption Bar */}
@@ -261,7 +262,7 @@ export default function GallerySection() {
                 <img
                   src={selected.image}
                   alt={selected.title}
-                  className="h-[280px] w-full object-cover md:h-full"
+                  className={`h-[280px] w-full object-cover ${selected.objectPosition || 'object-center'} md:h-full`}
                 />
               </div>
 
