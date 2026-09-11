@@ -57,17 +57,35 @@ export default function ContactSection() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setError(null);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to send message.');
+      }
+
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
-    }, 600);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToTop = () => {
@@ -249,7 +267,13 @@ export default function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-                  {/* Your Name */}
+                  {/* Error Banner */}
+                  {error && (
+                    <div className="border-2 border-[#e53927] bg-[#e53927]/10 px-4 py-3 font-mono text-xs text-[#e53927] shadow-[3px_3px_0_#e53927]">
+                      ⚠ {error}
+                    </div>
+                  )}
+
                   <div>
                     <label
                       htmlFor="contact-name"
