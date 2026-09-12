@@ -25,7 +25,7 @@ const galleryItems: GalleryItem[] = [
     subtitle: 'Developers hacking together in person & online',
     tag: 'GLOBAL SPRINT',
     tagColor: 'red',
-    date: 'OCT 2026',
+    date: 'OCT 2025',
     location: 'HYBRID · WORLDWIDE',
     size: 'large',
     image:
@@ -39,7 +39,7 @@ const galleryItems: GalleryItem[] = [
     subtitle: 'Reviewing PRs and guiding newcomers',
     tag: 'CODE REVIEW',
     tagColor: 'blue',
-    date: 'OCT 2026',
+    date: 'OCT 2025',
     location: 'GITHUB / GITLAB',
     size: 'small',
     image:
@@ -53,7 +53,7 @@ const galleryItems: GalleryItem[] = [
     subtitle: 'Building AI dev tools for the open web',
     tag: 'AI TRACK',
     tagColor: 'gold',
-    date: 'OCT 2026',
+    date: 'OCT 2025',
     location: 'COMMUNITY WORKSHOPS',
     size: 'medium',
     image:
@@ -67,7 +67,7 @@ const galleryItems: GalleryItem[] = [
     subtitle: '13 years of growing the open web ecosystem',
     tag: 'COMMUNITY',
     tagColor: 'blue',
-    date: '2014 - 2026',
+    date: '2014 - 2025',
     location: 'GLOBAL ARCHIVE',
     size: 'medium',
     image:
@@ -81,7 +81,7 @@ const galleryItems: GalleryItem[] = [
     subtitle: 'Earning badges and planting trees worldwide',
     tag: 'REWARDS',
     tagColor: 'red',
-    date: 'NOV 2026',
+    date: 'NOV 2025',
     location: 'GLOBAL COMMONS',
     size: 'small',
     image:
@@ -159,13 +159,12 @@ export default function GallerySection() {
               <button
                 key={item.id}
                 onClick={() => setSelected(item)}
-                className={`group relative flex flex-col justify-between overflow-hidden border-2 border-[#10201d] bg-[#f7f7f2] p-3 text-left shadow-[6px_6px_0_#671912] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#671912] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#671912] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e53927] ${
-                  isLarge
-                    ? 'sm:col-span-2 sm:row-span-2'
-                    : isMedium
-                      ? 'lg:col-span-2'
-                      : ''
-                }`}
+                className={`group relative flex flex-col justify-between overflow-hidden border-2 border-[#10201d] bg-[#f7f7f2] p-3 text-left shadow-[6px_6px_0_#671912] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#671912] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#671912] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e53927] ${isLarge
+                  ? 'sm:col-span-2 sm:row-span-2'
+                  : isMedium
+                    ? 'lg:col-span-2'
+                    : ''
+                  }`}
               >
                 {/* Card Top Meta */}
                 <div className="mb-2 flex items-center justify-between border-b-2 border-[#10201d] pb-2 font-mono text-[10px]">
