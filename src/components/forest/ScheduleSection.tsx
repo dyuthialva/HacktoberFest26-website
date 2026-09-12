@@ -459,7 +459,7 @@ export default function ScheduleSection() {
                   <span>All times are subject to standard fest local schedule guidelines.</span>
                 </div>
                 <Button size="sm" variant="primary" href="#register">
-                  Register for Fest →
+                  Register Now →
                 </Button>
               </div>
             </div>
