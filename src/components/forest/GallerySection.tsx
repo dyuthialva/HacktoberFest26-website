@@ -55,7 +55,7 @@ const galleryItems: GalleryItem[] = [
     tag: 'Digital Platform Unveiling',
     tagColor: 'gold',
     date: 'OCT 2025',
-    location: 'COMMUNITY WORKSHOPS',
+    location: 'HOD Conference Hall',
     size: 'medium',
     image: '/WEBSITE_LAUNCH2.JPG',
     objectPosition: 'object-center',
@@ -69,7 +69,7 @@ const galleryItems: GalleryItem[] = [
     tag: 'Valedictory Session',
     tagColor: 'blue',
     date: ' OCT 2025',
-    location: 'GLOBAL ARCHIVE',
+    location: 'Seminar Hall',
     size: 'medium',
     image: '/VALEDICTORY.jpg',
     objectPosition: 'object-center',
@@ -79,16 +79,16 @@ const galleryItems: GalleryItem[] = [
   {
     id: 5,
     title: '24-Hour Hackathon',
-    subtitle: 'Earning badges and planting trees worldwide',
+    subtitle: 'rainstorm, Prototype, and Ship Real-World Solutions',
     tag: 'Hacktopia',
     tagColor: 'red',
     date: '2025',
-    location: 'GLOBAL COMMONS',
+    location: 'Central Library',
     size: 'small',
     image:
       '/hactopia.png',
     description:
-      'The dedicated organizers, mentors, and PCCOE ACM student leads who made Hacktoberfest 2026 a resounding success.',
+      'A flagship coding sprint designed for creators of all skill levels to collaborate, build impactful projects, and push the boundaries of technology in a fast-paced environment',
   },
 ];
 
