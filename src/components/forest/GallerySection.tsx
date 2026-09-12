@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, X, Sparkles, MapPin, Calendar } from 'lucide-react';
+import { ArrowUpRight, X, MapPin, Calendar } from 'lucide-react';
 import Parallax from './Parallax';
 import { ColorSquares, DecoTopLeft, DecoBottomRight } from './DecoElements';
 
@@ -26,7 +26,7 @@ const galleryItems: GalleryItem[] = [
     tag: 'GLOBAL SPRINT',
     tagColor: 'red',
     date: 'OCT 2026',
-    location: 'HYBRID · WORLDWIDE',
+    location: 'COMMUNITY · WORLDWIDE',
     size: 'large',
     image:
       'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80',
@@ -209,23 +209,7 @@ export default function GallerySection() {
           })}
         </div>
 
-        {/* Bottom Callout Ribbon */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-2 border-[#10201d] bg-[#f5b726]/20 p-5 shadow-[5px_5px_0_#8a5d13] sm:flex-row">
-          <div className="flex items-center gap-3">
-            <Sparkles className="h-5 w-5 text-[#e53927]" />
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#10201d]">
-              SUBMIT YOUR LOCAL FEST PHOTO OR COMMUNITY SHOT FOR THE 2026 ARCHIVE
-            </span>
-          </div>
-          <a
-            href="https://discord.gg/hacktoberfest"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-2 border-[#10201d] bg-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#e53927] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#671912]"
-          >
-            SHARE ON DISCORD ↗
-          </a>
-        </div>
+
       </div>
 
       {/* Retro OS Window Preview Modal */}

@@ -24,7 +24,7 @@ import { ColorSquares, DecoTopLeft, DecoBottomRight } from './DecoElements';
 interface EventItem {
   id: string;
   title: string;
-  category: 'Virtual' | 'Americas' | 'Europe' | 'Asia & Pacific' | 'AI Hackathon' | 'Flagship Track';
+  category: 'Flagship Track' | 'Workshop' | 'Hackathon' | string;
   date: string;
   time: string;
   location: string;
@@ -41,7 +41,7 @@ const UPCOMING_EVENTS: EventItem[] = [
   {
     id: 'evt-1',
     title: 'Inauguration & Global Kickoff',
-    category: 'Virtual',
+    category: 'The Beginning',
     date: 'OCT 01, 2026 (Thursday)',
     time: '12:00 PM – 01:00 PM',
     location: 'Main Auditorium & Global Live Stream',
@@ -49,7 +49,7 @@ const UPCOMING_EVENTS: EventItem[] = [
     host: 'Hacktoberfest Organizing Committee',
     spotsLeft: 450,
     totalSpots: 1000,
-    tags: ['Inauguration', 'Kickoff', 'Keynote', 'October 2026'],
+    tags: ['The Beginning', 'Inauguration', 'Kickoff', 'Keynote', 'October 2026'],
     description:
       'Official inauguration ceremony for Hacktoberfest 2026. Welcome address, guest keynotes, rules, and overview of all upcoming events and rewards.',
     featured: true,
@@ -57,7 +57,7 @@ const UPCOMING_EVENTS: EventItem[] = [
   {
     id: 'evt-2',
     title: 'Git / Github Workshop',
-    category: 'Virtual',
+    category: 'Workshop',
     date: 'OCT 01, 2026 (Thursday)',
     time: '03:00 PM – 04:15 PM',
     location: 'Interactive Dev Lab & Stream',
@@ -73,7 +73,7 @@ const UPCOMING_EVENTS: EventItem[] = [
   {
     id: 'evt-3',
     title: 'Open Source Contribution Session',
-    category: 'Virtual',
+    category: 'Workshop',
     date: 'OCT 01, 2026 (Thursday)',
     time: '04:30 PM – 06:00 PM',
     location: 'Sprint Arena & Discord Hackrooms',
@@ -105,7 +105,7 @@ const UPCOMING_EVENTS: EventItem[] = [
   {
     id: 'evt-5',
     title: 'Hacktopia Hackathon (24 Hours)',
-    category: 'AI Hackathon',
+    category: 'Hackathon',
     date: 'OCT 11 – 12, 2026 (Sun & Mon)',
     time: '09:00 AM (Sun) to 09:00 AM (Mon)',
     location: 'Tech Innovation Hub & Discord',
@@ -121,7 +121,7 @@ const UPCOMING_EVENTS: EventItem[] = [
   {
     id: 'evt-6',
     title: 'Valedictory & Awards Ceremony',
-    category: 'Flagship Track',
+    category: 'The Conclusion',
     date: 'OCT 12, 2026 (Monday)',
     time: '11:00 AM – 01:00 PM',
     location: 'Main Auditorium & Live Broadcast',
@@ -129,7 +129,7 @@ const UPCOMING_EVENTS: EventItem[] = [
     host: 'Hacktoberfest Executive Committee',
     spotsLeft: 200,
     totalSpots: 800,
-    tags: ['Valedictory', 'Awards', 'Showcase', 'Celebration'],
+    tags: ['The Conclusion', 'Valedictory', 'Awards', 'Showcase', 'Celebration'],
     description:
       'Grand valedictory celebration, hackathon winner presentations, certificate distributions, tree-planting recognitions, and closing ceremonies.',
     featured: true,
@@ -142,7 +142,7 @@ export default function UpcomingEventsSection() {
   const [registeredEventId, setRegisteredEventId] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const categories = ['All', 'Virtual', 'Flagship Track', 'AI Hackathon'];
+  const categories = ['All', 'The Beginning', 'Workshop', 'Flagship Track', 'Hackathon', 'The Conclusion'];
 
   const filteredEvents = useMemo(() => {
     return UPCOMING_EVENTS.filter((evt) => {
@@ -221,7 +221,7 @@ export default function UpcomingEventsSection() {
 
           <div className="max-w-md">
             <p className="font-sans text-base leading-relaxed text-[#34433f] md:text-lg">
-              Find your local city gathering, join worldwide virtual hackathons, or
+              Find your local city gathering, join worldwide hackathons, or
               connect with fellow maintainers. Over 300+ events are scheduled
               throughout October 2026.
             </p>
@@ -300,17 +300,6 @@ export default function UpcomingEventsSection() {
                       <div className="flex items-center gap-2">
                         <span className="border border-[#10201d] bg-[#3d5f58] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#f7f7f2]">
                           {evt.category}
-                        </span>
-                        <span
-                          className={`border border-[#10201d] px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
-                            evt.mode === 'In-Person'
-                              ? 'bg-[#8bb2de] text-[#10201d]'
-                              : evt.mode === 'Hybrid'
-                              ? 'bg-[#f5b726] text-[#10201d]'
-                              : 'bg-[#e97b77] text-[#10201d]'
-                          }`}
-                        >
-                          {evt.mode}
                         </span>
                       </div>
 
