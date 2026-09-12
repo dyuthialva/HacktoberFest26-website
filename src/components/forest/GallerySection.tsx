@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, X, Sparkles, MapPin, Calendar } from 'lucide-react';
+import { ArrowUpRight, X, MapPin, Calendar } from 'lucide-react';
 import Parallax from './Parallax';
 import { ColorSquares, DecoTopLeft, DecoBottomRight } from './DecoElements';
 
@@ -27,7 +27,7 @@ const galleryItems: GalleryItem[] = [
     tag: 'GITHUB SPRINT',
     tagColor: 'red',
     date: 'OCT 2026',
-    location: 'PCCOE CAMPUS',
+    location: 'HYBRID · WORLDWIDE',
     size: 'large',
     image: '/GITHUB.jpg',
     objectPosition: 'object-center',
@@ -36,26 +36,26 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 2,
-    title: 'HACKTOPIA 2026',
-    subtitle: 'High-energy open source hackathon & sprint',
-    tag: 'HACKATHON',
-    tagColor: 'gold',
+    title: 'OPEN SOURCE MAINTAINERS',
+    subtitle: 'Reviewing PRs and guiding newcomers',
+    tag: 'CODE REVIEW',
+    tagColor: 'blue',
     date: 'OCT 2026',
-    location: 'MAIN HALL',
-    size: 'medium',
-    image: '/HACKTOPIA.jpg',
-    objectPosition: 'object-center',
+    location: 'GITHUB / GITLAB',
+    size: 'small',
+    image:
+      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
     description:
       'Participants brainstorming, collaborating, and shipping creative open source projects at Hacktopia 2026.',
   },
   {
     id: 3,
-    title: 'WEBSITE LAUNCH CEREMONY',
-    subtitle: 'Official unveiling of Hacktoberfest 2026 portal',
-    tag: 'LAUNCH EVENT',
-    tagColor: 'blue',
+    title: 'AI AGENT SPRINT SESSIONS',
+    subtitle: 'Building AI dev tools for the open web',
+    tag: 'AI TRACK',
+    tagColor: 'gold',
     date: 'OCT 2026',
-    location: 'AUDITORIUM',
+    location: 'COMMUNITY WORKSHOPS',
     size: 'medium',
     image: '/WEBSITE_LAUNCH2.JPG',
     objectPosition: 'object-center',
@@ -64,12 +64,12 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 4,
-    title: 'VALEDICTORY CEREMONY',
-    subtitle: 'Celebrating top contributors & event milestones',
-    tag: 'VALEDICTORY',
-    tagColor: 'red',
-    date: 'OCT 2026',
-    location: 'SEMINAR HALL',
+    title: 'ROOTS & REPOSITORIES',
+    subtitle: '13 years of growing the open web ecosystem',
+    tag: 'COMMUNITY',
+    tagColor: 'blue',
+    date: '2014 - 2026',
+    location: 'GLOBAL ARCHIVE',
     size: 'medium',
     image: '/VALEDICTORY.jpg',
     objectPosition: 'object-center',
@@ -78,15 +78,15 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 5,
-    title: 'ORGANIZING TEAM & LEADS',
-    subtitle: 'The student leads & ACM team behind Hacktoberfest',
-    tag: 'COMMUNITY',
-    tagColor: 'gold',
-    date: '2026',
-    location: 'PCCOE ACM',
-    size: 'medium',
-    image: '/PROFILE.JPG',
-    objectPosition: 'object-center',
+    title: 'THE HARVEST CELEBRATION',
+    subtitle: 'Earning badges and planting trees worldwide',
+    tag: 'REWARDS',
+    tagColor: 'red',
+    date: 'NOV 2026',
+    location: 'GLOBAL COMMONS',
+    size: 'small',
+    image:
+      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80',
     description:
       'The dedicated organizers, mentors, and PCCOE ACM student leads who made Hacktoberfest 2026 a resounding success.',
   },
@@ -160,13 +160,12 @@ export default function GallerySection() {
               <button
                 key={item.id}
                 onClick={() => setSelected(item)}
-                className={`group relative flex flex-col justify-between overflow-hidden border-2 border-[#10201d] bg-[#f7f7f2] p-3 text-left shadow-[6px_6px_0_#671912] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#671912] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#671912] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e53927] ${
-                  isLarge
-                    ? 'sm:col-span-2 sm:row-span-2'
-                    : isMedium
-                      ? 'lg:col-span-2'
-                      : ''
-                }`}
+                className={`group relative flex flex-col justify-between overflow-hidden border-2 border-[#10201d] bg-[#f7f7f2] p-3 text-left shadow-[6px_6px_0_#671912] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#671912] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#671912] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e53927] ${isLarge
+                  ? 'sm:col-span-2 sm:row-span-2'
+                  : isMedium
+                    ? 'lg:col-span-2'
+                    : ''
+                  }`}
               >
                 {/* Card Top Meta */}
                 <div className="mb-2 flex items-center justify-between border-b-2 border-[#10201d] pb-2 font-mono text-[10px]">
@@ -210,23 +209,7 @@ export default function GallerySection() {
           })}
         </div>
 
-        {/* Bottom Callout Ribbon */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-2 border-[#10201d] bg-[#f5b726]/20 p-5 shadow-[5px_5px_0_#8a5d13] sm:flex-row">
-          <div className="flex items-center gap-3">
-            <Sparkles className="h-5 w-5 text-[#e53927]" />
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#10201d]">
-              SUBMIT YOUR LOCAL FEST PHOTO OR COMMUNITY SHOT FOR THE 2026 ARCHIVE
-            </span>
-          </div>
-          <a
-            href="https://discord.gg/hacktoberfest"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-2 border-[#10201d] bg-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#e53927] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#671912]"
-          >
-            SHARE ON DISCORD ↗
-          </a>
-        </div>
+
       </div>
 
       {/* Retro OS Window Preview Modal */}
