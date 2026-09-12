@@ -298,24 +298,29 @@ export default function AboutSection() {
         {/* =========================================================
             READY TO GET INVOLVED? CALLOUT BANNER
             ========================================================= */}
-        <div className="mission-reveal mt-16 border-2 border-[#10201d] bg-gradient-to-r from-[#10201d] via-[#1b2e2a] to-[#10201d] p-8 text-center shadow-[9px_9px_0_#e53927] md:p-12">
-          <div className="max-w-2xl mx-auto">
-            <h3 className="font-heading text-3xl font-extrabold tracking-tight text-[#f7f7f2] md:text-5xl">
+        <div className="mission-reveal mt-20 border-2 border-[#10201d] bg-[#111d1a] px-6 py-14 text-center shadow-[14px_14px_0_#e97b77] sm:px-12 sm:py-16 md:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h3 className="font-heading text-4xl font-extrabold tracking-tight text-[#f7f7f2] sm:text-5xl md:text-6xl lg:text-7xl">
               Ready to get involved?
             </h3>
-            <p className="mt-3 font-mono text-sm text-[#f7f7f2]/80 md:text-base">
+            <p className="mt-4 font-mono text-sm font-medium text-[#f7f7f2]/80 sm:text-base md:text-lg">
               Start by making your first PR this October.
             </p>
 
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-col items-center justify-center">
               <Button
                 variant="primary"
                 size="md"
-                href="#upcoming-events"
-                className="shadow-[4px_4px_0_#f5b726]"
+                href="https://hacktoberfest.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 text-xs font-bold tracking-wider sm:text-sm"
               >
-                Learn More →
+                LEARN MORE →
               </Button>
+              <p className="mt-3 font-mono text-xs uppercase tracking-widest text-[#8bb2de]">
+                // REDIRECTS TO HACKTOBERFEST&apos;S GLOBAL WEBSITE
+              </p>
             </div>
           </div>
         </div>

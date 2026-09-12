@@ -21,6 +21,8 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   href?: string;
+  target?: string;
+  rel?: string;
   icon?: React.ReactNode;
   onLight?: boolean;
   isLoading?: boolean;
@@ -37,6 +39,8 @@ export default function Button({
   variant = 'primary',
   size = 'md',
   href,
+  target,
+  rel,
   icon,
   onLight = false,
   isLoading = false,
@@ -194,6 +198,8 @@ export default function Button({
     return (
       <a
         href={href}
+        target={target}
+        rel={target === '_blank' && !rel ? 'noopener noreferrer' : rel}
         className={classes}
         aria-disabled={disabled}
         onClick={disabled ? (e) => e.preventDefault() : undefined}

@@ -66,7 +66,7 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     day: 'Thursday',
     eventName: 'Inauguration',
     time: '12 PM to 1 PM',
-    tag: 'Kickoff Ceremony',
+    tag: 'The Beginning',
     description:
       'Grand opening ceremony and official kickoff of Hacktoberfest 2026. Global orientation, keynote addresses, and unveiling of tracks & rewards.',
     icon: Sparkles,
@@ -137,7 +137,7 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     day: 'Monday',
     eventName: 'Valedictory',
     time: '11 AM to 1 PM',
-    tag: 'Grand Finale & Awards',
+    tag: 'The Conclusion',
     description:
       'Grand valedictory celebration, hackathon winner presentations, certificate distribution, contributor recognition, and closing community address.',
     icon: Award,
