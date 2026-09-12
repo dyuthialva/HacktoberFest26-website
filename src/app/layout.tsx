@@ -44,6 +44,15 @@ export const metadata: Metadata = {
       "300+ in-person Fests plus a global online event, all about building with open source AI. Join a Fest near you this October.",
     type: "website",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/pccoe-acm-logo.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/pccoe-acm-logo.png" },
+    ],
+  },
 };
 
 export default function RootLayout({

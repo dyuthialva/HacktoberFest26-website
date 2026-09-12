@@ -99,26 +99,34 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="w-full border-b-2 border-[#10201d] bg-[#3d5f58] text-[#f7f7f2]"
       >
-        <div className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between px-5 md:min-h-[78px] md:px-8">
-          {/* HACKTOBERFEST WORDMARK */}
+        <div className="mx-auto flex min-h-[68px] max-w-[1600px] items-center justify-between px-4 sm:px-6 md:px-8 xl:px-10 md:min-h-[78px]">
+          {/* BRAND: ACM PCCOE & HACKTOBERFEST WORDMARK */}
           <button
             type="button"
             onClick={() => scrollToSection('home')}
             aria-label="Hacktoberfest 2026 Home"
-            className="flex items-center gap-3 text-left transition hover:opacity-90 focus-visible:outline-none cursor-pointer"
+            className="group flex items-center gap-2.5 sm:gap-3.5 text-left transition hover:opacity-95 focus-visible:outline-none cursor-pointer shrink-0 mr-4 lg:mr-8"
           >
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 md:h-[52px] md:w-[52px] items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] p-1.5 shadow-[2.5px_2.5px_0_#10201d] transition-transform duration-150 group-hover:-translate-y-0.5">
+              <img
+                src="/pccoe-acm-logo.png"
+                alt="PCCOE ACM Logo"
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="hidden sm:block h-7 w-px bg-[#f7f7f2]/30" />
             <HacktoberfestLogo className="h-6 md:h-8 w-auto text-[#f7f7f2]" />
           </button>
 
           {/* DESKTOP NAV LINKS */}
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-4 xl:gap-7 lg:flex">
             {navItems.map((item) => {
               const isActive = active === item.target;
               return (
                 <button
                   key={item.target}
                   onClick={() => scrollToSection(item.target)}
-                  className={`font-mono text-[0.78rem] tracking-wide transition-colors duration-150 cursor-pointer ${
+                  className={`font-mono text-[0.78rem] tracking-wide transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'text-[#f7f7f2] underline decoration-2 underline-offset-4'
                       : 'text-[#f7f7f2]/80 hover:text-[#f7f7f2] hover:underline decoration-1 underline-offset-4'
@@ -131,7 +139,7 @@ export default function Navbar() {
           </div>
 
           {/* RIGHT ACTION: REGISTER / HOST CTA */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 shrink-0 ml-4">
             <Button
               variant="primary"
               size="sm"
