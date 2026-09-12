@@ -142,7 +142,7 @@ export default function ForestExperience() {
               {/* ACTION BUTTONS */}
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button
-                  href="#upcoming-events"
+                  href="#register"
                   variant="primary"
                   size="md"
                   className="pointer-events-auto"

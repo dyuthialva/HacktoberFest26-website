@@ -54,6 +54,8 @@ export default function Navbar() {
         behavior: 'smooth',
         block: 'start',
       });
+    } else {
+      window.location.href = `/#${id}`;
     }
   };
 
@@ -154,7 +156,7 @@ export default function Navbar() {
               size="sm"
               onClick={() => scrollToSection('register')}
             >
-              Register for Fest
+              Register Now
             </Button>
           </div>
 
@@ -204,7 +206,7 @@ export default function Navbar() {
                   size="md"
                   onClick={() => scrollToSection('register')}
                 >
-                  Register for Fest
+                  Register Now
                 </Button>
               </div>
             </div>

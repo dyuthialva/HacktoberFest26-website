@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { Plus, MessageSquare, Mail, Send, CheckCircle2, Heart } from 'lucide-react';
+import { Plus, MessageSquare, Mail, Send, CheckCircle2, Heart, MapPin, Globe } from 'lucide-react';
 import Parallax from './Parallax';
 import { ColorSquares, HacktoberfestLogo, DecoTopLeft, DecoBottomRight } from './DecoElements';
 
@@ -13,10 +13,36 @@ function GithubIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   );
 }
 
-function TwitterIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+function XIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (
     <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.54a1.6 1.6 0 1 0 1.6 1.6 1.6 1.6 0 0 0-1.6-1.6Z" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
   );
 }
@@ -374,7 +400,7 @@ export default function ContactSection() {
             {/* Resources */}
             <div>
               <p className="border-b border-[#f7f7f2]/20 pb-2 font-mono text-xs font-bold uppercase tracking-wider text-[#f5b726]">
-                RESOURCES
+                EXPLORE
               </p>
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
                 <li>
@@ -403,83 +429,104 @@ export default function ContactSection() {
             {/* Channels */}
             <div>
               <p className="border-b border-[#f7f7f2]/20 pb-2 font-mono text-xs font-bold uppercase tracking-wider text-[#f5b726]">
-                CHANNELS
+                CONNECT
               </p>
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
                 <li>
                   <a
-                    href="https://discord.gg"
+                    href="https://instagram.com/pccoeacm"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
                   >
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    <span>Official Discord</span>
+                    <InstagramIcon className="h-3.5 w-3.5" />
+                    <span>Instagram</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://github.com"
+                    href="https://linkedin.com/company/pccoe-acm-student-chapter"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
                   >
-                    <GithubIcon className="h-3.5 w-3.5" />
-                    <span>GitHub Community</span>
+                    <LinkedinIcon className="h-3.5 w-3.5" />
+                    <span>LinkedIn</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="mailto:acm@pccoepune.org"
+                    href="https://facebook.com/pccoe.acm"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
                   >
-                    <Mail className="h-3.5 w-3.5" />
-                    <span>acm@pccoepune.org</span>
+                    <FacebookIcon className="h-3.5 w-3.5" />
+                    <span>Facebook</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://x.com/pccoeacm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[#8bb2de] transition-colors"
+                  >
+                    <XIcon className="h-3.5 w-3.5" />
+                    <span>X</span>
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Legal */}
+            {/* Contact */}
             <div>
               <p className="border-b border-[#f7f7f2]/20 pb-2 font-mono text-xs font-bold uppercase tracking-wider text-[#f5b726]">
-                COMMUNITY
+                CONTACT
               </p>
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
-                <li>
-                  <a href="#register" className="hover:text-[#e97b77] transition-colors">
-                    Register for Fest
+                <li className="flex items-start gap-2">
+                  <Globe className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
+                  <a
+                    href="https://pccoe.acm.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#f5b726] transition-colors"
+                  >
+                    pccoeacm.org
                   </a>
                 </li>
-                <li>
-                  <a href="#about" className="hover:text-[#e97b77] transition-colors">
-                    PCCOE ACM Chapter
-                  </a>
-                </li>
-                <li>
-                  <a href="#leaderboard" className="hover:text-[#e97b77] transition-colors">
-                    Community Leaderboard
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Bottom ASCII & Copyright Banner */}
-          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t-2 border-[#f7f7f2]/20 pt-8 font-mono text-xs text-[#f7f7f2]/60 md:flex-row">
-            <div className="flex items-center gap-2 text-center md:text-left">
-              <span>© 2026 PCCOE ACM STUDENT CHAPTER. ALL RIGHTS RESERVED.</span>
-            </div>
-
-            <button
-              onClick={scrollToTop}
-              className="border-2 border-[#f7f7f2] bg-[#e53927] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:bg-white hover:text-[#10201d] cursor-pointer"
-            >
-              [ ↑ BACK TO TOP ]
-            </button>
+              <li className="flex items-start gap-2">
+                <Mail className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
+                <span>acm@pccoepune.org</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
+                <span>
+                  Near Akurdi Railway Station <br />
+                  Rd,Sector No. 26, Pradhikaran,<br />
+                  Nigdi, Pimpri-Chinchwad,<br />
+                  Maharashtra 411044
+                </span>
+              </li>
+            </ul>
           </div>
         </div>
-      </footer>
-    </section>
+        {/* Bottom ASCII & Copyright Banner */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t-2 border-[#f7f7f2]/20 pt-8 font-mono text-xs text-[#f7f7f2]/60 md:flex-row">
+          <div className="flex items-center gap-2 text-center md:text-left">
+            <span>© 2026 PCCOE ACM STUDENT CHAPTER. ALL RIGHTS RESERVED.</span>
+          </div>
+
+          <button
+            onClick={scrollToTop}
+            className="border-2 border-[#f7f7f2] bg-[#e53927] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:bg-white hover:text-[#10201d] cursor-pointer"
+          >
+            [ ↑ BACK TO TOP ]
+          </button>
+        </div>
+      </div>
+    </footer>
+    </section >
   );
-}
+}

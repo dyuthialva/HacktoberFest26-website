@@ -252,7 +252,8 @@ export default function UpcomingEventsSection() {
         </div>
 
         {/* ── EVENTS ── */}
-        <div className="mt-20">
+        <div id="register" className="mt-20 scroll-mt-28">
+          <div id="events" className="scroll-mt-28" />
           <div className="mb-8 flex items-center gap-4">
             <div className="h-px flex-1 bg-[#10201d]/20" />
             <h3 className="font-heading whitespace-nowrap text-2xl font-extrabold uppercase tracking-widest text-[#10201d] md:text-3xl">
