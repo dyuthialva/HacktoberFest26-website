@@ -205,7 +205,7 @@ export default function ForestExperience() {
               <h2 className="font-heading mt-5 text-4xl font-extrabold tracking-[-0.04em] text-[#10201d] md:text-6xl leading-[0.94]">
                 Welcome to
                 <br />
-                <span className="text-[#3d5f58]">PCCOE&apos;s HacktoberFest 2026</span>
+                <span className="text-[#3d5f58]">PCCOE&apos;s ACM HacktoberFest 2026</span>
               </h2>
 
               <p className="mx-auto mt-5 max-w-xl font-sans text-base leading-relaxed text-[#10201d]/85 md:text-lg md:leading-8 font-medium">
