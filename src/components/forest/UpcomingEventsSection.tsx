@@ -16,8 +16,6 @@ interface EventItem {
   location: string;
   mode: 'Online Stream' | 'In-Person' | 'Hybrid';
   host: string;
-  spotsLeft: number;
-  totalSpots: number;
   tags: string[];
   description: string;
   featured?: boolean;
@@ -33,8 +31,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     location: 'Main Auditorium & Global Live Stream',
     mode: 'Hybrid',
     host: 'Hacktoberfest Organizing Committee',
-    spotsLeft: 450,
-    totalSpots: 1000,
     tags: ['The Beginning', 'Inauguration', 'Kickoff', 'Keynote', 'October 2026'],
     description: 'Official inauguration ceremony for Hacktoberfest 2026. Welcome address, guest keynotes, rules, and overview of all upcoming events and rewards.',
     featured: true,
@@ -48,8 +44,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     location: 'Interactive Dev Lab & Stream',
     mode: 'Hybrid',
     host: 'GitHub Campus Experts & Mentors',
-    spotsLeft: 120,
-    totalSpots: 300,
     tags: ['Git', 'GitHub', 'Hands-on', 'Workshop'],
     description: 'Master essential Git version control, branch management, collaborative workflows, and creating high-quality, maintainer-friendly pull requests.',
     featured: true,
@@ -63,8 +57,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     location: 'Sprint Arena & Discord Hackrooms',
     mode: 'Hybrid',
     host: 'FOSS Guild & Maintainers',
-    spotsLeft: 85,
-    totalSpots: 250,
     tags: ['Contribution', 'Open Source', 'Mentorship', 'PR Sprint'],
     description: 'Guided live contribution sprint. Connect with project maintainers, select beginner-friendly issues, and submit your verified pull requests.',
     featured: true,
@@ -78,8 +70,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     location: 'Central Arena, Grand Stage',
     mode: 'In-Person',
     host: 'Strategic Gaming & Analytics Club',
-    spotsLeft: 18,
-    totalSpots: 120,
     tags: ['IPL Auction', 'Strategy', 'Bidding', 'Flagship'],
     description: 'Full-day simulated IPL Auction. Form your squad, bid strategically under budget constraints, and battle for the ultimate championship roster.',
     featured: true,
@@ -93,8 +83,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     location: 'Tech Innovation Hub & Discord',
     mode: 'Hybrid',
     host: 'MLH & Hacktopia Organizing Guild',
-    spotsLeft: 45,
-    totalSpots: 500,
     tags: ['Hacktopia', '24H Hackathon', 'Overnight', 'Prizes', 'AI'],
     description: 'The premier 24-hour overnight hackathon. Build innovative AI applications, browser agents, open source tools, and compete for massive prizes.',
     featured: true,
@@ -108,8 +96,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     location: 'Main Auditorium & Live Broadcast',
     mode: 'Hybrid',
     host: 'Hacktoberfest Executive Committee',
-    spotsLeft: 200,
-    totalSpots: 800,
     tags: ['The Conclusion', 'Valedictory', 'Awards', 'Showcase', 'Celebration'],
     description: 'Grand valedictory celebration, hackathon winner presentations, certificate distributions, tree-planting recognitions, and closing ceremonies.',
     featured: true,
@@ -173,21 +159,18 @@ export default function UpcomingEventsSection() {
           <p className="mt-4 font-sans text-sm leading-relaxed text-[#10201d]/80">{evt.description}</p>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#10201d]/15 pt-4">
-          <div className="font-mono text-[11px] text-[#34433f]">
-            <span className="font-bold text-[#10201d]">{evt.spotsLeft}</span> spots remaining
-          </div>
-          {showRegister && (
+        {showRegister && (
+          <div className="mt-6 flex items-center justify-end border-t border-[#10201d]/15 pt-4">
             <Button
               variant={evt.featured ? 'primary' : 'secondary'}
               onLight
               size="sm"
               onClick={() => handleRegisterEvent(evt)}
             >
-              {isSelected ? 'Spot Selected ✓' : 'Register for Event →'}
+              {isSelected ? 'Event Selected ✓' : 'Register for Event →'}
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     );
   };
@@ -262,7 +245,7 @@ export default function UpcomingEventsSection() {
             <div className="h-px flex-1 bg-[#10201d]/20" />
           </div>
           <p className="mb-8 font-sans text-sm text-[#34433f] md:text-base">
-            Competitive events with limited spots — register early to secure your place!
+            Competitive events — register early to secure your place!
           </p>
           <div className="grid gap-6 md:grid-cols-2">
             {competitiveEvents.map((evt) => renderCard(evt, true))}
