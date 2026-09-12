@@ -16,7 +16,6 @@ import UpcomingEventsSection from './UpcomingEventsSection';
 import ScheduleSection from './ScheduleSection';
 import GallerySection from './GallerySection';
 import LeaderboardSection from './LeaderboardSection';
-import RegistrationSection from './RegistrationSection';
 import ContactSection from './ContactSection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +31,7 @@ export default function ForestExperience() {
   const clearingRef = useRef<HTMLDivElement | null>(null);
 
   const checkpoints = [
-    { ref: heroRef, range: [0, 0.02, 0.09, 0.16] as [number, number, number, number] },
+    { ref: heroRef, range: [-0.01, 0, 0.09, 0.16] as [number, number, number, number] },
     { ref: valuesRef, range: [0.38, 0.44, 0.54, 0.60] as [number, number, number, number] },
     { ref: clearingRef, range: [0.84, 0.90, 0.99, 1.0] as [number, number, number, number] },
   ];
@@ -122,7 +121,7 @@ export default function ForestExperience() {
           <div
             ref={heroRef}
             className="pointer-events-none absolute inset-0 z-[25] flex items-center justify-center px-6 text-center"
-            style={{ opacity: 0 }}
+            style={{ opacity: 1 }}
           >
             <div className="max-w-5xl">
               <ColorSquares className="justify-center mb-5" />
@@ -247,7 +246,6 @@ export default function ForestExperience() {
         <ScheduleSection />
         <GallerySection />
         <LeaderboardSection />
-        <RegistrationSection />
         <ContactSection />
       </div>
     </main>
