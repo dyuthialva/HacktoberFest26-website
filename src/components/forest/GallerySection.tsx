@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, X, MapPin, Calendar } from 'lucide-react';
+import { ArrowUpRight, X, MapPin, Calendar, Sparkles } from 'lucide-react';
 import Parallax from './Parallax';
+import Button from './Button';
 import { ColorSquares, DecoTopLeft, DecoBottomRight } from './DecoElements';
 
 interface GalleryItem {
@@ -213,7 +214,33 @@ export default function GallerySection() {
           })}
         </div>
 
+        {/* Explore Full Archive / More Memories CTA */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-6 border-2 border-[#10201d] bg-[#f2f2eb] p-6 shadow-[6px_6px_0_#671912] md:flex-row md:p-8">
+          <div className="max-w-xl">
+            <div className="mb-2 flex items-center gap-2 font-mono text-xs font-bold text-[#e53927]">
+              <span className="inline-block h-2 w-2 bg-[#e53927]" />
+              <span>COMMUNITY VAULT // 40+ ARCHIVES PENDING</span>
+            </div>
+            <h3 className="font-display text-2xl font-black uppercase tracking-tight text-[#10201d] md:text-3xl">
+              WANT TO EXPLORE MORE MEMORIES?
+            </h3>
+            <p className="mt-1 font-mono text-xs text-[#2e4742]">
+              Access extended high-resolution galleries, sprint highlights, contributor logs, and valedictory moments.
+            </p>
+          </div>
 
+          <div className="shrink-0">
+            <Button
+              variant="primary"
+              size="lg"
+              href="/coming-soon"
+              target="_blank"
+              icon={<ArrowUpRight className="h-4 w-4" />}
+            >
+              EXPLORE FULL ARCHIVE
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Retro OS Window Preview Modal */}
