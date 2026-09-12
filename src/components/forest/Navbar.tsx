@@ -1,17 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Button from './Button';
 import { HacktoberfestLogo } from './DecoElements';
 import { Menu, X } from 'lucide-react';
 
-const navItems = [
+const navItems: { label: string; target: string; href?: string }[] = [
   { label: 'Home', target: 'home' },
   { label: 'About', target: 'about' },
   { label: 'Upcoming Events', target: 'upcoming-events' },
   { label: 'Timeline', target: 'schedule' },
   { label: 'Gallery', target: 'gallery' },
-  { label: 'Leaderboard', target: 'leaderboard' },
+  { label: 'Leaderboard', target: 'leaderboard', href: '/leaderboard' },
   { label: 'FAQs and Contact Us', target: 'contact' },
 ];
 
@@ -122,15 +123,23 @@ export default function Navbar() {
           <div className="hidden items-center gap-4 xl:gap-7 lg:flex">
             {navItems.map((item) => {
               const isActive = active === item.target;
+              const cls = `font-mono text-[0.78rem] tracking-wide transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                isActive
+                  ? 'text-[#f7f7f2] underline decoration-2 underline-offset-4'
+                  : 'text-[#f7f7f2]/80 hover:text-[#f7f7f2] hover:underline decoration-1 underline-offset-4'
+              }`;
+              if (item.href) {
+                return (
+                  <Link key={item.target} href={item.href} className={cls}>
+                    {item.label}
+                  </Link>
+                );
+              }
               return (
                 <button
                   key={item.target}
                   onClick={() => scrollToSection(item.target)}
-                  className={`font-mono text-[0.78rem] tracking-wide transition-colors duration-150 cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#f7f7f2] underline decoration-2 underline-offset-4'
-                      : 'text-[#f7f7f2]/80 hover:text-[#f7f7f2] hover:underline decoration-1 underline-offset-4'
-                  }`}
+                  className={cls}
                 >
                   {item.label}
                 </button>
@@ -164,15 +173,30 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <div className="border-t-2 border-[#10201d] bg-[#3d5f58] px-6 py-6 lg:hidden">
             <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.target}
-                  onClick={() => scrollToSection(item.target)}
-                  className="text-left font-mono text-sm font-semibold tracking-wide text-[#f7f7f2] hover:underline"
-                >
-                  {item.label}
-                </button>
-              ))}
+              {navItems.map((item) => {
+                const mobileCls = "text-left font-mono text-sm font-semibold tracking-wide text-[#f7f7f2] hover:underline";
+                if (item.href) {
+                  return (
+                    <Link
+                      key={item.target}
+                      href={item.href}
+                      className={mobileCls}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                return (
+                  <button
+                    key={item.target}
+                    onClick={() => scrollToSection(item.target)}
+                    className={mobileCls}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
               <div className="pt-3">
                 <Button
                   variant="primary"

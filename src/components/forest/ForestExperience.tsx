@@ -15,7 +15,6 @@ import AboutSection from './AboutSection';
 import UpcomingEventsSection from './UpcomingEventsSection';
 import ScheduleSection from './ScheduleSection';
 import GallerySection from './GallerySection';
-import LeaderboardSection from './LeaderboardSection';
 import ContactSection from './ContactSection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -245,7 +244,6 @@ export default function ForestExperience() {
         <UpcomingEventsSection />
         <ScheduleSection />
         <GallerySection />
-        <LeaderboardSection />
         <ContactSection />
       </div>
     </main>
