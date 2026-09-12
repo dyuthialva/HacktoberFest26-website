@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { Plus, MessageSquare, Mail, Send, CheckCircle2, Heart, MapPin } from 'lucide-react';
+import { Plus, MessageSquare, Mail, Send, CheckCircle2, Heart, MapPin, Globe } from 'lucide-react';
 import Parallax from './Parallax';
 import { ColorSquares, HacktoberfestLogo, DecoTopLeft, DecoBottomRight } from './DecoElements';
 
@@ -486,37 +486,47 @@ export default function ContactSection() {
               </p>
               <ul className="mt-4 space-y-2.5 font-mono text-xs text-[#f7f7f2]/80">
                 <li className="flex items-start gap-2">
-                  <Mail className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
-                  <span>acm@pccoepune.org</span>
+                  <Globe className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
+                  <a
+                    href="https://pccoe.acm.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#f5b726] transition-colors"
+                  >
+                    pccoeacm.org
+                  </a>
                 </li>
-                <li className="flex items-start gap-2">
-                  <MapPin className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
-                  <span>
-                    Near Akurdi Railway Station <br />
-                    Rd,Sector No. 26, Pradhikaran,<br />
-                    Nigdi, Pimpri-Chinchwad,<br />
-                    Maharashtra 411044
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Bottom ASCII & Copyright Banner */}
-          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t-2 border-[#f7f7f2]/20 pt-8 font-mono text-xs text-[#f7f7f2]/60 md:flex-row">
-            <div className="flex items-center gap-2 text-center md:text-left">
-              <span>© 2026 PCCOE ACM STUDENT CHAPTER. ALL RIGHTS RESERVED.</span>
-            </div>
-
-            <button
-              onClick={scrollToTop}
-              className="border-2 border-[#f7f7f2] bg-[#e53927] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:bg-white hover:text-[#10201d] cursor-pointer"
-            >
-              [ ↑ BACK TO TOP ]
-            </button>
+              <li className="flex items-start gap-2">
+                <Mail className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
+                <span>acm@pccoepune.org</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#8bb2de]" />
+                <span>
+                  Near Akurdi Railway Station <br />
+                  Rd,Sector No. 26, Pradhikaran,<br />
+                  Nigdi, Pimpri-Chinchwad,<br />
+                  Maharashtra 411044
+                </span>
+              </li>
+            </ul>
           </div>
         </div>
-      </footer>
-    </section>
+        {/* Bottom ASCII & Copyright Banner */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t-2 border-[#f7f7f2]/20 pt-8 font-mono text-xs text-[#f7f7f2]/60 md:flex-row">
+          <div className="flex items-center gap-2 text-center md:text-left">
+            <span>© 2026 PCCOE ACM STUDENT CHAPTER. ALL RIGHTS RESERVED.</span>
+          </div>
+
+          <button
+            onClick={scrollToTop}
+            className="border-2 border-[#f7f7f2] bg-[#e53927] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#f7f7f2] shadow-[3px_3px_0_#671912] transition-all hover:bg-white hover:text-[#10201d] cursor-pointer"
+          >
+            [ ↑ BACK TO TOP ]
+          </button>
+        </div>
+      </div>
+    </footer>
+    </section >
   );
 }
