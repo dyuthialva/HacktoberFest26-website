@@ -118,7 +118,7 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
   },
   {
     id: 'evt-hacktopia',
-    date: '11/10/2026 - 12/10/2026',
+    date: '4/10/2026 - 5/10/2026',
     day: 'Sunday & Monday',
     eventName: 'Hacktopia Hackathon',
     time: '9 AM(Sunday) to 9 AM(Monday)',
@@ -468,4 +468,4 @@ export default function ScheduleSection() {
       </div>
     </section>
   );
-}
+}
