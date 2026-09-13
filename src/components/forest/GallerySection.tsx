@@ -210,7 +210,8 @@ export default function GallerySection() {
           })}
         </div>
 
-        {/* Explore Full Archive / More Memories CTA */}
+        {/* Explore Full Archive / More Memories CTA - Community Vault hidden for now */}
+        {/*
         <div className="mt-12 flex flex-col items-center justify-between gap-6 border-2 border-[#10201d] bg-[#f2f2eb] p-6 shadow-[6px_6px_0_#671912] md:flex-row md:p-8">
           <div className="max-w-xl">
             <div className="mb-2 flex items-center gap-2 font-mono text-xs font-bold text-[#e53927]">
@@ -237,6 +238,7 @@ export default function GallerySection() {
             </Button>
           </div>
         </div>
+        */}
       </div>
 
       {/* Retro OS Window Preview Modal */}
