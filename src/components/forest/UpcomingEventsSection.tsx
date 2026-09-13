@@ -19,6 +19,7 @@ interface EventItem {
   tags: string[];
   description: string;
   featured?: boolean;
+  registerUrl?: string;
 }
 
 const UPCOMING_EVENTS: EventItem[] = [
@@ -61,6 +62,7 @@ const UPCOMING_EVENTS: EventItem[] = [
     description: 'Guided live contribution sprint. Connect with project maintainers, select beginner-friendly issues, and submit your verified pull requests.',
     featured: true,
   },
+  /* Hidden for now: IPL Auction
   {
     id: 'evt-4',
     title: 'IPL Auction Strategy Showdown',
@@ -74,11 +76,12 @@ const UPCOMING_EVENTS: EventItem[] = [
     description: 'Full-day simulated IPL Auction. Form your squad, bid strategically under budget constraints, and battle for the ultimate championship roster.',
     featured: true,
   },
+  */
   {
     id: 'evt-5',
     title: 'Hacktopia Hackathon (24 Hours)',
     category: 'Hackathon',
-    date: 'OCT 11 - 12, 2026 (Sun & Mon)',
+    date: 'OCT 04 - 05, 2026 (Sun & Mon)',
     time: '09:00 AM (Sun) to 09:00 AM (Mon)',
     location: 'Tech Innovation Hub & Discord',
     mode: 'Hybrid',
@@ -86,6 +89,7 @@ const UPCOMING_EVENTS: EventItem[] = [
     tags: ['Hacktopia', '24H Hackathon', 'Overnight', 'Prizes', 'AI'],
     description: 'The premier 24-hour overnight hackathon. Build innovative AI applications, browser agents, open source tools, and compete for massive prizes.',
     featured: true,
+    registerUrl: 'https://unstop.com/p/hacktopia-pimpri-chinchwad-college-of-engineering-pccoe-pune-1749928',
   },
   {
     id: 'evt-6',
@@ -165,9 +169,16 @@ export default function UpcomingEventsSection() {
               variant={evt.featured ? 'primary' : 'secondary'}
               onLight
               size="sm"
-              onClick={() => handleRegisterEvent(evt)}
+              href={evt.registerUrl}
+              target={evt.registerUrl ? '_blank' : undefined}
+              rel={evt.registerUrl ? 'noopener noreferrer' : undefined}
+              onClick={evt.registerUrl ? undefined : () => handleRegisterEvent(evt)}
             >
-              {isSelected ? 'Event Selected ✓' : 'Register for Event →'}
+              {evt.registerUrl
+                ? 'Register on Unstop →'
+                : isSelected
+                  ? 'Event Selected ✓'
+                  : 'Register for Event →'}
             </Button>
           </div>
         )}
@@ -247,7 +258,7 @@ export default function UpcomingEventsSection() {
           <p className="mb-8 font-sans text-sm text-[#34433f] md:text-base">
             Competitive events — register early to secure your place!
           </p>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className={`grid gap-6 ${competitiveEvents.length === 1 ? 'max-w-2xl' : 'md:grid-cols-2'}`}>
             {competitiveEvents.map((evt) => renderCard(evt, true))}
           </div>
         </div>
