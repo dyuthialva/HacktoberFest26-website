@@ -80,7 +80,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: 5,
     title: '24-Hour Hackathon',
-    subtitle: 'Brainstorm, Prototype, and Ship Real-World Solutions',
+    subtitle: 'rainstorm, Prototype, and Ship Real-World Solutions',
     tag: 'Hacktopia',
     tagColor: 'red',
     date: '2025',
