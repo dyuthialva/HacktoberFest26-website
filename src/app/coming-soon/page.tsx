@@ -47,29 +47,30 @@ export default function ComingSoonPage() {
 
       {/* Top Navigation Header */}
       <header className="relative z-20 border-b-2 border-[#10201d] bg-[#3d5f58] text-[#f7f7f2]">
-        <div className="mx-auto flex min-h-[64px] max-w-7xl items-center justify-between px-4 sm:px-8 md:min-h-[72px]">
+        <div className="mx-auto flex min-h-[62px] max-w-7xl items-center justify-between px-3 sm:px-8 md:min-h-[72px] gap-2">
           <Link
             href="/"
-            className="group flex items-center gap-3 transition-opacity hover:opacity-90"
+            className="group flex min-w-0 items-center gap-2 sm:gap-3 transition-opacity hover:opacity-90 mr-auto sm:mr-0"
           >
-            <div className="flex h-10 w-10 items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] p-1.5 shadow-[2px_2px_0_#10201d] transition-transform duration-150 group-hover:-translate-y-0.5">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] p-1 sm:p-1.5 shadow-[2px_2px_0_#10201d] transition-transform duration-150 group-hover:-translate-y-0.5">
               <img
                 src="/pccoe-acm-logo.png"
                 alt="PCCOE ACM Logo"
                 className="h-full w-full object-contain"
               />
             </div>
-            <div className="hidden sm:block h-6 w-px bg-[#f7f7f2]/30" />
-            <HacktoberfestLogo className="h-6 w-auto text-[#f7f7f2] md:h-7" />
+            <div className="hidden sm:block h-6 w-px bg-[#f7f7f2]/30 shrink-0" />
+            <HacktoberfestLogo className="h-5 min-[360px]:h-5.5 min-[400px]:h-6 md:h-7 w-auto max-w-[calc(100vw-160px)] sm:max-w-none shrink object-contain text-[#f7f7f2]" />
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 border-2 border-[#10201d] bg-[#f7f7f2] px-3.5 py-1.5 font-mono text-xs font-bold text-[#10201d] shadow-[3px_3px_0_#10201d] transition-all hover:bg-[#e53927] hover:text-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#10201d]"
+              className="inline-flex shrink-0 items-center gap-1.5 border-2 border-[#10201d] bg-[#f7f7f2] px-2.5 py-1.5 sm:px-3.5 font-mono text-xs font-bold text-[#10201d] shadow-[3px_3px_0_#10201d] transition-all hover:bg-[#e53927] hover:text-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#10201d]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>RETURN HOME</span>
+              <span className="hidden min-[380px]:inline">RETURN HOME</span>
+              <span className="min-[380px]:hidden">HOME</span>
             </Link>
           </div>
         </div>

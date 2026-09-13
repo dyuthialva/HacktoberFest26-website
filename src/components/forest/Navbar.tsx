@@ -67,23 +67,23 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="w-full border-b-2 border-[#10201d] bg-[#3d5f58] text-[#f7f7f2]"
       >
-        <div className="mx-auto flex min-h-[68px] max-w-[1600px] items-center justify-between px-4 sm:px-6 md:px-8 xl:px-10 md:min-h-[78px]">
+        <div className="mx-auto flex min-h-[62px] sm:min-h-[68px] max-w-[1600px] items-center justify-between px-3 sm:px-6 md:px-8 xl:px-10 md:min-h-[78px] gap-2">
           {/* BRAND: ACM PCCOE & HACKTOBERFEST WORDMARK */}
           <button
             type="button"
             onClick={() => scrollToSection('home')}
             aria-label="Hacktoberfest 2026 Home"
-            className="group flex items-center gap-2.5 sm:gap-3.5 text-left transition hover:opacity-95 focus-visible:outline-none cursor-pointer shrink-0 mr-4 lg:mr-8"
+            className="group flex min-w-0 items-center gap-2 sm:gap-3.5 text-left transition hover:opacity-95 focus-visible:outline-none cursor-pointer mr-auto lg:mr-8"
           >
-            <div className="flex h-11 w-11 sm:h-12 sm:w-12 md:h-[52px] md:w-[52px] items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] p-1.5 shadow-[2.5px_2.5px_0_#10201d] transition-transform duration-150 group-hover:-translate-y-0.5">
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 md:h-[52px] md:w-[52px] shrink-0 items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] p-1 sm:p-1.5 shadow-[2px_2px_0_#10201d] sm:shadow-[2.5px_2.5px_0_#10201d] transition-transform duration-150 group-hover:-translate-y-0.5">
               <img
                 src="/pccoe-acm-logo.png"
                 alt="PCCOE ACM Logo"
                 className="h-full w-full object-contain"
               />
             </div>
-            <div className="hidden sm:block h-7 w-px bg-[#f7f7f2]/30" />
-            <HacktoberfestLogo className="h-6 md:h-8 w-auto text-[#f7f7f2]" />
+            <div className="hidden sm:block h-7 w-px bg-[#f7f7f2]/30 shrink-0" />
+            <HacktoberfestLogo className="h-5 min-[360px]:h-5.5 min-[400px]:h-6 md:h-8 w-auto max-w-[calc(100vw-110px)] sm:max-w-none shrink object-contain text-[#f7f7f2]" />
           </button>
 
           {/* DESKTOP NAV LINKS */}
@@ -130,7 +130,7 @@ export default function Navbar() {
             type="button"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] text-[#10201d] shadow-[3px_3px_0_#671912] lg:hidden cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#10201d] bg-[#f7f7f2] text-[#10201d] shadow-[3px_3px_0_#671912] active:translate-x-0.5 active:translate-y-0.5 transition-transform lg:hidden cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -138,7 +138,7 @@ export default function Navbar() {
 
         {/* MOBILE MENU ACCORDION */}
         {mobileMenuOpen && (
-          <div className="border-t-2 border-[#10201d] bg-[#3d5f58] px-6 py-6 lg:hidden">
+          <div className="max-h-[calc(100vh-70px)] overflow-y-auto border-t-2 border-[#10201d] bg-[#3d5f58] px-6 py-6 lg:hidden">
             <div className="flex flex-col gap-4">
               {navItems.map((item) => {
                 const mobileCls = "text-left font-mono text-sm font-semibold tracking-wide text-[#f7f7f2] hover:underline";
