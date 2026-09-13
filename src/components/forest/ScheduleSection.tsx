@@ -102,6 +102,7 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     badgeBg: 'bg-[#3d5f58]',
     badgeText: 'text-[#f7f7f2]',
   },
+  /* Hidden for now: IPL Auction
   {
     id: 'evt-ipl-auction',
     date: '09/10/2026',
@@ -116,6 +117,7 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     badgeBg: 'bg-[#f5b726]',
     badgeText: 'text-[#10201d]',
   },
+  */
   {
     id: 'evt-hacktopia',
     date: '4/10/2026 - 5/10/2026',
@@ -381,6 +383,20 @@ export default function ScheduleSection() {
                           <p className="mt-3 font-sans text-sm leading-relaxed text-[#34433f]">
                             {item.description}
                           </p>
+
+                          {item.id === 'evt-hacktopia' && (
+                            <div className={`mt-5 pt-3 border-t border-[#10201d]/15 flex ${isLeft ? 'md:justify-end' : 'justify-start'}`}>
+                              <Button
+                                variant="primary"
+                                size="sm"
+                                href="https://unstop.com/p/hacktopia-pimpri-chinchwad-college-of-engineering-pccoe-pune-1749928"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Register on Unstop →
+                              </Button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -438,6 +454,18 @@ export default function ScheduleSection() {
                         <div className="mt-1 font-sans text-[11px] text-[#34433f]/90 leading-tight">
                           {item.description}
                         </div>
+                        {item.id === 'evt-hacktopia' && (
+                          <div className="mt-2.5">
+                            <a
+                              href="https://unstop.com/p/hacktopia-pimpri-chinchwad-college-of-engineering-pccoe-pune-1749928"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#e53927] hover:underline"
+                            >
+                              Register on Unstop →
+                            </a>
+                          </div>
+                        )}
                       </td>
 
                       {/* Time */}

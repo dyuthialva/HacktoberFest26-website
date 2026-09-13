@@ -493,7 +493,7 @@ export default function ContactSection() {
                     rel="noopener noreferrer"
                     className="hover:text-[#f5b726] transition-colors"
                   >
-                    pccoeacm.org
+                    pccoe.acm.org
                   </a>
                 </li>
               <li className="flex items-start gap-2">

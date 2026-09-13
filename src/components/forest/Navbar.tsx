@@ -17,7 +17,6 @@ const navItems: { label: string; target: string; href?: string }[] = [
 ];
 
 export default function Navbar() {
-  const [showBanner, setShowBanner] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [active, setActive] = useState('home');
 
@@ -61,40 +60,6 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[100] w-full">
-      {/* =========================================================
-          PREPTEMBER ANNOUNCEMENT BANNER
-          ========================================================= */}
-      {showBanner && (
-        <div className="relative z-[11] border-b-2 border-[#10201d] bg-[#8bb2de] text-[#10201d] transition-all">
-          <div className="mx-auto flex min-h-[40px] max-w-7xl items-center justify-center px-6 py-2 text-center md:min-h-[44px]">
-            <a
-              href="#upcoming-events"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('upcoming-events');
-              }}
-              className="group font-mono text-[0.74rem] font-medium tracking-wide no-underline md:text-[0.78rem]"
-            >
-              Registration is live! Explore upcoming events &amp; workshops.
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-150 group-hover:translate-x-1 ml-1.5"
-              >
-                →
-              </span>
-            </a>
-            <button
-              type="button"
-              aria-label="Close banner"
-              onClick={() => setShowBanner(false)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center p-0 text-[#10201d] transition hover:opacity-60 cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* =========================================================
           MAIN NAVIGATION BAR
           ========================================================= */}

@@ -83,7 +83,7 @@ const galleryItems: GalleryItem[] = [
     subtitle: 'Brainstorm, Prototype, and Ship Real-World Solutions',
     tag: 'Hacktopia',
     tagColor: 'red',
-    date: '2025',
+    date: 'OCT 2025',
     location: 'Central Library',
     size: 'medium',
     image:
