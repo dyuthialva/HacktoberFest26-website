@@ -43,7 +43,7 @@ const galleryItems: GalleryItem[] = [
     tagColor: 'blue',
     date: 'OCT 2025',
     location: 'Seminar Hall',
-    size: 'small',
+    size: 'medium',
     image:
       '/profile.png',
     description:
@@ -85,7 +85,7 @@ const galleryItems: GalleryItem[] = [
     tagColor: 'red',
     date: '2025',
     location: 'Central Library',
-    size: 'small',
+    size: 'medium',
     image:
       '/hactopia.png',
     description:
@@ -244,17 +244,17 @@ export default function GallerySection() {
       {/* Retro OS Window Preview Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-[#10201d]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-[#10201d]/85 p-4 sm:p-6 backdrop-blur-sm"
           onClick={() => setSelected(null)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="relative w-full max-w-3xl border-2 border-[#10201d] bg-[#f7f7f2] shadow-[12px_12px_0_#e53927]"
+            className="relative flex flex-col w-full max-w-4xl max-h-[90vh] border-2 border-[#10201d] bg-[#f7f7f2] shadow-[12px_12px_0_#e53927] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Retro OS Titlebar */}
-            <div className="flex items-center justify-between border-b-2 border-[#10201d] bg-[#10201d] px-4 py-2.5 text-[#f7f7f2]">
+            <div className="flex shrink-0 items-center justify-between border-b-2 border-[#10201d] bg-[#10201d] px-4 py-2.5 text-[#f7f7f2]">
               <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider">
                 <span className="inline-block h-2.5 w-2.5 bg-[#e53927]" />
                 <span>ARCHIVE_VIEWER.EXE // {selected.tag}</span>
@@ -269,13 +269,16 @@ export default function GallerySection() {
             </div>
 
             {/* Modal Body */}
-            <div className="grid md:grid-cols-2">
-              <div className="border-b-2 border-[#10201d] md:border-b-0 md:border-r-2 bg-[#10201d]">
-                <img
-                  src={selected.image}
-                  alt={selected.title}
-                  className={`h-[280px] w-full object-cover ${selected.objectPosition || 'object-center'} md:h-full`}
-                />
+            <div className="grid md:grid-cols-2 overflow-y-auto">
+              {/* Photo Frame */}
+              <div className="relative flex items-center justify-center border-b-2 border-[#10201d] md:border-b-0 md:border-r-2 bg-[#0d1816] p-4 sm:p-6 min-h-[260px] md:min-h-[380px] overflow-hidden">
+                <div className="relative flex h-full max-h-[320px] md:max-h-[420px] w-full items-center justify-center overflow-hidden border-2 border-[#10201d] bg-[#08100e] shadow-[4px_4px_0_#10201d]">
+                  <img
+                    src={selected.image}
+                    alt={selected.title}
+                    className="h-full max-h-[320px] md:max-h-[420px] w-full object-contain"
+                  />
+                </div>
               </div>
 
               <div className="flex flex-col justify-between p-6 md:p-8">
@@ -287,7 +290,7 @@ export default function GallerySection() {
                     <span className="text-[#10201d]/60">#{String(selected.id).padStart(2, '0')}</span>
                   </div>
 
-                  <h3 className="font-display text-3xl font-black uppercase leading-tight tracking-tight text-[#10201d]">
+                  <h3 className="font-display text-2xl md:text-3xl font-black uppercase leading-tight tracking-tight text-[#10201d]">
                     {selected.title}
                   </h3>
 
@@ -296,7 +299,7 @@ export default function GallerySection() {
                   </p>
                 </div>
 
-                <div className="mt-8 border-t-2 border-[#10201d] pt-4 font-mono text-xs text-[#10201d]/80 space-y-2">
+                <div className="mt-6 border-t-2 border-[#10201d] pt-4 font-mono text-xs text-[#10201d]/80 space-y-2">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-3.5 w-3.5 text-[#e53927]" />
                     <span>TIMEFRAME: {selected.date}</span>
