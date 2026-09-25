@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
@@ -6,6 +6,7 @@ import { Clock, Radio } from 'lucide-react';
 import Parallax from './Parallax';
 import Button from './Button';
 import { ColorSquares, DecoTopLeft, DecoBottomRight } from './DecoElements';
+import PccoeModal from './PccoeModal';
 
 interface EventItem {
   id: string;
@@ -62,7 +63,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     description: 'Guided live contribution sprint. Connect with project maintainers, select beginner-friendly issues, and submit your verified pull requests.',
     featured: true,
   },
-  /* Hidden for now: IPL Auction
   {
     id: 'evt-4',
     title: 'IPL Auction Strategy Showdown',
@@ -76,7 +76,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     description: 'Full-day simulated IPL Auction. Form your squad, bid strategically under budget constraints, and battle for the ultimate championship roster.',
     featured: true,
   },
-  */
   {
     id: 'evt-5',
     title: 'Hacktopia Hackathon (24 Hours)',
@@ -89,7 +88,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     tags: ['Hacktopia', '24H Hackathon', 'Overnight', 'Prizes', 'AI'],
     description: 'The premier 24-hour overnight hackathon. Build innovative AI applications, browser agents, open source tools, and compete for massive prizes.',
     featured: true,
-    registerUrl: 'https://unstop.com/p/hacktopia-pimpri-chinchwad-college-of-engineering-pccoe-pune-1749928',
   },
   {
     id: 'evt-6',
@@ -109,8 +107,25 @@ const UPCOMING_EVENTS: EventItem[] = [
 // Informative sessions — no registration button shown
 const INFORMATIVE_IDS = new Set(['evt-1', 'evt-2', 'evt-3', 'evt-6']);
 
+// Events that require the PCCOE / Non-PCCOE selection modal
+const PCCOE_REGISTER_CONFIG: Record<string, { pccoeUrl: string; externalUrl: string }> = {
+  'evt-4': {
+    pccoeUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLSck6Helrc_LKP1E2nvmr6MBAom5bGMu70aLRUjFO7xgw08SjQ/viewform',
+    externalUrl:
+      'https://unstop.com/p/ipl-auction-pimpri-chinchwad-college-of-engineering-pccoe-pune-1760443',
+  },
+  'evt-5': {
+    pccoeUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLSciwwv3Qu581kCcWCsgfRn-UP8vTCwGT9_4GAO0HUXQjlsZrg/viewform?usp=sharing&ouid=104935399555858047812',
+    externalUrl:
+      'https://unstop.com/hackathons/hacktopia-2026-pimpri-chinchwad-college-of-engineering-pccoe-pune-1749928',
+  },
+};
+
 export default function UpcomingEventsSection() {
   const [registeredEventId, setRegisteredEventId] = useState<string | null>(null);
+  const [modalEvt, setModalEvt] = useState<EventItem | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const informativeSessions = UPCOMING_EVENTS.filter((e) => INFORMATIVE_IDS.has(e.id));
@@ -136,6 +151,8 @@ export default function UpcomingEventsSection() {
 
   const renderCard = (evt: EventItem, showRegister: boolean) => {
     const isSelected = registeredEventId === evt.id;
+    const hasPccoeModal = !!PCCOE_REGISTER_CONFIG[evt.id];
+
     return (
       <div
         key={evt.id}
@@ -165,21 +182,32 @@ export default function UpcomingEventsSection() {
 
         {showRegister && (
           <div className="mt-6 flex items-center justify-end border-t border-[#10201d]/15 pt-4">
-            <Button
-              variant={evt.featured ? 'primary' : 'secondary'}
-              onLight
-              size="sm"
-              href={evt.registerUrl}
-              target={evt.registerUrl ? '_blank' : undefined}
-              rel={evt.registerUrl ? 'noopener noreferrer' : undefined}
-              onClick={evt.registerUrl ? undefined : () => handleRegisterEvent(evt)}
-            >
-              {evt.registerUrl
-                ? 'Register on Unstop →'
-                : isSelected
-                  ? 'Event Selected ✓'
-                  : 'Register for Event →'}
-            </Button>
+            {hasPccoeModal ? (
+              <Button
+                variant={evt.featured ? 'primary' : 'secondary'}
+                onLight
+                size="sm"
+                onClick={() => setModalEvt(evt)}
+              >
+                Register for Event &rarr;
+              </Button>
+            ) : (
+              <Button
+                variant={evt.featured ? 'primary' : 'secondary'}
+                onLight
+                size="sm"
+                href={evt.registerUrl}
+                target={evt.registerUrl ? '_blank' : undefined}
+                rel={evt.registerUrl ? 'noopener noreferrer' : undefined}
+                onClick={evt.registerUrl ? undefined : () => handleRegisterEvent(evt)}
+              >
+                {evt.registerUrl
+                  ? 'Register on Unstop \u2192'
+                  : isSelected
+                    ? 'Event Selected \u2713'
+                    : 'Register for Event \u2192'}
+              </Button>
+            )}
           </div>
         )}
       </div>
@@ -228,7 +256,7 @@ export default function UpcomingEventsSection() {
           </div>
         </div>
 
-        {/* ── INFORMATIVE SESSIONS ── */}
+        {/* INFORMATIVE SESSIONS */}
         <div className="mt-16">
           <div className="mb-8 flex items-center gap-4">
             <div className="h-px flex-1 bg-[#10201d]/20" />
@@ -238,14 +266,14 @@ export default function UpcomingEventsSection() {
             <div className="h-px flex-1 bg-[#10201d]/20" />
           </div>
           <p className="mb-8 font-sans text-sm text-[#34433f] md:text-base">
-            Attend these sessions to learn, get inspired, and celebrate together. No registration required — just show up!
+            Attend these sessions to learn, get inspired, and celebrate together. No registration required &mdash; just show up!
           </p>
           <div className="grid gap-6 md:grid-cols-2">
             {informativeSessions.map((evt) => renderCard(evt, false))}
           </div>
         </div>
 
-        {/* ── EVENTS ── */}
+        {/* EVENTS */}
         <div id="register" className="mt-20 scroll-mt-28">
           <div id="events" className="scroll-mt-28" />
           <div className="mb-8 flex items-center gap-4">
@@ -256,13 +284,24 @@ export default function UpcomingEventsSection() {
             <div className="h-px flex-1 bg-[#10201d]/20" />
           </div>
           <p className="mb-8 font-sans text-sm text-[#34433f] md:text-base">
-            Competitive events — register early to secure your place!
+            Competitive events &mdash; register early to secure your place!
           </p>
           <div className={`grid gap-6 ${competitiveEvents.length === 1 ? 'max-w-2xl' : 'md:grid-cols-2'}`}>
             {competitiveEvents.map((evt) => renderCard(evt, true))}
           </div>
         </div>
       </div>
+
+      {/* PCCOE Registration Modal */}
+      {modalEvt && PCCOE_REGISTER_CONFIG[modalEvt.id] && (
+        <PccoeModal
+          isOpen={!!modalEvt}
+          onClose={() => setModalEvt(null)}
+          eventTitle={modalEvt.title}
+          pccoeUrl={PCCOE_REGISTER_CONFIG[modalEvt.id].pccoeUrl}
+          externalUrl={PCCOE_REGISTER_CONFIG[modalEvt.id].externalUrl}
+        />
+      )}
     </section>
   );
 }

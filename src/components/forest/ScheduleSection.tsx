@@ -102,7 +102,6 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     badgeBg: 'bg-[#3d5f58]',
     badgeText: 'text-[#f7f7f2]',
   },
-  /* Hidden for now: IPL Auction
   {
     id: 'evt-ipl-auction',
     date: '09/10/2026',
@@ -117,7 +116,6 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     badgeBg: 'bg-[#f5b726]',
     badgeText: 'text-[#10201d]',
   },
-  */
   {
     id: 'evt-hacktopia',
     date: '4/10/2026 - 5/10/2026',
