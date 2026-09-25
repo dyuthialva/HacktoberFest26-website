@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
@@ -64,19 +64,6 @@ const UPCOMING_EVENTS: EventItem[] = [
     featured: true,
   },
   {
-    id: 'evt-4',
-    title: 'IPL Auction Strategy Showdown',
-    category: 'Flagship Track',
-    date: 'OCT 09, 2026 (Friday)',
-    time: '09:00 AM - 07:00 PM',
-    location: 'Central Arena, Grand Stage',
-    mode: 'In-Person',
-    host: 'Strategic Gaming & Analytics Club',
-    tags: ['IPL Auction', 'Strategy', 'Bidding', 'Flagship'],
-    description: 'Full-day simulated IPL Auction. Form your squad, bid strategically under budget constraints, and battle for the ultimate championship roster.',
-    featured: true,
-  },
-  {
     id: 'evt-5',
     title: 'Hacktopia Hackathon (24 Hours)',
     category: 'Hackathon',
@@ -87,6 +74,19 @@ const UPCOMING_EVENTS: EventItem[] = [
     host: 'MLH & Hacktopia Organizing Guild',
     tags: ['Hacktopia', '24H Hackathon', 'Overnight', 'Prizes', 'AI'],
     description: 'The premier 24-hour overnight hackathon. Build innovative AI applications, browser agents, open source tools, and compete for massive prizes.',
+    featured: true,
+  },
+  {
+    id: 'evt-4',
+    title: 'IPL Auction Strategy Showdown',
+    category: 'Flagship Track',
+    date: 'OCT 09, 2026 (Friday)',
+    time: '09:00 AM - 07:00 PM',
+    location: 'Central Arena, Grand Stage',
+    mode: 'In-Person',
+    host: 'Strategic Gaming & Analytics Club',
+    tags: ['IPL Auction', 'Strategy', 'Bidding', 'Flagship'],
+    description: 'Full-day simulated IPL Auction. Form your squad, bid strategically under budget constraints, and battle for the ultimate championship roster.',
     featured: true,
   },
   {
