@@ -103,20 +103,6 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     badgeText: 'text-[#f7f7f2]',
   },
   {
-    id: 'evt-ipl-auction',
-    date: '09/10/2026',
-    day: 'Friday',
-    eventName: 'IPL Auction',
-    time: '9 AM to 7 PM',
-    tag: 'Flagship Event',
-    description:
-      'High-stakes strategic IPL Auction competition. Bidding dynamics, team budget optimization, resource allocation, and analytics showdown.',
-    icon: Trophy,
-    accentColor: '#f5b726',
-    badgeBg: 'bg-[#f5b726]',
-    badgeText: 'text-[#10201d]',
-  },
-  {
     id: 'evt-hacktopia',
     date: '4/10/2026 - 5/10/2026',
     day: 'Sunday & Monday',
@@ -132,6 +118,20 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     highlight: true,
   },
   {
+    id: 'evt-ipl-auction',
+    date: '09/10/2026',
+    day: 'Friday',
+    eventName: 'IPL Auction',
+    time: '9 AM to 7 PM',
+    tag: 'Flagship Event',
+    description:
+      'High-stakes strategic IPL Auction competition. Bidding dynamics, team budget optimization, resource allocation, and analytics showdown.',
+    icon: Trophy,
+    accentColor: '#f5b726',
+    badgeBg: 'bg-[#f5b726]',
+    badgeText: 'text-[#10201d]',
+  },
+  {
     id: 'evt-valedictory',
     date: '12/10/2026',
     day: 'Monday',
@@ -144,6 +144,7 @@ export const TIMELINE_EVENTS: TimelineEventItem[] = [
     accentColor: '#e97b77',
     badgeBg: 'bg-[#e97b77]',
     badgeText: 'text-[#10201d]',
+
   },
 ];
 
@@ -225,11 +226,10 @@ export default function ScheduleSection() {
           {historyMilestones.map((milestone) => (
             <article
               key={milestone.year}
-              className={`flex flex-col border-2 border-[#10201d] p-8 ${
-                milestone.isHighlight
+              className={`flex flex-col border-2 border-[#10201d] p-8 ${milestone.isHighlight
                   ? 'bg-[#f5b726] text-[#10201d] shadow-[7px_7px_0_#8a5d13]'
                   : 'bg-[#f7f7f2] text-[#10201d] shadow-[7px_7px_0_#671912]'
-              }`}
+                }`}
             >
               <span className="font-heading text-4xl font-extrabold tracking-tight md:text-5xl">
                 {milestone.year}
@@ -270,11 +270,10 @@ export default function ScheduleSection() {
               <button
                 type="button"
                 onClick={() => setViewMode('trail')}
-                className={`flex items-center gap-2 border-2 border-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
-                  viewMode === 'trail'
+                className={`flex items-center gap-2 border-2 border-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase transition-all cursor-pointer ${viewMode === 'trail'
                     ? 'bg-[#10201d] text-[#f7f7f2] shadow-[3px_3px_0_#e53927]'
                     : 'bg-[#f7f7f2] text-[#10201d] hover:bg-[#e4e5da] shadow-[3px_3px_0_#10201d]'
-                }`}
+                  }`}
               >
                 <GitCommit className="h-3.5 w-3.5" />
                 <span>Trail View</span>
@@ -282,11 +281,10 @@ export default function ScheduleSection() {
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`flex items-center gap-2 border-2 border-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
-                  viewMode === 'table'
+                className={`flex items-center gap-2 border-2 border-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase transition-all cursor-pointer ${viewMode === 'table'
                     ? 'bg-[#10201d] text-[#f7f7f2] shadow-[3px_3px_0_#e53927]'
                     : 'bg-[#f7f7f2] text-[#10201d] hover:bg-[#e4e5da] shadow-[3px_3px_0_#10201d]'
-                }`}
+                  }`}
               >
                 <TableIcon className="h-3.5 w-3.5" />
                 <span>Table View</span>
@@ -326,22 +324,19 @@ export default function ScheduleSection() {
 
                       {/* Content Card */}
                       <div
-                        className={`pl-16 md:pl-0 ${
-                          isLeft ? 'md:pr-14 md:text-right' : 'md:col-start-2 md:pl-14'
-                        }`}
+                        className={`pl-16 md:pl-0 ${isLeft ? 'md:pr-14 md:text-right' : 'md:col-start-2 md:pl-14'
+                          }`}
                       >
                         <div
-                          className={`border-2 border-[#10201d] p-7 transition-all duration-200 hover:-translate-y-1 ${
-                            item.highlight
+                          className={`border-2 border-[#10201d] p-7 transition-all duration-200 hover:-translate-y-1 ${item.highlight
                               ? 'bg-[#f5b726]/25 shadow-[7px_7px_0_#e53927] ring-2 ring-[#e53927]'
                               : 'bg-[#f7f7f2] shadow-[6px_6px_0_#671912]'
-                          } ${isLeft ? 'md:ml-auto' : ''}`}
+                            } ${isLeft ? 'md:ml-auto' : ''}`}
                         >
                           {/* Date, Day & Tag Header */}
                           <div
-                            className={`flex flex-wrap items-center gap-2 ${
-                              isLeft ? 'md:justify-end' : ''
-                            }`}
+                            className={`flex flex-wrap items-center gap-2 ${isLeft ? 'md:justify-end' : ''
+                              }`}
                           >
                             {/* Date Badge */}
                             <span className="inline-flex items-center gap-1.5 border border-[#10201d] bg-[#10201d] px-2.5 py-1 font-mono text-[11px] font-bold text-[#f7f7f2]">
@@ -369,9 +364,8 @@ export default function ScheduleSection() {
 
                           {/* Time Pill */}
                           <div
-                            className={`mt-2.5 inline-flex items-center gap-1.5 border border-[#10201d]/30 bg-[#e4e5da]/60 px-3 py-1 font-mono text-xs font-bold text-[#10201d] ${
-                              isLeft ? 'md:ml-auto' : ''
-                            }`}
+                            className={`mt-2.5 inline-flex items-center gap-1.5 border border-[#10201d]/30 bg-[#e4e5da]/60 px-3 py-1 font-mono text-xs font-bold text-[#10201d] ${isLeft ? 'md:ml-auto' : ''
+                              }`}
                           >
                             <Clock className="h-3.5 w-3.5 text-[#e53927]" />
                             <span>{item.time}</span>
@@ -387,11 +381,31 @@ export default function ScheduleSection() {
                               <Button
                                 variant="primary"
                                 size="sm"
-                                href="https://unstop.com/p/hacktopia-pimpri-chinchwad-college-of-engineering-pccoe-pune-1749928"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                onClick={() => {
+                                  document.getElementById('upcoming-events')?.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start',
+                                  });
+                                }}
                               >
-                                Register on Unstop →
+                                REGISTER NOW →
+                              </Button>
+                            </div>
+                          )}
+
+                          {item.id === 'evt-ipl-auction' && (
+                            <div className={`mt-5 pt-3 border-t border-[#10201d]/15 flex ${isLeft ? 'md:justify-end' : 'justify-start'}`}>
+                              <Button
+                                variant="primary"
+                                size="sm"
+                                onClick={() => {
+                                  document.getElementById('upcoming-events')?.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start',
+                                  });
+                                }}
+                              >
+                                REGISTER NOW →
                               </Button>
                             </div>
                           )}
@@ -430,9 +444,8 @@ export default function ScheduleSection() {
                   {TIMELINE_EVENTS.map((item, idx) => (
                     <tr
                       key={item.id}
-                      className={`transition-colors hover:bg-[#8bb2de]/15 ${
-                        item.highlight ? 'bg-[#f5b726]/15 font-semibold' : idx % 2 === 0 ? 'bg-[#f7f7f2]' : 'bg-[#f2f2eb]'
-                      }`}
+                      className={`transition-colors hover:bg-[#8bb2de]/15 ${item.highlight ? 'bg-[#f5b726]/15 font-semibold' : idx % 2 === 0 ? 'bg-[#f7f7f2]' : 'bg-[#f2f2eb]'
+                        }`}
                     >
                       {/* Date */}
                       <td className="border-r-2 border-[#10201d] px-6 py-4.5 font-bold text-[#10201d]">
