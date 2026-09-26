@@ -227,8 +227,8 @@ export default function ScheduleSection() {
             <article
               key={milestone.year}
               className={`flex flex-col border-2 border-[#10201d] p-8 ${milestone.isHighlight
-                  ? 'bg-[#f5b726] text-[#10201d] shadow-[7px_7px_0_#8a5d13]'
-                  : 'bg-[#f7f7f2] text-[#10201d] shadow-[7px_7px_0_#671912]'
+                ? 'bg-[#f5b726] text-[#10201d] shadow-[7px_7px_0_#8a5d13]'
+                : 'bg-[#f7f7f2] text-[#10201d] shadow-[7px_7px_0_#671912]'
                 }`}
             >
               <span className="font-heading text-4xl font-extrabold tracking-tight md:text-5xl">
@@ -271,8 +271,8 @@ export default function ScheduleSection() {
                 type="button"
                 onClick={() => setViewMode('trail')}
                 className={`flex items-center gap-2 border-2 border-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase transition-all cursor-pointer ${viewMode === 'trail'
-                    ? 'bg-[#10201d] text-[#f7f7f2] shadow-[3px_3px_0_#e53927]'
-                    : 'bg-[#f7f7f2] text-[#10201d] hover:bg-[#e4e5da] shadow-[3px_3px_0_#10201d]'
+                  ? 'bg-[#10201d] text-[#f7f7f2] shadow-[3px_3px_0_#e53927]'
+                  : 'bg-[#f7f7f2] text-[#10201d] hover:bg-[#e4e5da] shadow-[3px_3px_0_#10201d]'
                   }`}
               >
                 <GitCommit className="h-3.5 w-3.5" />
@@ -282,8 +282,8 @@ export default function ScheduleSection() {
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`flex items-center gap-2 border-2 border-[#10201d] px-4 py-2 font-mono text-xs font-bold uppercase transition-all cursor-pointer ${viewMode === 'table'
-                    ? 'bg-[#10201d] text-[#f7f7f2] shadow-[3px_3px_0_#e53927]'
-                    : 'bg-[#f7f7f2] text-[#10201d] hover:bg-[#e4e5da] shadow-[3px_3px_0_#10201d]'
+                  ? 'bg-[#10201d] text-[#f7f7f2] shadow-[3px_3px_0_#e53927]'
+                  : 'bg-[#f7f7f2] text-[#10201d] hover:bg-[#e4e5da] shadow-[3px_3px_0_#10201d]'
                   }`}
               >
                 <TableIcon className="h-3.5 w-3.5" />
@@ -329,8 +329,8 @@ export default function ScheduleSection() {
                       >
                         <div
                           className={`border-2 border-[#10201d] p-7 transition-all duration-200 hover:-translate-y-1 ${item.highlight
-                              ? 'bg-[#f5b726]/25 shadow-[7px_7px_0_#e53927] ring-2 ring-[#e53927]'
-                              : 'bg-[#f7f7f2] shadow-[6px_6px_0_#671912]'
+                            ? 'bg-[#f5b726]/25 shadow-[7px_7px_0_#e53927] ring-2 ring-[#e53927]'
+                            : 'bg-[#f7f7f2] shadow-[6px_6px_0_#671912]'
                             } ${isLeft ? 'md:ml-auto' : ''}`}
                         >
                           {/* Date, Day & Tag Header */}
@@ -381,14 +381,9 @@ export default function ScheduleSection() {
                               <Button
                                 variant="primary"
                                 size="sm"
-                                onClick={() => {
-                                  document.getElementById('upcoming-events')?.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'start',
-                                  });
-                                }}
+                                href="#register"
                               >
-                                REGISTER NOW →
+                                Register Now →
                               </Button>
                             </div>
                           )}
@@ -398,14 +393,9 @@ export default function ScheduleSection() {
                               <Button
                                 variant="primary"
                                 size="sm"
-                                onClick={() => {
-                                  document.getElementById('upcoming-events')?.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'start',
-                                  });
-                                }}
+                                href="#register"
                               >
-                                REGISTER NOW →
+                                Register Now →
                               </Button>
                             </div>
                           )}
