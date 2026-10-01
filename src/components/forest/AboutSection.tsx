@@ -25,6 +25,32 @@ import {
 } from 'lucide-react';
 import Button from './Button';
 
+interface Sponsor {
+  name: string;
+  logo: string;
+  category: string;
+}
+
+const sponsors: Sponsor[] = [
+  {
+    name: 'ELEVATE X TURF',
+    logo: '/sponsors/ELEVATE X TURF.png',
+    category: 'Event Partner',
+  },
+  {
+    name: 'LOKMAT',
+    logo: '/sponsors/Lokmat.png',
+    category: 'Media Partner',
+  },
+  {
+    name: 'TFF',
+    logo: '/sponsors/TFF.png',
+    category: 'Dessert Partner',
+  },
+];
+
+
+
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -219,6 +245,39 @@ export default function AboutSection() {
         </div>
 
         {/* =========================================================
+            SPONSORED BY
+            ========================================================= */}
+        <div className="mission-reveal mt-12">
+          <h3 className="font-heading text-2xl font-extrabold tracking-tight text-[#f7f7f2] md:text-3xl">
+            Sponsored by
+          </h3>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {sponsors.map((sponsor) => (
+              <div
+                key={sponsor.name}
+                className="flex flex-col items-center justify-center border-2 border-[#10201d] bg-white p-6 text-center shadow-[5px_5px_0_#10201d] transition-all duration-200 hover:-translate-y-1 hover:shadow-[7px_7px_0_#10201d]"
+              >
+                <span className="self-stretch border-b-2 border-[#10201d] bg-[#10201d] py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#f5b726]">
+                  {sponsor.category}
+                </span>
+                <div className="flex h-24 w-full items-center justify-center p-4">
+                  <img
+                    src={sponsor.logo}
+                    alt={`${sponsor.name} Logo`}
+                    className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform hover:scale-105"
+                  />
+                </div>
+                <h4 className="font-heading mt-1 pb-3 text-base font-bold text-[#10201d]">
+                  {sponsor.name}
+                </h4>
+              </div>
+            ))}
+          </div>
+        </div>
+
+
+        {/* =========================================================
             GOALS SECTION
             ========================================================= */}
         <div className="mission-reveal mt-20 border-t-2 border-[#f7f7f2]/15 pt-16">
@@ -328,4 +387,4 @@ export default function AboutSection() {
     </section>
   );
 }
-
+
